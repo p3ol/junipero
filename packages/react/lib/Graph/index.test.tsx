@@ -1,10 +1,12 @@
-import { createRef } from 'react';
+import { createRef, useCallback } from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 
+import type { GraphStore } from './store';
+import { getBezierPath, getStepPath, getStraightPath } from '../GraphEdge/paths';
+import { useGraphSelector } from '../hooks';
 import GraphNode from '../GraphNode';
 import GraphHandle from '../GraphHandle';
 import GraphEdge from '../GraphEdge';
-import { getBezierPath, getStepPath, getStraightPath } from '../GraphEdge/paths';
 import Graph, { type GraphRef } from '.';
 
 const pointer = { pointerId: 1, button: 0 };
@@ -504,6 +506,60 @@ describe('<Graph />', () => {
     expect(container.querySelector('.graph-connection-line')).toBeFalsy();
     fireEvent.pointerUp(window, { ...pointer, clientX: 300, clientY: 0 });
     expect(onConnect).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('should rerender selectors returning a mutated store collection', () => {
+    const NodesCount = () => {
+      const nodes = useGraphSelector(['nodes'], useCallback(
+        (graph: GraphStore) => graph.nodes,
+        []
+      ));
+
+      return <span className="count">{ nodes?.size }</span>;
+    };
+
+    const Test = ({ withB }: { withB: boolean }) => (
+      <Graph>
+        <GraphNode id="a" />
+        { withB && <GraphNode id="b" /> }
+        <NodesCount />
+      </Graph>
+    );
+    const { container, rerender, unmount } = render(<Test withB={false} />);
+
+    expect(container.querySelector('.count').textContent).toBe('1');
+    rerender(<Test withB />);
+    expect(container.querySelector('.count').textContent).toBe('2');
+    unmount();
+  });
+
+  it('should not rerender selectors returning an unchanged primitive', () => {
+    const ref = createRef<GraphRef>();
+    const renders = vi.fn();
+
+    const NodesCount = () => {
+      const count = useGraphSelector(['nodes'], useCallback(
+        (graph: GraphStore) => graph.nodes.size,
+        []
+      ));
+
+      renders(count);
+
+      return <span className="count">{ count }</span>;
+    };
+
+    const { container, unmount } = render(
+      <Graph ref={ref}>
+        <GraphNode id="a" />
+        <NodesCount />
+      </Graph>
+    );
+
+    expect(container.querySelector('.count').textContent).toBe('1');
+    renders.mockClear();
+    act(() => ref.current.store.setNode('a', { x: 100 }));
+    expect(renders).not.toHaveBeenCalled();
     unmount();
   });
 
