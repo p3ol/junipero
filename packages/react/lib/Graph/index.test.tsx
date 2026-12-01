@@ -308,6 +308,78 @@ describe('<Graph />', () => {
     strict.unmount();
   });
 
+  it('should not render a label for boolean labels', () => {
+    const { container, unmount } = render(
+      <Graph>
+        <GraphNode id="a" />
+        <GraphNode id="b" />
+        <GraphEdge source="a" target="b" label={false} />
+        <GraphEdge source="a" target="b" label={0} />
+      </Graph>
+    );
+
+    const labels = container.querySelectorAll('.graph-edge-label');
+    expect(labels.length).toBe(1);
+    expect(labels[0].textContent).toBe('0');
+    unmount();
+  });
+
+  it('should connect two handles with the keyboard', () => {
+    const onConnect = vi.fn();
+    const { container, unmount } = render(
+      <Graph onConnect={onConnect}>
+        <GraphNode id="a" x={0}><GraphHandle id="out" type="source" /></GraphNode>
+        <GraphNode id="b" x={300}><GraphHandle id="in" type="target" /></GraphNode>
+      </Graph>
+    );
+
+    const source = container.querySelector<HTMLElement>('[data-handle-id="out"]');
+    const target = container.querySelector<HTMLElement>('[data-handle-id="in"]');
+    expect(source.tabIndex).toBe(0);
+    expect(source.getAttribute('aria-label')).toBe('out');
+
+    fireEvent.keyDown(source, { key: 'Enter' });
+    expect(source.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(source.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.keyDown(source, { key: ' ' });
+    fireEvent.focus(target);
+    expect(target.classList.contains('valid')).toBe(true);
+    fireEvent.keyDown(target, { key: 'Enter' });
+    expect(onConnect).toHaveBeenCalledWith({
+      source: 'a',
+      sourceHandle: 'out',
+      target: 'b',
+      targetHandle: 'in',
+    });
+    expect(container.querySelector('.graph-connection-line')).toBeFalsy();
+    unmount();
+  });
+
+  it('should cancel a connection when its origin handle is removed', () => {
+    const onConnect = vi.fn();
+    const Test = ({ withSource = true }: { withSource?: boolean }) => (
+      <Graph onConnect={onConnect}>
+        <GraphNode id="a" x={0}>
+          { withSource && <GraphHandle id="out" type="source" /> }
+        </GraphNode>
+        <GraphNode id="b" x={300}><GraphHandle id="in" type="target" /></GraphNode>
+      </Graph>
+    );
+    const { container, rerender, unmount } = render(<Test />);
+
+    fireEvent.pointerDown(
+      container.querySelector('[data-handle-id="out"]'),
+      { ...pointer, clientX: 0, clientY: 0 },
+    );
+    rerender(<Test withSource={false} />);
+    expect(container.querySelector('.graph-connection-line')).toBeFalsy();
+    fireEvent.pointerUp(window, { ...pointer, clientX: 300, clientY: 0 });
+    expect(onConnect).not.toHaveBeenCalled();
+    unmount();
+  });
+
   it('should fall back to node sides when nodes have no handles', () => {
     const ref = createRef<GraphRef>();
     const { unmount } = render(
@@ -346,5 +418,31 @@ describe('Graph edge paths', () => {
       .toBe('M0,0 L50,0 L50,50 L100,50');
     expect(getStepPath(source, target).path)
       .toBe('M0,0 L45,0 Q50,0 50,5 L50,45 Q50,50 55,50 L100,50');
+    expect(getStepPath(source, target)).toMatchObject({
+      labelX: 50,
+      labelY: 25,
+    });
+  });
+
+  it('should route step paths out of and into each handle\'s side', () => {
+    const options = { borderRadius: 0 };
+
+    expect(getStepPath(
+      { x: 0, y: 0, position: 'right' },
+      { x: 300, y: 100, position: 'top' },
+      options,
+    ).path).toBe('M0,0 L300,0 L300,100');
+
+    expect(getStepPath(
+      { x: 300, y: 0, position: 'right' },
+      { x: 0, y: 100, position: 'left' },
+      options,
+    ).path).toBe('M300,0 L320,0 L320,50 L-20,50 L-20,100 L0,100');
+
+    expect(getStepPath(
+      { x: 0, y: 100, position: 'right' },
+      { x: 200, y: 0, position: 'top' },
+      options,
+    ).path).toBe('M0,100 L20,100 L20,-20 L200,-20 L200,0');
   });
 });

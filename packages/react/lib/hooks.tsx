@@ -48,6 +48,8 @@ export const useGraphSelector = <T,>(
   const graph = use(GraphContext);
   const keysId = JSON.stringify(keys);
   const cache = useRef<{
+    graph: GraphStore;
+    keys: GraphStoreKey[];
     version: string;
     selector: typeof selector;
     value: T;
@@ -68,10 +70,18 @@ export const useGraphSelector = <T,>(
     const version = stableKeys.map(key => graph.getVersion(key)).join(',');
 
     if (
+      cache.current?.graph !== graph ||
+      cache.current?.keys !== stableKeys ||
       cache.current?.version !== version ||
       cache.current?.selector !== selector
     ) {
-      cache.current = { version, selector, value: selector(graph) };
+      cache.current = {
+        graph,
+        keys: stableKeys,
+        version,
+        selector,
+        value: selector(graph),
+      };
     }
 
     return cache.current.value;

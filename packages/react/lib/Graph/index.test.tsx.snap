@@ -22,10 +22,14 @@ exports[`<Graph /> > should render a graph with nodes, handles & edges 1`] = `
       >
         A
         <div
+          aria-label="source"
+          aria-pressed="false"
           class="junipero graph-handle source right connectable"
           data-handle-id="source"
           data-handle-type="source"
           data-node-id="a"
+          role="button"
+          tabindex="0"
         />
       </div>
       <div
@@ -35,10 +39,14 @@ exports[`<Graph /> > should render a graph with nodes, handles & edges 1`] = `
       >
         B
         <div
+          aria-label="target"
+          aria-pressed="false"
           class="junipero graph-handle target left connectable"
           data-handle-id="target"
           data-handle-type="target"
           data-node-id="b"
+          role="button"
+          tabindex="0"
         />
       </div>
       <svg

@@ -23,6 +23,8 @@ export declare interface GraphEdgePathOptions {
   curvature?: number;
   /** Step only: radius of the rounded corners */
   borderRadius?: number;
+  /** Step only: distance edges go straight out of their handles before turning */
+  offset?: number;
 }
 
 const getBounds = (points: GraphPoint[]): GraphBounds => ({
@@ -139,31 +141,105 @@ const getRoundedPolyline = (points: GraphPoint[], radius: number) =>
       `Q${point.x},${point.y} ${point.x + dirOut.x * r},${point.y + dirOut.y * r}`;
   }, '');
 
+const getDirection = (position: GraphHandlePosition): GraphPoint => {
+  switch (position) {
+    case 'top': return { x: 0, y: -1 };
+    case 'bottom': return { x: 0, y: 1 };
+    case 'left': return { x: -1, y: 0 };
+    case 'right':
+    default:
+      return { x: 1, y: 0 };
+  }
+};
+
+const dot = (from: GraphPoint, to: GraphPoint, direction: GraphPoint) =>
+  (to.x - from.x) * direction.x + (to.y - from.y) * direction.y;
+
+const isCollinear = (a: GraphPoint, b: GraphPoint, c: GraphPoint) =>
+  (a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y);
+
+const simplifyPolyline = (points: GraphPoint[]) => points
+  .filter((point, i) => (
+    i === 0 || point.x !== points[i - 1].x || point.y !== points[i - 1].y
+  ))
+  .filter((point, i, list) => (
+    i === 0 || i === list.length - 1 ||
+    !isCollinear(list[i - 1], point, list[i + 1])
+  ));
+
+const getPolylineMidpoint = (points: GraphPoint[]): GraphPoint => {
+  const lengths = points.slice(1).map((point, i) => (
+    Math.hypot(point.x - points[i].x, point.y - points[i].y)
+  ));
+  let remaining = lengths.reduce((total, length) => total + length, 0) / 2;
+
+  for (let i = 0; i < lengths.length; i++) {
+    if (remaining <= lengths[i] && lengths[i] > 0) {
+      const ratio = remaining / lengths[i];
+
+      return {
+        x: points[i].x + (points[i + 1].x - points[i].x) * ratio,
+        y: points[i].y + (points[i + 1].y - points[i].y) * ratio,
+      };
+    }
+
+    remaining -= lengths[i];
+  }
+
+  return points[0];
+};
+
 export const getStepPath = (
   source: GraphAnchor,
   target: GraphAnchor,
-  { borderRadius = 5 }: GraphEdgePathOptions = {},
+  { borderRadius = 5, offset = 20 }: GraphEdgePathOptions = {},
 ): GraphEdgePath => {
-  const midX = (source.x + target.x) / 2;
-  const midY = (source.y + target.y) / 2;
-  const points = isHorizontal(source.position)
-    ? [
-      source,
-      { x: midX, y: source.y },
-      { x: midX, y: target.y },
-      target,
-    ]
-    : [
-      source,
-      { x: source.x, y: midY },
-      { x: target.x, y: midY },
-      target,
-    ];
+  const sourceDir = getDirection(source.position);
+  const targetDir = getDirection(target.position);
+  const sourceOut = {
+    x: source.x + sourceDir.x * offset,
+    y: source.y + sourceDir.y * offset,
+  };
+  const targetOut = {
+    x: target.x + targetDir.x * offset,
+    y: target.y + targetDir.y * offset,
+  };
+  const midX = (sourceOut.x + targetOut.x) / 2;
+  const midY = (sourceOut.y + targetOut.y) / 2;
+
+  const horizontalFirst = [{ x: targetOut.x, y: sourceOut.y }];
+  const verticalFirst = [{ x: sourceOut.x, y: targetOut.y }];
+  const splitX = [{ x: midX, y: sourceOut.y }, { x: midX, y: targetOut.y }];
+  const splitY = [{ x: sourceOut.x, y: midY }, { x: targetOut.x, y: midY }];
+  const singleBends = isHorizontal(source.position)
+    ? [horizontalFirst, verticalFirst]
+    : [verticalFirst, horizontalFirst];
+  const doubleBends = isHorizontal(source.position)
+    ? [splitX, splitY]
+    : [splitY, splitX];
+  const facing = sourceDir.x * targetDir.x + sourceDir.y * targetDir.y === -1;
+  const candidates = facing
+    ? [...doubleBends, ...singleBends]
+    : [...singleBends, ...doubleBends];
+
+  const bends = candidates.find(candidate => (
+    dot(sourceOut, candidate[0], sourceDir) >= 0 &&
+    dot(candidate[candidate.length - 1], targetOut, targetDir) <= 0
+  )) ?? doubleBends[0];
+
+  const points = simplifyPolyline([
+    source,
+    sourceOut,
+    ...bends,
+    targetOut,
+    target,
+  ]);
+  const label = getPolylineMidpoint(points);
 
   return {
     path: getRoundedPolyline(points, borderRadius),
-    labelX: midX,
-    labelY: midY,
+    labelX: label.x,
+    labelY: label.y,
     bounds: getBounds(points),
   };
 };

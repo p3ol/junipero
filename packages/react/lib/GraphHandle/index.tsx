@@ -1,7 +1,10 @@
 import {
+  type FocusEvent as ReactFocusEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
   useCallback,
+  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useMemo,
@@ -38,6 +41,11 @@ export declare interface GraphHandleProps extends Omit<
   type: GraphHandleType;
   /** Side of the node the handle sits on, also gives the edges' direction */
   position?: GraphHandlePosition;
+  /**
+   * Whether connections can start from or end on this handle, with a pointer
+   * or with the keyboard (Enter/Space on a handle starts a connection, on
+   * another one ends it, Escape cancels it)
+   */
   connectable?: boolean;
 }
 
@@ -48,7 +56,11 @@ const GraphHandle = ({
   position = type === 'source' ? 'right' : 'left',
   connectable = true,
   className,
+  title,
+  'aria-label': ariaLabel,
   onPointerDown,
+  onKeyDown,
+  onFocus,
   ...rest
 }: GraphHandleProps) => {
   const id = idProp ?? type;
@@ -56,6 +68,7 @@ const GraphHandle = ({
   const node = useGraphNode();
   const nodeId = node?.id;
   const innerRef = useRef<HTMLDivElement>(null);
+  const teardown = useRef<(() => void) | null>(null);
   const pending = useGraphSelector(
     ['connection'],
     useCallback((g: GraphStore) => g.connection, []),
@@ -100,6 +113,17 @@ const GraphHandle = ({
     };
   }, [graph, nodeId, id, type, position, connectable, measure]);
 
+  useLayoutEffect(() => {
+    if (graph && nodeId) {
+      graph.measureHandle(nodeId, id);
+    }
+  // Purposefully not providing a dependency array to re-measure on every render
+  });
+
+  useEffect(() => () => {
+    teardown.current?.();
+  }, []);
+
   const info = useMemo<GraphHandleInfo>(() => ({
     nodeId,
     handleId: id,
@@ -137,9 +161,7 @@ const GraphHandle = ({
         return;
       }
 
-      globalThis.removeEventListener('pointermove', onMove);
-      globalThis.removeEventListener('pointerup', onEnd);
-      globalThis.removeEventListener('pointercancel', onEnd);
+      teardown.current?.();
 
       if (evt.type === 'pointercancel') {
         graph.cancelConnection();
@@ -148,16 +170,95 @@ const GraphHandle = ({
       }
     };
 
+    teardown.current?.();
+
+    teardown.current = () => {
+      globalThis.removeEventListener('pointermove', onMove);
+      globalThis.removeEventListener('pointerup', onEnd);
+      globalThis.removeEventListener('pointercancel', onEnd);
+      teardown.current = null;
+    };
+
     globalThis.addEventListener('pointermove', onMove);
     globalThis.addEventListener('pointerup', onEnd);
     globalThis.addEventListener('pointercancel', onEnd);
     graph.startConnection(info, toGraphPoint(e));
   }, [onPointerDown, graph, nodeId, connectable, info]);
 
+  const getAnchorPoint = useCallback(() => {
+    const anchor = graph?.getAnchor(nodeId, id, type);
+
+    return { x: anchor?.x ?? 0, y: anchor?.y ?? 0 };
+  }, [graph, nodeId, id, type]);
+
+  const onKeyDown_ = useCallback((e: ReactKeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e);
+
+    if (!graph || !nodeId || !connectable || e.defaultPrevented) {
+      return;
+    }
+
+    if (e.key === 'Escape' && graph.connection) {
+      e.preventDefault();
+      e.stopPropagation();
+      graph.cancelConnection();
+
+      return;
+    }
+
+    if (e.key !== 'Enter' && e.key !== ' ') {
+      return;
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!graph.connection) {
+      graph.startConnection(info, getAnchorPoint());
+    } else if (isOrigin) {
+      graph.cancelConnection();
+    } else {
+      graph.endConnection(getAnchorPoint(), info);
+    }
+  }, [onKeyDown, graph, nodeId, connectable, info, isOrigin, getAnchorPoint]);
+
+  const onFocus_ = useCallback((e: ReactFocusEvent<HTMLDivElement>) => {
+    onFocus?.(e);
+
+    if (graph?.connection && !isOrigin && !teardown.current) {
+      graph.moveConnection(getAnchorPoint(), info);
+    }
+  }, [onFocus, graph, isOrigin, info, getAnchorPoint]);
+
+  useEffect(() => {
+    if (!isOrigin) {
+      return;
+    }
+
+    const onEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        teardown.current?.();
+        graph?.cancelConnection();
+      }
+    };
+
+    globalThis.addEventListener('keydown', onEscape);
+
+    return () => {
+      globalThis.removeEventListener('keydown', onEscape);
+    };
+  }, [isOrigin, graph]);
+
   return (
     <div
       { ...rest }
       ref={innerRef}
+      role="button"
+      tabIndex={connectable ? 0 : undefined}
+      title={title}
+      aria-label={ariaLabel ?? (title ? undefined : id)}
+      aria-pressed={isOrigin}
+      aria-disabled={!connectable || undefined}
       data-node-id={nodeId}
       data-handle-id={id}
       data-handle-type={type}
@@ -174,6 +275,8 @@ const GraphHandle = ({
         className,
       )}
       onPointerDown={onPointerDown_}
+      onKeyDown={onKeyDown_}
+      onFocus={onFocus_}
     />
   );
 };

@@ -42,6 +42,8 @@ export declare interface GraphEdgeProps extends Omit<
   curvature?: number;
   /** Step only: radius of the rounded corners */
   borderRadius?: number;
+  /** Step only: distance the edge goes straight out of its handles before turning */
+  offset?: number;
   label?: ReactNode;
   animated?: boolean;
   selected?: boolean;
@@ -63,6 +65,7 @@ const GraphEdge = ({
   lineStyle = 'solid',
   curvature,
   borderRadius,
+  offset,
   label,
   animated = false,
   selected = false,
@@ -92,9 +95,10 @@ const GraphEdge = ({
       ? getEdgePath(type, anchors.source, anchors.target, {
         curvature,
         borderRadius,
+        offset,
       })
       : null
-  ), [anchors, type, curvature, borderRadius]);
+  ), [anchors, type, curvature, borderRadius, offset]);
 
   const box = useMemo(() => edge && getBoundsBox(edge.bounds), [edge]);
 
@@ -167,7 +171,7 @@ const GraphEdge = ({
         ) }
       </svg>
 
-      { label !== undefined && label !== null && (
+      { label !== undefined && label !== null && typeof label !== 'boolean' && (
         <div
           className={classNames('junipero graph-edge-label', { selected })}
           style={labelStyle}

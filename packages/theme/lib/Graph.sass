@@ -36,6 +36,7 @@
 
   &.draggable
     cursor: grab
+    touch-action: none
 
   &.moving
     z-index: 2
@@ -90,6 +91,10 @@
     &:hover
       border-color: var(--active-color)
 
+  &:focus-visible
+    outline: 2px solid var(--active-color)
+    outline-offset: 2px
+
   &.connecting
     border-color: var(--active-color)
     background: var(--active-color)
@@ -102,8 +107,9 @@
     border-color: var(--invalid-color)
 
 .junipero.graph-edge
-  --stroke-color: var(--junipero-slate)
+  --color: var(--junipero-slate)
   --selected-color: var(--junipero-velvet)
+  --stroke-color: var(--color)
   --stroke-width: 1.5
   --stroke-dasharray: none
   --stroke-linecap: butt

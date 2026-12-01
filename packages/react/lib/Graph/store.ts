@@ -194,25 +194,48 @@ export class GraphStore {
   }
 
   removeHandle (nodeId: string, handleId: string) {
-    if (this.handles.get(nodeId)?.delete(handleId)) {
+    if (!this.handles.get(nodeId)?.delete(handleId)) {
+      return;
+    }
+
+    const { from, hovered } = this.connection ?? {};
+
+    if (from?.nodeId === nodeId && from?.handleId === handleId) {
+      this.cancelConnection();
+    } else if (hovered?.nodeId === nodeId && hovered?.handleId === handleId) {
+      this.hoverHandle(null);
+    }
+
+    this.emit(`node:${nodeId}`);
+  }
+
+  updateHandleBox (handle: GraphHandleEntry) {
+    const box = handle.measure();
+
+    if (
+      box.x === handle.x && box.y === handle.y &&
+      box.width === handle.width && box.height === handle.height
+    ) {
+      return false;
+    }
+
+    Object.assign(handle, box);
+
+    return true;
+  }
+
+  measureHandle (nodeId: string, handleId: string) {
+    const handle = this.handles.get(nodeId)?.get(handleId);
+
+    if (handle && this.updateHandleBox(handle)) {
       this.emit(`node:${nodeId}`);
     }
   }
 
   measureHandles (nodeId: string) {
-    let changed = false;
-
-    this.handles.get(nodeId)?.forEach(handle => {
-      const box = handle.measure();
-
-      if (
-        box.x !== handle.x || box.y !== handle.y ||
-        box.width !== handle.width || box.height !== handle.height
-      ) {
-        Object.assign(handle, box);
-        changed = true;
-      }
-    });
+    const changed = Array.from(this.handles.get(nodeId)?.values() ?? [])
+      .map(handle => this.updateHandleBox(handle))
+      .some(Boolean);
 
     if (changed) {
       this.emit(`node:${nodeId}`);
@@ -254,11 +277,16 @@ export class GraphStore {
     from: GraphHandleInfo,
     to: GraphHandleInfo | null,
   ): GraphConnection | null {
+    const fromHandle = this.handles.get(from.nodeId)?.get(from.handleId);
+    const toHandle = to && this.handles.get(to.nodeId)?.get(to.handleId);
+
     if (
-      !to ||
+      !fromHandle?.connectable ||
+      !toHandle?.connectable ||
+      !this.nodes.has(from.nodeId) ||
+      !this.nodes.has(to.nodeId) ||
       to.type === from.type ||
-      (to.nodeId === from.nodeId && to.handleId === from.handleId) ||
-      this.handles.get(to.nodeId)?.get(to.handleId)?.connectable === false
+      (to.nodeId === from.nodeId && to.handleId === from.handleId)
     ) {
       return null;
     }
@@ -325,13 +353,16 @@ export class GraphStore {
     return closest?.info ?? null;
   }
 
-  moveConnection (cursor: GraphPoint) {
+  moveConnection (
+    cursor: GraphPoint,
+    handle: GraphHandleInfo | null = this.findClosestHandle(cursor),
+  ) {
     if (!this.connection) {
       return;
     }
 
     this.cursor = cursor;
-    this.hoverHandle(this.findClosestHandle(cursor));
+    this.hoverHandle(handle);
     this.emit('connection:cursor');
   }
 
@@ -354,12 +385,15 @@ export class GraphStore {
     this.emit('connection');
   }
 
-  endConnection (cursor: GraphPoint) {
+  endConnection (
+    cursor: GraphPoint,
+    handle: GraphHandleInfo | null = this.findClosestHandle(cursor),
+  ) {
     if (!this.connection) {
       return;
     }
 
-    this.hoverHandle(this.findClosestHandle(cursor));
+    this.hoverHandle(handle);
 
     const { from, hovered } = this.connection;
     const connection = this.getConnection(from, hovered);
