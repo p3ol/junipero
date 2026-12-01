@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.17.0](https://github.com/p3ol/junipero/compare/v3.16.0...v3.17.0) (2026-12-01)
+
+### Bug Fixes
+
+* missing type exports ([58df7ef](https://github.com/p3ol/junipero/commit/58df7ef002554d5e748b50cd41c55823ede23401))
+* prevent multi touch fuckery ([d5595d0](https://github.com/p3ol/junipero/commit/d5595d0d7b04733ce3f4cc6eb27799e26591c166))
+* **react:** show presets name instead of value in field ([7ebcf64](https://github.com/p3ol/junipero/commit/7ebcf64d347ab690939c6f01ac2d627000ac7f18))
+* selection cache doesn't change when nodes are added ([c35da44](https://github.com/p3ol/junipero/commit/c35da442e58ebfb616b56a1f03164463fa96a5b0))
+
+### Features
+
+* **react:** add graphs ([01e3f50](https://github.com/p3ol/junipero/commit/01e3f508ee4e257162768c0737c1e4bbd3bb96ba))
+* **react:** add presets to color field ([9e28a70](https://github.com/p3ol/junipero/commit/9e28a70ae3d3dc443c022a7ab240f2c98f8cda8c))
+
+
 # [3.16.0](https://github.com/p3ol/junipero/compare/v3.15.2...v3.16.0) (2026-11-18)
 
 ### Bug Fixes

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.17.0](https://github.com/p3ol/junipero/compare/v3.16.0...v3.17.0) (2026-12-01)
+
+### Bug Fixes
+
+* **react:** show presets name instead of value in field ([7ebcf64](https://github.com/p3ol/junipero/commit/7ebcf64d347ab690939c6f01ac2d627000ac7f18))
+
+### Features
+
+* **react:** add graphs ([01e3f50](https://github.com/p3ol/junipero/commit/01e3f508ee4e257162768c0737c1e4bbd3bb96ba))
+* **react:** add presets to color field ([9e28a70](https://github.com/p3ol/junipero/commit/9e28a70ae3d3dc443c022a7ab240f2c98f8cda8c))
+
+
 ## [3.13.1](https://github.com/p3ol/junipero/compare/v3.13.0...v3.13.1) (2026-07-24)
 
 
