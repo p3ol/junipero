@@ -394,6 +394,60 @@ describe('<Graph />', () => {
     unmount();
   });
 
+  it('should only let the pointer that started a connection end it', () => {
+    const onConnect = vi.fn();
+    const { container, unmount } = render(
+      <Graph onConnect={onConnect}>
+        <GraphNode id="a" x={0}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="b" x={0} y={200}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="c" x={300}><GraphHandle type="target" /></GraphNode>
+      </Graph>
+    );
+    const [a, b] = Array.from(container.querySelectorAll('.graph-handle'));
+    const finger = (pointerId: number, clientX: number, clientY: number) => (
+      { pointerId, button: 0, pointerType: 'touch', clientX, clientY }
+    );
+
+    fireEvent.pointerDown(a, finger(1, 0, 0));
+    fireEvent.pointerDown(b, finger(2, 0, 200));
+    expect(a.getAttribute('aria-pressed')).toBe('true');
+    expect(b.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.pointerMove(window, finger(2, 300, 0));
+    fireEvent.pointerUp(window, finger(2, 300, 0));
+    expect(onConnect).not.toHaveBeenCalled();
+    expect(a.getAttribute('aria-pressed')).toBe('true');
+
+    fireEvent.pointerMove(window, finger(1, 300, 0));
+    fireEvent.pointerUp(window, finger(1, 300, 0));
+    expect(onConnect).toHaveBeenCalledTimes(1);
+    expect(onConnect).toHaveBeenCalledWith(expect.objectContaining({
+      source: 'a',
+      target: 'c',
+    }));
+    unmount();
+  });
+
+  it('should replace a keyboard connection with a pointer one', () => {
+    const onConnectEnd = vi.fn();
+    const { container, unmount } = render(
+      <Graph onConnectEnd={onConnectEnd}>
+        <GraphNode id="a" x={0}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="b" x={0} y={200}><GraphHandle type="source" /></GraphNode>
+      </Graph>
+    );
+    const [a, b] = Array.from(container.querySelectorAll('.graph-handle'));
+
+    fireEvent.keyDown(a, { key: 'Enter' });
+    fireEvent.pointerDown(b, { ...pointer, clientX: 0, clientY: 200 });
+    expect(onConnectEnd).toHaveBeenCalledWith(expect.objectContaining({
+      from: expect.objectContaining({ nodeId: 'a' }),
+      cancelled: true,
+    }));
+    expect(b.getAttribute('aria-pressed')).toBe('true');
+    unmount();
+  });
+
   it('should notify when a connection is cancelled', () => {
     const onConnectEnd = vi.fn();
     const { container, unmount } = render(

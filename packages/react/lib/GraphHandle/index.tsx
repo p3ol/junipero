@@ -145,13 +145,18 @@ const GraphHandle = ({
     e.preventDefault();
     e.stopPropagation();
 
+    if (graph.connection?.pointerId !== undefined) {
+      return;
+    }
+
     const pointerId = e.pointerId;
+    const isOwner = () => graph.connection?.pointerId === pointerId;
 
     const toGraphPoint = (evt: PointerEvent | ReactPointerEvent) =>
       graph.options.toGraphPoint(evt.clientX, evt.clientY);
 
     const onMove = (evt: PointerEvent) => {
-      if (evt.pointerId === pointerId) {
+      if (evt.pointerId === pointerId && isOwner()) {
         graph.moveConnection(toGraphPoint(evt));
       }
     };
@@ -162,6 +167,10 @@ const GraphHandle = ({
       }
 
       teardown.current?.();
+
+      if (!isOwner()) {
+        return;
+      }
 
       if (evt.type === 'pointercancel') {
         graph.cancelConnection();
@@ -182,7 +191,7 @@ const GraphHandle = ({
     globalThis.addEventListener('pointermove', onMove);
     globalThis.addEventListener('pointerup', onEnd);
     globalThis.addEventListener('pointercancel', onEnd);
-    graph.startConnection(info, toGraphPoint(e));
+    graph.startConnection(info, toGraphPoint(e), pointerId);
   }, [onPointerDown, graph, nodeId, connectable, info]);
 
   const getAnchorPoint = useCallback(() => {
@@ -225,7 +234,11 @@ const GraphHandle = ({
   const onFocus_ = useCallback((e: ReactFocusEvent<HTMLDivElement>) => {
     onFocus?.(e);
 
-    if (graph?.connection && !isOrigin && !teardown.current) {
+    if (
+      graph?.connection &&
+      graph.connection.pointerId === undefined &&
+      !isOrigin
+    ) {
       graph.moveConnection(getAnchorPoint(), info);
     }
   }, [onFocus, graph, isOrigin, info, getAnchorPoint]);

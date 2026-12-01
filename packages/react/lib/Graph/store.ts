@@ -94,6 +94,8 @@ export declare interface GraphPendingConnection {
   from: GraphHandleInfo;
   hovered: GraphHandleInfo | null;
   hoveredValid: boolean;
+  /** Pointer dragging the connection, unset when it was started by keyboard */
+  pointerId?: number;
 }
 
 export declare interface GraphStoreOptions {
@@ -316,8 +318,13 @@ export class GraphStore {
       : connection;
   }
 
-  startConnection (from: GraphHandleInfo, cursor: GraphPoint) {
-    this.connection = { from, hovered: null, hoveredValid: false };
+  startConnection (
+    from: GraphHandleInfo,
+    cursor: GraphPoint,
+    pointerId?: number,
+  ) {
+    this.cancelConnection();
+    this.connection = { from, hovered: null, hoveredValid: false, pointerId };
     this.cursor = cursor;
     this.options.onConnectStart?.(from);
     this.emit('connection', 'connection:cursor');
