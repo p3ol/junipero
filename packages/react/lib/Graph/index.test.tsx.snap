@@ -45,7 +45,7 @@ exports[`<Graph /> > should render a graph with nodes, handles & edges 1`] = `
         class="junipero graph-edge bezier solid"
         data-source="a"
         data-target="b"
-        style="position: absolute; left: 0px; top: 0px; width: 200px; height: 100px; overflow: visible;"
+        style="left: 0px; top: 0px; width: 200px; height: 100px; position: absolute; overflow: visible;"
         viewBox="0 0 200 100"
       >
         <defs>

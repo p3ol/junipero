@@ -96,7 +96,6 @@ describe('<Graph />', () => {
       maxX: 300,
       maxY: 150,
     });
-    // Container wraps the nodes, content is offset to keep node coordinates
     expect(ref.current.innerRef.current.style.left).toBe('-50px');
     expect(
       (ref.current.innerRef.current.firstChild as HTMLElement).style.left
@@ -188,10 +187,10 @@ describe('<Graph />', () => {
     const onConnectEnd = vi.fn();
     const { container, unmount } = render(
       <Graph onConnect={onConnect} onConnectEnd={onConnectEnd}>
-        <GraphNode id="a">
+        <GraphNode id="a" x={0} y={0}>
           <GraphHandle id="out" type="source" />
         </GraphNode>
-        <GraphNode id="b">
+        <GraphNode id="b" x={300} y={0}>
           <GraphHandle id="in" type="target" />
         </GraphNode>
       </Graph>
@@ -200,14 +199,14 @@ describe('<Graph />', () => {
     const source = container.querySelector('[data-handle-id="out"]');
     const target = container.querySelector('[data-handle-id="in"]');
 
-    // source -> target
     fireEvent.pointerDown(source, pointer);
     expect(source.className).toContain('connecting');
     expect(container.querySelector('.graph-connection-line')).toBeTruthy();
     fireEvent.pointerMove(window, { ...pointer, clientX: 50, clientY: 50 });
-    fireEvent.pointerEnter(target, pointer);
+    expect(target.className).not.toContain('valid');
+    fireEvent.pointerMove(window, { ...pointer, clientX: 305, clientY: 5 });
     expect(target.className).toContain('valid');
-    fireEvent.pointerUp(window, { ...pointer, clientX: 60, clientY: 60 });
+    fireEvent.pointerUp(window, { ...pointer, clientX: 305, clientY: 5 });
 
     const connection = {
       source: 'a',
@@ -218,14 +217,12 @@ describe('<Graph />', () => {
     expect(onConnect).toHaveBeenCalledWith(connection);
     expect(onConnectEnd).toHaveBeenCalledWith(expect.objectContaining({
       connection,
-      position: { x: 60, y: 60 },
+      position: { x: 305, y: 5 },
     }));
     expect(container.querySelector('.graph-connection-line')).toBeFalsy();
 
-    // target -> source
     fireEvent.pointerDown(target, pointer);
-    fireEvent.pointerEnter(source, pointer);
-    fireEvent.pointerUp(window, pointer);
+    fireEvent.pointerUp(window, { ...pointer, clientX: 0, clientY: 0 });
     expect(onConnect).toHaveBeenCalledTimes(2);
     expect(onConnect).toHaveBeenLastCalledWith(connection);
     unmount();
@@ -241,23 +238,25 @@ describe('<Graph />', () => {
         onConnectEnd={onConnectEnd}
         isValidConnection={c => c.target !== 'c'}
       >
-        <GraphNode id="a"><GraphHandle type="source" /></GraphNode>
-        <GraphNode id="b"><GraphHandle type="source" /></GraphNode>
-        <GraphNode id="c"><GraphHandle type="target" /></GraphNode>
+        <GraphNode id="a" x={0}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="b" x={200}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="c" x={400}><GraphHandle type="target" /></GraphNode>
       </Graph>
     );
 
     const [a, b, c] = Array.from(container.querySelectorAll('.graph-handle'));
 
-    fireEvent.pointerDown(a, pointer);
-    fireEvent.pointerEnter(b, pointer);
-    expect(b.className).toContain('invalid');
-    fireEvent.pointerUp(window, pointer);
+    const at = (clientX: number) => ({ ...pointer, clientX, clientY: 0 });
 
-    fireEvent.pointerDown(a, pointer);
-    fireEvent.pointerEnter(c, pointer);
+    fireEvent.pointerDown(a, at(0));
+    fireEvent.pointerMove(window, at(200));
+    expect(b.className).toContain('invalid');
+    fireEvent.pointerUp(window, at(200));
+
+    fireEvent.pointerDown(a, at(0));
+    fireEvent.pointerMove(window, at(400));
     expect(c.className).toContain('invalid');
-    fireEvent.pointerUp(window, pointer);
+    fireEvent.pointerUp(window, at(400));
 
     expect(onConnect).not.toHaveBeenCalled();
     expect(onConnectEnd).toHaveBeenCalledTimes(2);
@@ -266,6 +265,47 @@ describe('<Graph />', () => {
       to: { nodeId: 'c', handleId: 'target', type: 'target' },
     }));
     unmount();
+  });
+
+  it('should snap connections to the closest valid handle within ' +
+    'connectionRadius', () => {
+    const onConnect = vi.fn();
+    const renderGraph = (connectionRadius?: number) => render(
+      <Graph onConnect={onConnect} connectionRadius={connectionRadius}>
+        <GraphNode id="a" x={0}><GraphHandle type="source" /></GraphNode>
+        <GraphNode id="b" x={200}><GraphHandle type="target" /></GraphNode>
+        <GraphNode id="c" x={190}><GraphHandle type="source" /></GraphNode>
+      </Graph>
+    );
+    const at = (clientX: number, clientY: number) => (
+      { ...pointer, clientX, clientY }
+    );
+
+    const { container, unmount } = renderGraph();
+    const [a, b, c] = Array.from(container.querySelectorAll('.graph-handle'));
+
+    fireEvent.pointerDown(a, at(0, 0));
+    fireEvent.pointerMove(window, at(188, 8));
+    expect(b.classList.contains('valid')).toBe(true);
+    expect(c.classList.contains('invalid')).toBe(false);
+    fireEvent.pointerMove(window, at(180, 40));
+    expect(b.classList.contains('valid')).toBe(false);
+    fireEvent.pointerUp(window, at(188, 8));
+    expect(onConnect).toHaveBeenCalledWith(expect.objectContaining({
+      source: 'a',
+      target: 'b',
+    }));
+    unmount();
+
+    const strict = renderGraph(0);
+    const [strictA] = Array.from(strict.container.querySelectorAll(
+      '.graph-handle'
+    ));
+
+    fireEvent.pointerDown(strictA, at(0, 0));
+    fireEvent.pointerUp(window, at(198, 0));
+    expect(onConnect).toHaveBeenCalledTimes(1);
+    strict.unmount();
   });
 
   it('should fall back to node sides when nodes have no handles', () => {

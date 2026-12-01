@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type MouseEvent as ReactMouseEvent,
   type RefObject,
@@ -44,10 +45,14 @@ export declare interface GraphNodeProps extends Omit<
   selected?: boolean;
   /**
    * CSS selector restricting which part of the node can be used to drag it
-   * (e.g. `.node-header`). Elements with a `nodrag` class, form fields and
-   * handles never start a drag.
+   * (e.g. `.node-header`)
    */
   dragHandle?: string;
+  /**
+   * CSS selector of the elements that never start a drag (by default:
+   * handles, form fields & elements with a `nodrag` class)
+   */
+  noDragSelector?: string;
   onMoveStart?: (
     position: GraphPoint,
     e: ReactPointerEvent<HTMLDivElement>,
@@ -65,15 +70,6 @@ export interface DragState {
   moved: boolean;
 }
 
-export const NO_DRAG_SELECTOR = [
-  '.junipero.graph-handle',
-  '.nodrag',
-  'input',
-  'textarea',
-  'select',
-  '[contenteditable="true"]',
-].join(', ');
-
 const GraphNode = ({
   ref,
   id,
@@ -83,6 +79,8 @@ const GraphNode = ({
   draggable = true,
   selected = false,
   dragHandle,
+  noDragSelector = '.junipero.graph-handle, .nodrag, input, textarea, ' +
+    'select, [contenteditable="true"]',
   className,
   style,
   children,
@@ -101,7 +99,6 @@ const GraphNode = ({
   const [moving, setMoving] = useState(false);
   const [prevProps, setPrevProps] = useState({ x, y });
 
-  // Follow x/y props, unless the user is currently moving the node
   if (prevProps.x !== x || prevProps.y !== y) {
     setPrevProps({ x, y });
 
@@ -110,8 +107,6 @@ const GraphNode = ({
     }
   }
 
-  // Read through refs so that window listeners don't need to be re-attached
-  // when callbacks aren't memoized by the consumer
   const callbacks = useRef({ onMove, onMoveEnd });
 
   useLayoutEffect(() => {
@@ -163,7 +158,9 @@ const GraphNode = ({
     graph?.options.toGraphPoint(clientX, clientY) ?? { x: clientX, y: clientY }
   ), [graph]);
 
-  const onPointerDown_ = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerDown_ = useCallback((
+    e: ReactPointerEvent<HTMLDivElement>,
+  ) => {
     onPointerDown?.(e);
     justMoved.current = false;
 
@@ -173,13 +170,12 @@ const GraphNode = ({
       !draggable ||
       e.button !== 0 ||
       e.defaultPrevented ||
-      target.closest(NO_DRAG_SELECTOR) ||
+      target.closest(noDragSelector) ||
       (dragHandle && !target.closest(dragHandle))
     ) {
       return;
     }
 
-    // Don't let a parent node (or the canvas) handle this drag too
     e.stopPropagation();
 
     const pointer = toGraphPoint(e.clientX, e.clientY);
@@ -194,7 +190,15 @@ const GraphNode = ({
     };
     setMoving(true);
     onMoveStart?.({ ...position }, e);
-  };
+  }, [
+    onPointerDown,
+    draggable,
+    noDragSelector,
+    dragHandle,
+    toGraphPoint,
+    position,
+    onMoveStart,
+  ]);
 
   useEffect(() => {
     if (!moving) {
@@ -210,8 +214,6 @@ const GraphNode = ({
         return;
       }
 
-      // Use canvas coordinates (instead of a screen delta) so the node stays
-      // under the pointer even if the canvas is zoomed/panned mid-drag
       const pointer = toGraphPoint(e.clientX, e.clientY);
       const next = {
         x: snap(pointer.x - current.offsetX),
@@ -255,8 +257,7 @@ const GraphNode = ({
     };
   }, [moving, step, toGraphPoint]);
 
-  // A drag shouldn't also count as a click on the node or its content
-  const onClickCapture_ = (e: ReactMouseEvent<HTMLDivElement>) => {
+  const onClickCapture_ = useCallback((e: ReactMouseEvent<HTMLDivElement>) => {
     if (justMoved.current) {
       justMoved.current = false;
       e.stopPropagation();
@@ -265,7 +266,14 @@ const GraphNode = ({
     }
 
     onClickCapture?.(e);
-  };
+  }, [onClickCapture]);
+
+  const nodeStyle = useMemo<CSSProperties>(() => ({
+    ...style,
+    position: 'absolute',
+    left: position.x,
+    top: position.y,
+  }), [style, position.x, position.y]);
 
   const context = useMemo<GraphNodeContextType>(() => ({
     id,
@@ -283,12 +291,7 @@ const GraphNode = ({
           { draggable, moving, selected },
           className,
         )}
-        style={{
-          ...style,
-          position: 'absolute',
-          left: position.x,
-          top: position.y,
-        }}
+        style={nodeStyle}
         onPointerDown={onPointerDown_}
         onClickCapture={onClickCapture_}
       >

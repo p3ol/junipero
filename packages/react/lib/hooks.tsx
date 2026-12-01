@@ -1,4 +1,10 @@
-import { use, useCallback, useMemo, useSyncExternalStore } from 'react';
+import {
+  use,
+  useCallback,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from 'react';
 
 import {
   AlertsContext,
@@ -11,7 +17,11 @@ import {
   GraphContext,
   GraphNodeContext,
 } from './contexts';
-import { nodeKey } from './Graph/store';
+import type {
+  GraphConnection,
+  GraphStore,
+  GraphStoreKey,
+} from './Graph/store';
 
 export const useFieldControl = () => use(FieldControlContext);
 export const useDropdown = () => use(DropdownContext);
@@ -30,56 +40,58 @@ export const useInfiniteCanvasCursor = () => {
 export const useGraph = () => use(GraphContext);
 export const useGraphNode = () => use(GraphNodeContext);
 
-const KEYS_SEPARATOR = '\u0000';
-
-/**
- * Re-renders the calling component whenever one of the given graph keys
- * (e.g. `node:<id>`, `connection`) is updated
- */
-export const useGraphSubscription = (keys: string[]) => {
+export const useGraphSelector = <T,>(
+  keys: GraphStoreKey[],
+  selector: (graph: GraphStore) => T,
+): T | null => {
   const graph = use(GraphContext);
-  const keysId = keys.join(KEYS_SEPARATOR);
+  const keysId = JSON.stringify(keys);
+  const cache = useRef<{
+    version: string;
+    selector: typeof selector;
+    value: T;
+  } | null>(null);
+  const stableKeys = useMemo<GraphStoreKey[]>(() => (
+    JSON.parse(keysId)
+  ), [keysId]);
 
   const subscribe = useCallback((listener: () => void) => (
-    graph?.subscribe(keysId.split(KEYS_SEPARATOR), listener) ?? (() => {})
-  ), [graph, keysId]);
+    graph?.subscribe(stableKeys, listener) ?? (() => {})
+  ), [graph, stableKeys]);
 
-  const getSnapshot = useCallback(() => (
-    keysId
-      .split(KEYS_SEPARATOR)
-      .map(key => graph?.getVersion(key) ?? 0)
-      .join(KEYS_SEPARATOR)
-  ), [graph, keysId]);
+  const getSnapshot = useCallback(() => {
+    if (!graph) {
+      return null;
+    }
+
+    const version = stableKeys.map(key => graph.getVersion(key)).join(',');
+
+    if (
+      cache.current?.version !== version ||
+      cache.current?.selector !== selector
+    ) {
+      cache.current = { version, selector, value: selector(graph) };
+    }
+
+    return cache.current.value;
+  }, [graph, stableKeys, selector]);
 
   return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 };
 
-/**
- * Returns the positions (in graph coordinates) of both ends of an edge, kept up
- * to date while the source/target nodes are moved or resized.
- * Useful to build custom edges.
- */
 export const useGraphEdgeAnchors = ({
   source,
   sourceHandle,
   target,
   targetHandle,
-}: {
-  source: string;
-  sourceHandle?: string;
-  target: string;
-  targetHandle?: string;
-}) => {
-  const graph = use(GraphContext);
-  const version = useGraphSubscription([
-    nodeKey(source),
-    nodeKey(target),
-  ]);
+}: GraphConnection) => {
+  const selector = useCallback((graph: GraphStore) => ({
+    source: graph.getAnchor(source, sourceHandle, 'source'),
+    target: graph.getAnchor(target, targetHandle, 'target'),
+  }), [source, sourceHandle, target, targetHandle]);
 
-  return useMemo(() => ({
-    source: graph?.getAnchor(source, sourceHandle, 'source') ?? null,
-    target: graph?.getAnchor(target, targetHandle, 'target') ?? null,
-  // `version` is what tells us the graph has been updated
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [graph, version, source, sourceHandle, target, targetHandle]);
+  return useGraphSelector(
+    [`node:${source}`, `node:${target}`],
+    selector,
+  ) ?? { source: null, target: null };
 };

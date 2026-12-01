@@ -6,6 +6,12 @@ export declare type GraphHandlePosition =
   | 'bottom'
   | 'left';
 
+export declare type GraphStoreKey =
+  | 'nodes'
+  | 'connection'
+  | 'connection:cursor'
+  | `node:${string}`;
+
 export declare interface GraphPoint {
   x: number;
   y: number;
@@ -13,6 +19,13 @@ export declare interface GraphPoint {
 
 export declare interface GraphAnchor extends GraphPoint {
   position: GraphHandlePosition;
+}
+
+export declare interface GraphBounds {
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
 }
 
 export declare interface GraphConnection {
@@ -33,7 +46,7 @@ export declare interface GraphConnectEndParams {
   to: GraphHandleInfo | null;
   /** Normalized connection, only set if it was valid and accepted */
   connection: GraphConnection | null;
-  /** Pointer position (in canvas coordinates) when the connection ended */
+  /** Pointer position (in graph coordinates) when the connection ended */
   position: GraphPoint;
 }
 
@@ -51,7 +64,14 @@ export declare interface GraphHandleEntry {
   /** Center of the handle, relative to its node's top-left corner */
   x: number;
   y: number;
-  measure: () => GraphPoint;
+  width: number;
+  height: number;
+  measure: () => GraphHandleBox;
+}
+
+export declare interface GraphHandleBox extends GraphPoint {
+  width: number;
+  height: number;
 }
 
 export declare interface GraphPendingConnection {
@@ -62,23 +82,13 @@ export declare interface GraphPendingConnection {
 
 export declare interface GraphStoreOptions {
   toGraphPoint: (clientX: number, clientY: number) => GraphPoint;
+  connectionRadius?: number;
   onConnect?: (connection: GraphConnection) => void;
   onConnectStart?: (from: GraphHandleInfo) => void;
   onConnectEnd?: (params: GraphConnectEndParams) => void;
   isValidConnection?: (connection: GraphConnection) => boolean;
 }
 
-export const CONNECTION_KEY = 'connection';
-export const CONNECTION_CURSOR_KEY = 'connection:cursor';
-export const NODES_KEY = 'nodes';
-export const nodeKey = (id: string) => `node:${id}`;
-
-/**
- * Small external store shared by a Graph and its nodes, handles
- * & edges. Updates are scoped by key (one per node + the pending
- * connection) so that moving a node only re-renders the edges attached to
- * it, instead of the whole canvas.
- */
 export class GraphStore {
   nodes = new Map<string, GraphNodeEntry>();
   handles = new Map<string, Map<string, GraphHandleEntry>>();
@@ -88,10 +98,10 @@ export class GraphStore {
     toGraphPoint: (x, y) => ({ x, y }),
   };
 
-  private _listeners = new Map<string, Set<() => void>>();
-  private _versions = new Map<string, number>();
+  private _listeners = new Map<GraphStoreKey, Set<() => void>>();
+  private _versions = new Map<GraphStoreKey, number>();
 
-  subscribe (keys: string[], listener: () => void) {
+  subscribe (keys: GraphStoreKey[], listener: () => void) {
     keys.forEach(key => {
       if (!this._listeners.has(key)) {
         this._listeners.set(key, new Set());
@@ -107,21 +117,16 @@ export class GraphStore {
     };
   }
 
-  getVersion (key: string) {
+  getVersion (key: GraphStoreKey) {
     return this._versions.get(key) ?? 0;
   }
 
-  emit (key: string) {
-    this._versions.set(key, this.getVersion(key) + 1);
-    this._listeners.get(key)?.forEach(listener => listener());
+  emit (...keys: GraphStoreKey[]) {
+    keys.forEach(key => {
+      this._versions.set(key, this.getVersion(key) + 1);
+      this._listeners.get(key)?.forEach(listener => listener());
+    });
   }
-
-  emitNode (id: string) {
-    this.emit(nodeKey(id));
-    this.emit(NODES_KEY);
-  }
-
-  // Nodes
 
   setNode (id: string, entry: Partial<GraphNodeEntry>) {
     const prev = this.nodes.get(id);
@@ -136,26 +141,21 @@ export class GraphStore {
     }
 
     this.nodes.set(id, next);
-    this.emitNode(id);
+    this.emit(`node:${id}`, 'nodes');
   }
 
   removeNode (id: string) {
     if (this.nodes.delete(id)) {
-      this.emitNode(id);
+      this.emit(`node:${id}`, 'nodes');
     }
   }
 
-  /**
-   * Bounding box of all the nodes, in graph coordinates
-   */
-  getBounds () {
-    const nodes = Array.from(this.nodes.values());
-
-    if (!nodes.length) {
+  getBounds (): GraphBounds {
+    if (!this.nodes.size) {
       return { minX: 0, minY: 0, maxX: 0, maxY: 0 };
     }
 
-    return nodes.reduce((bounds, node) => ({
+    return Array.from(this.nodes.values()).reduce((bounds, node) => ({
       minX: Math.min(bounds.minX, node.x),
       minY: Math.min(bounds.minY, node.y),
       maxX: Math.max(bounds.maxX, node.x + node.width),
@@ -168,54 +168,45 @@ export class GraphStore {
     });
   }
 
-  // Handles
-
   setHandle (
     nodeId: string,
     handleId: string,
-    entry: Omit<GraphHandleEntry, 'x' | 'y'>,
+    entry: Omit<GraphHandleEntry, keyof GraphHandleBox>,
   ) {
     if (!this.handles.has(nodeId)) {
       this.handles.set(nodeId, new Map());
     }
 
-    const { x, y } = entry.measure();
-    this.handles.get(nodeId).set(handleId, { ...entry, x, y });
-    this.emit(nodeKey(nodeId));
+    this.handles.get(nodeId).set(handleId, { ...entry, ...entry.measure() });
+    this.emit(`node:${nodeId}`);
   }
 
   removeHandle (nodeId: string, handleId: string) {
     if (this.handles.get(nodeId)?.delete(handleId)) {
-      this.emit(nodeKey(nodeId));
+      this.emit(`node:${nodeId}`);
     }
   }
 
-  /**
-   * Re-measure every handle of a node, usually after it has been resized
-   */
   measureHandles (nodeId: string) {
     let changed = false;
 
     this.handles.get(nodeId)?.forEach(handle => {
-      const { x, y } = handle.measure();
+      const box = handle.measure();
 
-      if (x !== handle.x || y !== handle.y) {
-        handle.x = x;
-        handle.y = y;
+      if (
+        box.x !== handle.x || box.y !== handle.y ||
+        box.width !== handle.width || box.height !== handle.height
+      ) {
+        Object.assign(handle, box);
         changed = true;
       }
     });
 
     if (changed) {
-      this.emit(nodeKey(nodeId));
+      this.emit(`node:${nodeId}`);
     }
   }
 
-  /**
-   * Returns the absolute (canvas) position of a node's handle. Falls back to
-   * the first handle of the right type, then to the middle of the node's
-   * right (source) or left (target) side if it doesn't have any handle.
-   */
   getAnchor (
     nodeId: string,
     handleId: string | undefined,
@@ -247,8 +238,6 @@ export class GraphStore {
     };
   }
 
-  // Connections
-
   getConnection (
     from: GraphHandleInfo,
     to: GraphHandleInfo | null,
@@ -279,8 +268,49 @@ export class GraphStore {
     this.connection = { from, hovered: null, hoveredValid: false };
     this.cursor = cursor;
     this.options.onConnectStart?.(from);
-    this.emit(CONNECTION_KEY);
-    this.emit(CONNECTION_CURSOR_KEY);
+    this.emit('connection', 'connection:cursor');
+  }
+
+  findClosestHandle (cursor: GraphPoint): GraphHandleInfo | null {
+    const from = this.connection?.from;
+    const radius = this.options.connectionRadius ?? 0;
+    let closest: { info: GraphHandleInfo; distance: number; valid: boolean };
+
+    this.handles.forEach((handles, nodeId) => {
+      const node = this.nodes.get(nodeId);
+
+      if (!node) {
+        return;
+      }
+
+      handles.forEach((handle, handleId) => {
+        if (from?.nodeId === nodeId && from?.handleId === handleId) {
+          return;
+        }
+
+        const distance = Math.hypot(
+          Math.max(Math.abs(cursor.x - node.x - handle.x) - handle.width / 2, 0),
+          Math.max(Math.abs(cursor.y - node.y - handle.y) - handle.height / 2, 0),
+        );
+
+        if (distance > radius) {
+          return;
+        }
+
+        const info = { nodeId, handleId, type: handle.type };
+        const valid = !from || !!this.getConnection(from, info);
+
+        if (
+          !closest ||
+          (valid && !closest.valid) ||
+          (valid === closest.valid && distance < closest.distance)
+        ) {
+          closest = { info, distance, valid };
+        }
+      });
+    });
+
+    return closest?.info ?? null;
   }
 
   moveConnection (cursor: GraphPoint) {
@@ -289,11 +319,18 @@ export class GraphStore {
     }
 
     this.cursor = cursor;
-    this.emit(CONNECTION_CURSOR_KEY);
+    this.hoverHandle(this.findClosestHandle(cursor));
+    this.emit('connection:cursor');
   }
 
   hoverHandle (handle: GraphHandleInfo | null) {
-    if (!this.connection) {
+    const hovered = this.connection?.hovered;
+
+    if (
+      !this.connection ||
+      (hovered?.nodeId === handle?.nodeId &&
+        hovered?.handleId === handle?.handleId)
+    ) {
       return;
     }
 
@@ -302,7 +339,7 @@ export class GraphStore {
       hovered: handle,
       hoveredValid: !!this.getConnection(this.connection.from, handle),
     };
-    this.emit(CONNECTION_KEY);
+    this.emit('connection');
   }
 
   endConnection (cursor: GraphPoint) {
@@ -310,12 +347,12 @@ export class GraphStore {
       return;
     }
 
+    this.hoverHandle(this.findClosestHandle(cursor));
+
     const { from, hovered } = this.connection;
     const connection = this.getConnection(from, hovered);
 
-    this.connection = null;
-    this.emit(CONNECTION_KEY);
-    this.emit(CONNECTION_CURSOR_KEY);
+    this.cancelConnection();
 
     if (connection) {
       this.options.onConnect?.(connection);
@@ -335,7 +372,6 @@ export class GraphStore {
     }
 
     this.connection = null;
-    this.emit(CONNECTION_KEY);
-    this.emit(CONNECTION_CURSOR_KEY);
+    this.emit('connection', 'connection:cursor');
   }
 }

@@ -107,7 +107,6 @@ export const InsideInfiniteCanvas = () => {
     >
       <Graph
         onConnect={onConnect}
-        // Prevent a node from being connected to itself
         isValidConnection={c => c.source !== c.target}
       >
         { nodes.map(node => (
@@ -244,12 +243,6 @@ export const HandlesInsideContent = () => {
           { options.map(option => (
             <div key={option.id}>
               <hr className="my-2 -mx-[15px] opacity-20" />
-              {/*
-                * `relative` makes the handle center vertically on this row,
-                * negative margins stretch the row to the card's edges so
-                * the handle sits on the border instead of inside the
-                * card's padding
-                */}
               <div className="relative -mx-[15px] px-[15px] py-1">
                 { option.label }
                 <GraphHandle id={option.id} type="source" />

@@ -195,11 +195,9 @@ export {
   type GraphConnectionLineProps,
 } from './Graph/ConnectionLine';
 export {
-  NODES_KEY,
-  CONNECTION_KEY,
-  CONNECTION_CURSOR_KEY,
-  nodeKey,
   type GraphStore,
+  type GraphStoreKey,
+  type GraphBounds,
   type GraphStoreOptions,
   type GraphNodeEntry,
   type GraphHandleEntry,
@@ -214,7 +212,6 @@ export {
 } from './Graph/store';
 export {
   default as GraphEdge,
-  ARROW_VIEWBOX,
   type GraphEdgeRef,
   type GraphEdgeProps,
   type GraphEdgeLineStyle,
@@ -224,6 +221,8 @@ export {
   getBezierPath,
   getStraightPath,
   getStepPath,
+  getBoundsBox,
+  getOppositePosition,
   type GraphEdgeType,
   type GraphEdgePath,
   type GraphEdgePathOptions,
@@ -235,7 +234,6 @@ export {
 } from './GraphHandle';
 export {
   default as GraphNode,
-  NO_DRAG_SELECTOR,
   type GraphNodeRef,
   type GraphNodeProps,
   type DragState,
@@ -430,7 +428,7 @@ export {
   useInfiniteCanvasCursor,
   useGraph,
   useGraphNode,
-  useGraphSubscription,
+  useGraphSelector,
   useGraphEdgeAnchors,
 } from './hooks';
 

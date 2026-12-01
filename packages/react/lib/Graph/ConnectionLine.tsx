@@ -1,62 +1,63 @@
-import type { GraphAnchor, GraphHandlePosition } from './store';
-import { CONNECTION_CURSOR_KEY, CONNECTION_KEY } from './store';
-import { type GraphEdgeType, getEdgePath } from '../GraphEdge/paths';
-import { useGraph, useGraphSubscription } from '../hooks';
+import { type CSSProperties, useCallback, useMemo } from 'react';
+
+import type { GraphAnchor, GraphStore } from './store';
+import {
+  type GraphEdgeType,
+  getBoundsBox,
+  getEdgePath,
+  getOppositePosition,
+} from '../GraphEdge/paths';
+import { useGraphSelector } from '../hooks';
 
 export declare interface GraphConnectionLineProps {
+  /** Path style of the line */
   type?: GraphEdgeType;
 }
 
-const OPPOSITES: Record<GraphHandlePosition, GraphHandlePosition> = {
-  top: 'bottom',
-  right: 'left',
-  bottom: 'top',
-  left: 'right',
-};
-
-/**
- * Line following the pointer while a connection is being dragged from a
- * handle. Rendered automatically by <Graph />.
- */
 const GraphConnectionLine = ({ type = 'bezier' }: GraphConnectionLineProps) => {
-  const graph = useGraph();
+  const selector = useCallback((graph: GraphStore) => {
+    const pending = graph.connection;
+    const from = pending && graph.getAnchor(
+      pending.from.nodeId,
+      pending.from.handleId,
+      pending.from.type,
+    );
 
-  useGraphSubscription([CONNECTION_KEY, CONNECTION_CURSOR_KEY]);
+    if (!from) {
+      return null;
+    }
 
-  const pending = graph?.connection;
-  const from = pending &&
-    graph.getAnchor(pending.from.nodeId, pending.from.handleId, pending.from.type);
+    const { hovered, hoveredValid } = pending;
+    const to: GraphAnchor = (
+      hovered && hoveredValid &&
+      graph.getAnchor(hovered.nodeId, hovered.handleId, hovered.type)
+    ) || { ...graph.cursor, position: getOppositePosition(from.position) };
 
-  if (!from) {
+    return getEdgePath(type, from, to);
+  }, [type]);
+
+  const edge = useGraphSelector(['connection', 'connection:cursor'], selector);
+
+  const box = useMemo(() => edge && getBoundsBox(edge.bounds), [edge]);
+
+  const style = useMemo<CSSProperties>(() => ({
+    ...box,
+    position: 'absolute',
+    overflow: 'visible',
+    pointerEvents: 'none',
+  }), [box]);
+
+  if (!edge) {
     return null;
   }
-
-  // Snap to the hovered handle if it would make a valid connection
-  const hovered = pending.hovered;
-  const to: GraphAnchor = (
-    hovered && pending.hoveredValid &&
-    graph.getAnchor(hovered.nodeId, hovered.handleId, hovered.type)
-  ) || { ...graph.cursor, position: OPPOSITES[from.position] };
-
-  const { path, bounds } = getEdgePath(type, from, to);
-  const width = Math.max(bounds.maxX - bounds.minX, 1);
-  const height = Math.max(bounds.maxY - bounds.minY, 1);
 
   return (
     <svg
       className="junipero graph-connection-line"
-      style={{
-        position: 'absolute',
-        left: bounds.minX,
-        top: bounds.minY,
-        width,
-        height,
-        overflow: 'visible',
-        pointerEvents: 'none',
-      }}
-      viewBox={`${bounds.minX} ${bounds.minY} ${width} ${height}`}
+      style={style}
+      viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}
     >
-      <path className="graph-connection-line-path" d={path} fill="none" />
+      <path className="graph-connection-line-path" d={edge.path} fill="none" />
     </svg>
   );
 };

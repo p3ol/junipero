@@ -1,8 +1,10 @@
 import {
+  type CSSProperties,
   type RefObject,
   useCallback,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -11,12 +13,12 @@ import { classNames } from '@junipero/core';
 import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
 import type { GraphEdgeType } from '../GraphEdge/paths';
 import {
+  type GraphBounds,
   type GraphConnectEndParams,
   type GraphConnection,
   type GraphHandleInfo,
   type GraphPoint,
   GraphStore,
-  NODES_KEY,
 } from './store';
 import { GraphContext } from '../contexts';
 import GraphConnectionLine from './ConnectionLine';
@@ -24,7 +26,7 @@ import GraphConnectionLine from './ConnectionLine';
 export declare interface GraphRef extends JuniperoRef {
   store: GraphStore;
   /** Bounding box of all the nodes, in graph coordinates */
-  getBounds: () => ReturnType<GraphStore['getBounds']>;
+  getBounds: () => GraphBounds;
   /** Converts a screen (client) position to graph coordinates */
   toGraphPoint: (clientX: number, clientY: number) => GraphPoint;
   innerRef: RefObject<HTMLDivElement | null>;
@@ -41,16 +43,22 @@ export declare interface GraphProps extends
   autoSize?: boolean;
   /** Path style of the line drawn while dragging a new connection */
   connectionLineType?: GraphEdgeType;
+  /**
+   * Distance (in graph pixels) around a handle within which a dragged
+   * connection snaps to it, so handles don't need to be precisely targeted.
+   * Set it to 0 to only snap when the pointer is right over a handle.
+   */
+  connectionRadius?: number;
+  /**
+   * Size of the hidden element used to find the graph's on-screen origin
+   * & scale, whatever css transforms are applied to its parents
+   */
+  probeSize?: number;
   onConnect?: (connection: GraphConnection) => void;
   onConnectStart?: (from: GraphHandleInfo) => void;
   onConnectEnd?: (params: GraphConnectEndParams) => void;
   isValidConnection?: (connection: GraphConnection) => boolean;
 }
-
-// Size of the hidden element used to find the graph's on-screen origin and
-// scale, whatever css transforms are applied to its parents.
-// ps: This doesn't need to be a customizable prop
-export const PROBE_SIZE = 100;
 
 const Graph = ({
   ref,
@@ -59,6 +67,8 @@ const Graph = ({
   children,
   autoSize = true,
   connectionLineType = 'bezier',
+  connectionRadius = 20,
+  probeSize = 100,
   onConnect,
   onConnectStart,
   onConnectEnd,
@@ -72,38 +82,45 @@ const Graph = ({
 
   const toGraphPoint = useCallback((clientX: number, clientY: number) => {
     const rect = probeRef.current?.getBoundingClientRect();
-    const scaleX = (rect?.width || PROBE_SIZE) / PROBE_SIZE;
-    const scaleY = (rect?.height || PROBE_SIZE) / PROBE_SIZE;
+    const scaleX = (rect?.width || probeSize) / probeSize;
+    const scaleY = (rect?.height || probeSize) / probeSize;
 
     return {
       x: (clientX - (rect?.left ?? 0)) / scaleX,
       y: (clientY - (rect?.top ?? 0)) / scaleY,
     };
-  }, []);
+  }, [probeSize]);
+
+  const getBounds = useCallback(() => store.getBounds(), [store]);
 
   useLayoutEffect(() => {
     store.options = {
       toGraphPoint,
+      connectionRadius,
       onConnect,
       onConnectStart,
       onConnectEnd,
       isValidConnection,
     };
-  });
+  }, [
+    store,
+    toGraphPoint,
+    connectionRadius,
+    onConnect,
+    onConnectStart,
+    onConnectEnd,
+    isValidConnection,
+  ]);
 
   useImperativeHandle(ref, () => ({
     store,
-    getBounds: () => store.getBounds(),
+    getBounds,
     toGraphPoint,
     innerRef,
     isJunipero: true,
-  }), [store, toGraphPoint]);
+  }), [store, getBounds, toGraphPoint]);
 
-  // Applied directly to the DOM (instead of through state) so that the
-  // bounds are already correct for any parent layout effect (e.g. an
-  // InfiniteCanvas fitting its content into view on mount), and so that
-  // moving a node doesn't re-render the whole graph
-  useLayoutEffect(() => {
+  const applyBounds = useCallback(() => {
     const elmt = innerRef.current;
     const content = contentRef.current;
 
@@ -111,35 +128,55 @@ const Graph = ({
       return;
     }
 
-    if (!autoSize) {
-      content.style.left = '0px';
-      content.style.top = '0px';
+    const { minX, minY, maxX, maxY } = autoSize
+      ? store.getBounds()
+      : { minX: 0, minY: 0, maxX: 0, maxY: 0 };
 
-      return;
+    if (autoSize) {
+      Object.assign(elmt.style, {
+        left: `${minX}px`,
+        top: `${minY}px`,
+        width: `${maxX - minX}px`,
+        height: `${maxY - minY}px`,
+      });
     }
 
-    const applyBounds = () => {
-      const { minX, minY, maxX, maxY } = store.getBounds();
+    Object.assign(content.style, { left: `${-minX}px`, top: `${-minY}px` });
+  }, [store, autoSize]);
 
-      elmt.style.left = `${minX}px`;
-      elmt.style.top = `${minY}px`;
-      elmt.style.width = `${maxX - minX}px`;
-      elmt.style.height = `${maxY - minY}px`;
-      content.style.left = `${-minX}px`;
-      content.style.top = `${-minY}px`;
-    };
+  useLayoutEffect(() => {
+    const elmt = innerRef.current;
 
     applyBounds();
 
-    const unsubscribe = store.subscribe([NODES_KEY], applyBounds);
+    if (!autoSize) {
+      return;
+    }
+
+    const unsubscribe = store.subscribe(['nodes'], applyBounds);
 
     return () => {
       unsubscribe();
       ['left', 'top', 'width', 'height'].forEach(prop => {
-        elmt.style.removeProperty(prop);
+        elmt?.style.removeProperty(prop);
       });
     };
-  }, [store, autoSize]);
+  }, [store, autoSize, applyBounds]);
+
+  const rootStyle = useMemo<CSSProperties>(() => ({
+    position: 'relative',
+    ...style,
+  }), [style]);
+
+  const probeStyle = useMemo<CSSProperties>(() => ({
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    width: probeSize,
+    height: probeSize,
+    visibility: 'hidden',
+    pointerEvents: 'none',
+  }), [probeSize]);
 
   return (
     <GraphContext value={store}>
@@ -151,7 +188,7 @@ const Graph = ({
           { 'auto-size': autoSize },
           className,
         )}
-        style={{ position: 'relative', ...style }}
+        style={rootStyle}
       >
         <div
           ref={contentRef}
@@ -162,15 +199,7 @@ const Graph = ({
             ref={probeRef}
             className="graph-probe"
             aria-hidden="true"
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              width: PROBE_SIZE,
-              height: PROBE_SIZE,
-              visibility: 'hidden',
-              pointerEvents: 'none',
-            }}
+            style={probeStyle}
           />
           { children }
           <GraphConnectionLine type={connectionLineType} />

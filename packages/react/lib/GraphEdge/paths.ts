@@ -1,5 +1,6 @@
 import type {
   GraphAnchor,
+  GraphBounds,
   GraphHandlePosition,
   GraphPoint,
 } from '../Graph/store';
@@ -13,7 +14,7 @@ export declare interface GraphEdgePath {
   labelX: number;
   labelY: number;
   /** Bounding box of the path (including control points) */
-  bounds: { minX: number; minY: number; maxX: number; maxY: number };
+  bounds: GraphBounds;
 }
 
 export declare interface GraphEdgePathOptions {
@@ -23,15 +24,35 @@ export declare interface GraphEdgePathOptions {
   borderRadius?: number;
 }
 
-const getBounds = (points: GraphPoint[]) => ({
+const getBounds = (points: GraphPoint[]): GraphBounds => ({
   minX: Math.min(...points.map(p => p.x)),
   minY: Math.min(...points.map(p => p.y)),
   maxX: Math.max(...points.map(p => p.x)),
   maxY: Math.max(...points.map(p => p.y)),
 });
 
+export const getBoundsBox = ({ minX, minY, maxX, maxY }: GraphBounds) => ({
+  left: minX,
+  top: minY,
+  width: Math.max(maxX - minX, 1),
+  height: Math.max(maxY - minY, 1),
+});
+
 const isHorizontal = (position: GraphHandlePosition) =>
   position === 'left' || position === 'right';
+
+export const getOppositePosition = (
+  position: GraphHandlePosition,
+): GraphHandlePosition => {
+  switch (position) {
+    case 'top': return 'bottom';
+    case 'right': return 'left';
+    case 'bottom': return 'top';
+    case 'left':
+    default:
+      return 'right';
+  }
+};
 
 const getControlOffset = (distance: number, curvature: number) =>
   distance >= 0 ? 0.5 * distance : curvature * 25 * Math.sqrt(-distance);
@@ -65,10 +86,8 @@ export const getBezierPath = (
   return {
     path: `M${source.x},${source.y} ` +
       `C${c1.x},${c1.y} ${c2.x},${c2.y} ${target.x},${target.y}`,
-    // Cubic bezier at t = 0.5
     labelX: (source.x + 3 * c1.x + 3 * c2.x + target.x) / 8,
     labelY: (source.y + 3 * c1.y + 3 * c2.y + target.y) / 8,
-    // A bezier curve always fits inside the hull of its control points
     bounds: getBounds([source, c1, c2, target]),
   };
 };

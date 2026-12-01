@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   type ReactNode,
   type RefObject,
   useId,
@@ -10,7 +11,7 @@ import { classNames } from '@junipero/core';
 
 import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
 import { useGraphEdgeAnchors } from '../hooks';
-import { type GraphEdgeType, getEdgePath } from './paths';
+import { type GraphEdgeType, getBoundsBox, getEdgePath } from './paths';
 
 export declare type GraphEdgeLineStyle = 'solid' | 'dashed' | 'dotted';
 
@@ -52,10 +53,6 @@ export declare interface GraphEdgeProps extends Omit<
   interactionWidth?: number;
 }
 
-// The arrow is drawn in a fixed viewBox, then scaled to `arrowSize`, so that
-// its tip always stays on the end of the path
-export const ARROW_VIEWBOX = 10;
-
 const GraphEdge = ({
   ref,
   source,
@@ -88,7 +85,7 @@ const GraphEdge = ({
   useImperativeHandle(ref, () => ({
     innerRef,
     isJunipero: true,
-  }));
+  }), []);
 
   const edge = useMemo(() => (
     anchors.source && anchors.target
@@ -99,16 +96,25 @@ const GraphEdge = ({
       : null
   ), [anchors, type, curvature, borderRadius]);
 
+  const box = useMemo(() => edge && getBoundsBox(edge.bounds), [edge]);
+
+  const svgStyle = useMemo<CSSProperties>(() => ({
+    ...style,
+    ...box,
+    position: 'absolute',
+    overflow: 'visible',
+  }), [style, box]);
+
+  const labelStyle = useMemo<CSSProperties>(() => edge && ({
+    position: 'absolute',
+    left: edge.labelX,
+    top: edge.labelY,
+    transform: 'translate(-50%, -50%)',
+  }), [edge]);
+
   if (!edge) {
     return null;
   }
-
-  // Size the svg to the path's bounding box so it doesn't catch events (or
-  // count in layout computations) outside of it. Strokes & markers can
-  // still overflow thanks to `overflow: visible`.
-  const { minX, minY, maxX, maxY } = edge.bounds;
-  const width = Math.max(maxX - minX, 1);
-  const height = Math.max(maxY - minY, 1);
 
   return (
     <>
@@ -124,36 +130,23 @@ const GraphEdge = ({
           { animated, selected },
           className,
         )}
-        style={{
-          ...style,
-          position: 'absolute',
-          left: minX,
-          top: minY,
-          width,
-          height,
-          overflow: 'visible',
-        }}
-        viewBox={`${minX} ${minY} ${width} ${height}`}
+        style={svgStyle}
+        viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}
       >
         { arrow && (
           <defs>
             <marker
               id={markerId}
               className="graph-edge-arrow"
-              viewBox={`0 0 ${ARROW_VIEWBOX} ${ARROW_VIEWBOX}`}
-              refX={ARROW_VIEWBOX}
-              refY={ARROW_VIEWBOX / 2}
+              viewBox="0 0 10 10"
+              refX={10}
+              refY={5}
               markerWidth={arrowSize}
               markerHeight={arrowSize}
               markerUnits="userSpaceOnUse"
               orient="auto-start-reverse"
             >
-              <path
-                d={
-                  `M0,0 L${ARROW_VIEWBOX},${ARROW_VIEWBOX / 2} ` +
-                  `L0,${ARROW_VIEWBOX} z`
-                }
-              />
+              <path d="M0,0 L10,5 L0,10 z" />
             </marker>
           </defs>
         ) }
@@ -177,12 +170,7 @@ const GraphEdge = ({
       { label !== undefined && label !== null && (
         <div
           className={classNames('junipero graph-edge-label', { selected })}
-          style={{
-            position: 'absolute',
-            left: edge.labelX,
-            top: edge.labelY,
-            transform: 'translate(-50%, -50%)',
-          }}
+          style={labelStyle}
         >
           { label }
         </div>

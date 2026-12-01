@@ -4,18 +4,19 @@ import {
   useCallback,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
 } from 'react';
 import { classNames } from '@junipero/core';
 
 import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
-import {
-  type GraphHandleInfo,
-  type GraphHandlePosition,
-  type GraphHandleType,
-  CONNECTION_KEY,
+import type {
+  GraphHandleInfo,
+  GraphHandlePosition,
+  GraphHandleType,
+  GraphStore,
 } from '../Graph/store';
-import { useGraph, useGraphNode, useGraphSubscription } from '../hooks';
+import { useGraph, useGraphNode, useGraphSelector } from '../hooks';
 
 export declare interface GraphHandleRef extends JuniperoRef {
   id: string;
@@ -48,8 +49,6 @@ const GraphHandle = ({
   connectable = true,
   className,
   onPointerDown,
-  onPointerEnter,
-  onPointerLeave,
   ...rest
 }: GraphHandleProps) => {
   const id = idProp ?? type;
@@ -57,8 +56,10 @@ const GraphHandle = ({
   const node = useGraphNode();
   const nodeId = node?.id;
   const innerRef = useRef<HTMLDivElement>(null);
-
-  useGraphSubscription([CONNECTION_KEY]);
+  const pending = useGraphSelector(
+    ['connection'],
+    useCallback((g: GraphStore) => g.connection, []),
+  );
 
   useImperativeHandle(ref, () => ({
     id,
@@ -68,8 +69,6 @@ const GraphHandle = ({
     isJunipero: true,
   }), [id, nodeId, type]);
 
-  // Center of the handle relative to its node, ignoring any css transform
-  // applied to the graph (e.g. zoom), as offsets are unscaled
   const measure = useCallback(() => {
     const elmt = innerRef.current;
     const nodeElmt = node?.innerRef.current;
@@ -83,10 +82,10 @@ const GraphHandle = ({
       current = current.offsetParent as HTMLElement | null;
     }
 
-    return {
-      x: x + (elmt?.offsetWidth ?? 0) / 2,
-      y: y + (elmt?.offsetHeight ?? 0) / 2,
-    };
+    const width = elmt?.offsetWidth ?? 0;
+    const height = elmt?.offsetHeight ?? 0;
+
+    return { x: x + width / 2, y: y + height / 2, width, height };
   }, [node]);
 
   useLayoutEffect(() => {
@@ -101,31 +100,28 @@ const GraphHandle = ({
     };
   }, [graph, nodeId, id, type, position, connectable, measure]);
 
-  const info: GraphHandleInfo = { nodeId, handleId: id, type };
-  const pending = graph?.connection;
+  const info = useMemo<GraphHandleInfo>(() => ({
+    nodeId,
+    handleId: id,
+    type,
+  }), [nodeId, id, type]);
+
   const isOrigin = pending?.from.nodeId === nodeId &&
     pending?.from.handleId === id;
   const isHovered = pending?.hovered?.nodeId === nodeId &&
     pending?.hovered?.handleId === id;
 
-  const onPointerDown_ = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const onPointerDown_ = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
     onPointerDown?.(e);
 
     if (!graph || !nodeId || !connectable || e.button !== 0) {
       return;
     }
 
-    // Prevent the node from being dragged & text from being selected
     e.preventDefault();
     e.stopPropagation();
 
     const pointerId = e.pointerId;
-
-    // Touch pointers are implicitly captured by the element they started on,
-    // which would prevent other handles from receiving pointerenter events
-    if (e.currentTarget.hasPointerCapture?.(pointerId)) {
-      e.currentTarget.releasePointerCapture(pointerId);
-    }
 
     const toGraphPoint = (evt: PointerEvent | ReactPointerEvent) =>
       graph.options.toGraphPoint(evt.clientX, evt.clientY);
@@ -136,49 +132,27 @@ const GraphHandle = ({
       }
     };
 
-    const onUp = (evt: PointerEvent) => {
+    const onEnd = (evt: PointerEvent) => {
       if (evt.pointerId !== pointerId) {
         return;
       }
 
       globalThis.removeEventListener('pointermove', onMove);
-      globalThis.removeEventListener('pointerup', onUp);
-      globalThis.removeEventListener('pointercancel', onCancel);
-      graph.endConnection(toGraphPoint(evt));
-    };
+      globalThis.removeEventListener('pointerup', onEnd);
+      globalThis.removeEventListener('pointercancel', onEnd);
 
-    const onCancel = (evt: PointerEvent) => {
-      if (evt.pointerId !== pointerId) {
-        return;
+      if (evt.type === 'pointercancel') {
+        graph.cancelConnection();
+      } else {
+        graph.endConnection(toGraphPoint(evt));
       }
-
-      globalThis.removeEventListener('pointermove', onMove);
-      globalThis.removeEventListener('pointerup', onUp);
-      globalThis.removeEventListener('pointercancel', onCancel);
-      graph.cancelConnection();
     };
 
     globalThis.addEventListener('pointermove', onMove);
-    globalThis.addEventListener('pointerup', onUp);
-    globalThis.addEventListener('pointercancel', onCancel);
+    globalThis.addEventListener('pointerup', onEnd);
+    globalThis.addEventListener('pointercancel', onEnd);
     graph.startConnection(info, toGraphPoint(e));
-  };
-
-  const onPointerEnter_ = (e: ReactPointerEvent<HTMLDivElement>) => {
-    onPointerEnter?.(e);
-
-    if (graph?.connection && !isOrigin) {
-      graph.hoverHandle(info);
-    }
-  };
-
-  const onPointerLeave_ = (e: ReactPointerEvent<HTMLDivElement>) => {
-    onPointerLeave?.(e);
-
-    if (isHovered) {
-      graph.hoverHandle(null);
-    }
-  };
+  }, [onPointerDown, graph, nodeId, connectable, info]);
 
   return (
     <div
@@ -200,8 +174,6 @@ const GraphHandle = ({
         className,
       )}
       onPointerDown={onPointerDown_}
-      onPointerEnter={onPointerEnter_}
-      onPointerLeave={onPointerLeave_}
     />
   );
 };

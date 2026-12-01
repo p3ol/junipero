@@ -31,10 +31,6 @@ import Graph, { type GraphRef } from '.';
 
 export default { title: 'react/Graph/Workflow Editor' };
 
-// ---------------------------------------------------------------------------
-// Model
-// ---------------------------------------------------------------------------
-
 type Kind = 'trigger' | 'condition' | 'action' | 'delay' | 'end';
 type Status = 'running' | 'done';
 
@@ -132,8 +128,6 @@ const createEdge = (
   ...rest,
 });
 
-/** Would adding source -> target make a loop? (i.e. is source reachable
- * from target) */
 const createsCycle = (edges: WorkflowEdge[], { source, target }: GraphConnection) => {
   const stack = [target];
   const seen = new Set<string>();
@@ -159,10 +153,6 @@ const isOutputUsed = (
   nodeId: string,
   handleId: string,
 ) => edges.some(e => e.source === nodeId && e.sourceHandle === handleId);
-
-// ---------------------------------------------------------------------------
-// Auto layout: layered (longest path) + barycenter ordering
-// ---------------------------------------------------------------------------
 
 const COLUMN_WIDTH = 340;
 const ROW_GAP = 40;
@@ -210,7 +200,6 @@ const layout = (nodes: WorkflowNode[], edges: WorkflowEdge[]) => {
   const positions = new Map<string, GraphPoint>();
   const byId = new Map(nodes.map(n => [n.id, n]));
 
-  // Order each layer by the average position of its parents' outputs
   const barycenter = (node: WorkflowNode) => {
     const incoming = parents.get(node.id) || [];
 
@@ -244,10 +233,6 @@ const layout = (nodes: WorkflowNode[], edges: WorkflowEdge[]) => {
 
   return nodes.map(n => ({ ...n, ...positions.get(n.id) }));
 };
-
-// ---------------------------------------------------------------------------
-// Initial data: a (very) simplified paywall journey
-// ---------------------------------------------------------------------------
 
 const node = (
   id: string,
@@ -321,9 +306,6 @@ const stopPropagation = {
   onMouseDown: (e: SyntheticEvent) => e.stopPropagation(),
 };
 
-// Overlay layout is done with inline styles: junipero's theme isn't in a css
-// layer, so its rules (e.g. `.junipero.card { display: block; padding }`)
-// would win over tailwind's (layered) utilities
 const OVERLAY: Record<string, CSSProperties> = {
   toolbar: {
     position: 'absolute',
@@ -381,11 +363,6 @@ const OVERLAY: Record<string, CSSProperties> = {
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-// ---------------------------------------------------------------------------
-// Node
-// ---------------------------------------------------------------------------
-
-/** Uses the node context to display the id of the node it is rendered in */
 const NodeIdBadge = () => {
   const graphNode = useGraphNode();
 
@@ -482,7 +459,6 @@ const WorkflowNodeView = ({
       </div>
 
       { node.branches?.map(branch => (
-        // Each branch row is positioned so its handle sits at its own level
         <div
           key={branch.id}
           className={
@@ -534,10 +510,6 @@ const WorkflowNodeView = ({
   );
 };
 
-// ---------------------------------------------------------------------------
-// Editor
-// ---------------------------------------------------------------------------
-
 export const WorkflowEditor = () => {
   const canvasRef = useRef<InfiniteCanvasRef>(null);
   const graphRef = useRef<GraphRef>(null);
@@ -565,8 +537,6 @@ export const WorkflowEditor = () => {
   const branchLabels = useMemo(() => new Map(
     nodes.flatMap(n => (n.branches || []).map(b => [`${n.id}.${b.id}`, b.label]))
   ), [nodes]);
-
-  // Mutations ---------------------------------------------------------------
 
   const updateNode = (id: string, changes: Partial<WorkflowNode>) =>
     setNodes(ns => ns.map(n => n.id === id ? { ...n, ...changes } : n));
@@ -627,11 +597,8 @@ export const WorkflowEditor = () => {
 
   const tidyUp = () => {
     setNodes(ns => layout(ns, edges));
-    // Wait for the new positions to be rendered (and measured)
     setTimeout(() => canvasRef.current?.fitIntoView(400), 50);
   };
-
-  // Connections -------------------------------------------------------------
 
   const isValidConnection = (c: GraphConnection) =>
     c.source !== c.target &&
@@ -651,7 +618,6 @@ export const WorkflowEditor = () => {
     setHint(null);
     lastConnectEnd.current = Date.now();
 
-    // Dropped on empty space: offer to create a node already connected
     if (
       !connection && !to &&
       !(from.type === 'source' && isOutputUsed(edges, from.nodeId, from.handleId))
@@ -659,8 +625,6 @@ export const WorkflowEditor = () => {
       setDropMenu({ from, position });
     }
   };
-
-  // Run simulation ----------------------------------------------------------
 
   const stop = () => {
     runId.current++;
@@ -696,7 +660,6 @@ export const WorkflowEditor = () => {
       setStatuses(s => ({ ...s, [nodeId]: 'done' }));
 
       const outgoing = snapshot.edges.filter(e => e.source === nodeId);
-      // Conditions pick a random branch, to make each run a bit different
       const next = outgoing[Math.floor(Math.random() * outgoing.length)];
 
       if (!next) {
@@ -716,8 +679,6 @@ export const WorkflowEditor = () => {
   useEffect(() => () => {
     runId.current++;
   }, []);
-
-  // Keyboard ----------------------------------------------------------------
 
   useEffect(() => {
     const isTyping = (e: KeyboardEvent) =>
@@ -760,8 +721,6 @@ export const WorkflowEditor = () => {
     };
   });
 
-  // Palette drag & drop -----------------------------------------------------
-
   const onDragOver = (e: DragEvent) => {
     if (e.dataTransfer.types.includes(DRAG_TYPE)) {
       e.preventDefault();
@@ -781,7 +740,6 @@ export const WorkflowEditor = () => {
     addNode(kind, { x: point.x - 120, y: point.y - 20 });
   };
 
-  // Drop menu position: graph -> screen (relative to the canvas element)
   const dropMenuStyle = (): CSSProperties => {
     const { zoom = 1, offsetX = 0, offsetY = 0 } = canvasRef.current || {};
 
@@ -808,7 +766,6 @@ export const WorkflowEditor = () => {
       onDragOver={onDragOver}
       onDrop={onDrop}
       onClick={() => {
-        // The click following a connection drag shouldn't close its menu
         if (Date.now() - lastConnectEnd.current < 100) {
           return;
         }
@@ -818,7 +775,6 @@ export const WorkflowEditor = () => {
       }}
       overlay={(
         <>
-          {/* Toolbar */}
           <div { ...stopPropagation } style={OVERLAY.toolbar}>
             { running ? (
               <Button className="danger" onClick={stop}>Stop</Button>
@@ -849,7 +805,6 @@ export const WorkflowEditor = () => {
             </Button>
           </div>
 
-          {/* Palette */}
           <Card { ...stopPropagation } style={OVERLAY.palette}>
             <div style={OVERLAY.column}>
               <div className="font-bold">Blocks</div>
@@ -892,7 +847,6 @@ export const WorkflowEditor = () => {
             </div>
           </Card>
 
-          {/* Inspector */}
           <Card { ...stopPropagation } style={OVERLAY.inspector}>
             <div style={{ ...OVERLAY.column, gap: 12 }}>
               { selectedNode ? (
@@ -990,7 +944,6 @@ export const WorkflowEditor = () => {
             </div>
           </Card>
 
-          {/* Connection hint */}
           { hint && (
             <div
               className="px-3 py-1 rounded-full bg-black/80 text-white text-sm"
@@ -1000,7 +953,6 @@ export const WorkflowEditor = () => {
             </div>
           ) }
 
-          {/* Create-on-drop menu */}
           { dropMenu && (
             <Card
               { ...stopPropagation }
@@ -1072,7 +1024,6 @@ export const WorkflowEditor = () => {
         { edges.map(edge => {
           const isSelected = selection?.type === 'edge' &&
             selection.id === edge.id;
-          // Highlight the edges of the selected node too
           const isRelated = selection?.type === 'node' &&
             (edge.source === selection.id || edge.target === selection.id);
           const isTraversed = traversed.includes(edge.id);

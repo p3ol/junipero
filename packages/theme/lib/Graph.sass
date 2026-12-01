@@ -49,14 +49,12 @@
     cursor: auto
     user-select: text
 
-// Handles are positioned with offsets only (no transforms) because their
-// center is measured from their layout box to anchor edges
 .junipero.graph-handle
   --size: 10px
   --background-color: var(--junipero-seashell)
   --border-color: var(--junipero-slate)
   --active-color: var(--junipero-velvet)
-  --valid-color: var(--junipero-lime)
+  --valid-color: var(--active-color)
   --invalid-color: var(--junipero-grapefruit)
 
   position: absolute
@@ -120,8 +118,6 @@
     stroke-linecap: var(--stroke-linecap)
     transition: stroke .2s
 
-  // Dash patterns' lengths are divisors of 10 so the `animated` dash offset
-  // animation loops seamlessly
   &.dashed
     --stroke-dasharray: 6 4
 
@@ -143,7 +139,6 @@
     --stroke-color: var(--selected-color)
 
   &.animated
-    // A solid line would show no movement, so use dashes instead
     &.solid
       --stroke-dasharray: 5
 
