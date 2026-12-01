@@ -10,6 +10,7 @@ import {
 import { classNames } from '@junipero/core';
 
 import type {
+  GraphConnectEndParams,
   GraphConnection,
   GraphHandleInfo,
   GraphPoint,
@@ -609,17 +610,18 @@ export const WorkflowEditor = () => {
     setEdges(es => [...es, createEdge(c)]);
   };
 
-  const onConnectEnd = ({ from, to, connection, position }: {
-    from: GraphHandleInfo;
-    to: GraphHandleInfo | null;
-    connection: GraphConnection | null;
-    position: GraphPoint;
-  }) => {
+  const onConnectEnd = ({
+    from,
+    to,
+    connection,
+    position,
+    cancelled,
+  }: GraphConnectEndParams) => {
     setHint(null);
     lastConnectEnd.current = Date.now();
 
     if (
-      !connection && !to &&
+      !cancelled && !connection && !to &&
       !(from.type === 'source' && isOutputUsed(edges, from.nodeId, from.handleId))
     ) {
       setDropMenu({ from, position });

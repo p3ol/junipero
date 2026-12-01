@@ -1,6 +1,6 @@
 import { type CSSProperties, useCallback, useMemo } from 'react';
 
-import type { GraphAnchor, GraphStore } from './store';
+import type { GraphAnchor, GraphStore, GraphStoreKey } from './store';
 import {
   type GraphEdgeType,
   getBoundsBox,
@@ -15,8 +15,18 @@ export declare interface GraphConnectionLineProps {
 }
 
 const GraphConnectionLine = ({ type = 'bezier' }: GraphConnectionLineProps) => {
+  const pending = useGraphSelector(
+    ['connection'],
+    useCallback((graph: GraphStore) => graph.connection, []),
+  );
+  const keys = useMemo<GraphStoreKey[]>(() => [
+    'connection',
+    'connection:cursor',
+    ...(pending ? [`node:${pending.from.nodeId}` as const] : []),
+    ...(pending?.hovered ? [`node:${pending.hovered.nodeId}` as const] : []),
+  ], [pending]);
+
   const selector = useCallback((graph: GraphStore) => {
-    const pending = graph.connection;
     const from = pending && graph.getAnchor(
       pending.from.nodeId,
       pending.from.handleId,
@@ -34,9 +44,9 @@ const GraphConnectionLine = ({ type = 'bezier' }: GraphConnectionLineProps) => {
     ) || { ...graph.cursor, position: getOppositePosition(from.position) };
 
     return getEdgePath(type, from, to);
-  }, [type]);
+  }, [type, pending]);
 
-  const edge = useGraphSelector(['connection', 'connection:cursor'], selector);
+  const edge = useGraphSelector(keys, selector);
 
   const box = useMemo(() => edge && getBoundsBox(edge.bounds), [edge]);
 

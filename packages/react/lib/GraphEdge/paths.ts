@@ -155,16 +155,18 @@ const getDirection = (position: GraphHandlePosition): GraphPoint => {
 const dot = (from: GraphPoint, to: GraphPoint, direction: GraphPoint) =>
   (to.x - from.x) * direction.x + (to.y - from.y) * direction.y;
 
-const isCollinear = (a: GraphPoint, b: GraphPoint, c: GraphPoint) =>
-  (a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y);
+const isSamePoint = (a: GraphPoint, b: GraphPoint) =>
+  a.x === b.x && a.y === b.y;
+
+const isStraightThrough = (a: GraphPoint, b: GraphPoint, c: GraphPoint) =>
+  ((a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y)) &&
+  (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y) > 0;
 
 const simplifyPolyline = (points: GraphPoint[]) => points
-  .filter((point, i) => (
-    i === 0 || point.x !== points[i - 1].x || point.y !== points[i - 1].y
-  ))
+  .filter((point, i) => i === 0 || !isSamePoint(point, points[i - 1]))
   .filter((point, i, list) => (
     i === 0 || i === list.length - 1 ||
-    !isCollinear(list[i - 1], point, list[i + 1])
+    !isStraightThrough(list[i - 1], point, list[i + 1])
   ));
 
 const getPolylineMidpoint = (points: GraphPoint[]): GraphPoint => {
@@ -204,8 +206,35 @@ export const getStepPath = (
     x: target.x + targetDir.x * offset,
     y: target.y + targetDir.y * offset,
   };
-  const midX = (sourceOut.x + targetOut.x) / 2;
-  const midY = (sourceOut.y + targetOut.y) / 2;
+  const nodes = [source.node, target.node].filter(Boolean);
+
+  const getClearLine = (axis: 'x' | 'y') => {
+    const other = axis === 'x' ? 'y' : 'x';
+    const [min, max] = axis === 'x'
+      ? ['minX', 'maxX'] as const
+      : ['minY', 'maxY'] as const;
+    const [otherMin, otherMax] = other === 'x'
+      ? ['minX', 'maxX'] as const
+      : ['minY', 'maxY'] as const;
+    const from = Math.min(sourceOut[other], targetOut[other]);
+    const to = Math.max(sourceOut[other], targetOut[other]);
+    const crossed = nodes.filter(node => node[otherMin] < to && node[otherMax] > from);
+    const value = (sourceOut[axis] + targetOut[axis]) / 2;
+
+    if (crossed.some(node => value > node[min] && value < node[max])) {
+      const before = Math.min(...crossed.map(node => node[min])) - offset;
+      const after = Math.max(...crossed.map(node => node[max])) + offset;
+
+      return value - before <= after - value ? before : after;
+    }
+
+    return value === sourceOut[axis] && value === targetOut[axis]
+      ? value + offset
+      : value;
+  };
+
+  const midX = getClearLine('x');
+  const midY = getClearLine('y');
 
   const horizontalFirst = [{ x: targetOut.x, y: sourceOut.y }];
   const verticalFirst = [{ x: sourceOut.x, y: targetOut.y }];
@@ -222,10 +251,15 @@ export const getStepPath = (
     ? [...doubleBends, ...singleBends]
     : [...singleBends, ...doubleBends];
 
-  const bends = candidates.find(candidate => (
-    dot(sourceOut, candidate[0], sourceDir) >= 0 &&
-    dot(candidate[candidate.length - 1], targetOut, targetDir) <= 0
-  )) ?? doubleBends[0];
+  const bends = candidates.find(candidate => {
+    const route = [sourceOut, ...candidate, targetOut];
+    const first = route.find(point => !isSamePoint(point, sourceOut));
+    const last = [...route].reverse()
+      .find(point => !isSamePoint(point, targetOut));
+
+    return (!first || dot(sourceOut, first, sourceDir) >= 0) &&
+      (!last || dot(last, targetOut, targetDir) <= 0);
+  }) ?? doubleBends[0];
 
   const points = simplifyPolyline([
     source,

@@ -79,6 +79,11 @@ const Graph = ({
   const contentRef = useRef<HTMLDivElement>(null);
   const probeRef = useRef<HTMLDivElement>(null);
   const [store] = useState(() => new GraphStore());
+  const styleRef = useRef(style);
+
+  useLayoutEffect(() => {
+    styleRef.current = style;
+  }, [style]);
 
   const toGraphPoint = useCallback((clientX: number, clientY: number) => {
     const rect = probeRef.current?.getBoundingClientRect();
@@ -162,6 +167,25 @@ const Graph = ({
       });
     };
   }, [store, autoSize, applyBounds]);
+
+  useLayoutEffect(() => {
+    const elmt = innerRef.current;
+
+    if (autoSize || !elmt) {
+      return;
+    }
+
+    (['left', 'top', 'width', 'height'] as const).forEach(prop => {
+      const value = styleRef.current?.[prop];
+
+      if (value !== undefined && value !== null) {
+        elmt.style.setProperty(
+          prop,
+          typeof value === 'number' ? `${value}px` : String(value),
+        );
+      }
+    });
+  }, [autoSize]);
 
   const rootStyle = useMemo<CSSProperties>(() => ({
     position: 'relative',

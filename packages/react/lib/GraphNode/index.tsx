@@ -98,11 +98,24 @@ const GraphNode = ({
   const [position, setPosition] = useState({ x, y });
   const [moving, setMoving] = useState(false);
   const [prevProps, setPrevProps] = useState({ x, y });
+  const [deferred, setDeferred] = useState(false);
+  const [wasMoving, setWasMoving] = useState(moving);
 
   if (prevProps.x !== x || prevProps.y !== y) {
     setPrevProps({ x, y });
 
-    if (!moving) {
+    if (moving) {
+      setDeferred(true);
+    } else {
+      setPosition({ x, y });
+    }
+  }
+
+  if (wasMoving !== moving) {
+    setWasMoving(moving);
+
+    if (!moving && deferred) {
+      setDeferred(false);
       setPosition({ x, y });
     }
   }
@@ -176,6 +189,7 @@ const GraphNode = ({
       return;
     }
 
+    e.preventDefault();
     e.stopPropagation();
 
     const pointer = toGraphPoint(e.clientX, e.clientY);
@@ -260,6 +274,7 @@ const GraphNode = ({
   const onClickCapture_ = useCallback((e: ReactMouseEvent<HTMLDivElement>) => {
     if (justMoved.current) {
       justMoved.current = false;
+      e.preventDefault();
       e.stopPropagation();
 
       return;

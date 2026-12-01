@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 
 import GraphNode from '../GraphNode';
 import GraphHandle from '../GraphHandle';
@@ -168,16 +168,53 @@ describe('<Graph />', () => {
     );
 
     const node = container.querySelector<HTMLElement>('.graph-node');
-    fireEvent.pointerDown(node, { ...pointer, clientX: 0, clientY: 0 });
+    expect(fireEvent.pointerDown(node, { ...pointer, clientX: 0, clientY: 0 }))
+      .toBe(false);
     fireEvent.pointerMove(window, { ...pointer, clientX: 20, clientY: 20 });
     fireEvent.pointerUp(window, pointer);
-    fireEvent.click(node);
+    expect(fireEvent.click(node)).toBe(false);
     expect(onClick).not.toHaveBeenCalled();
 
     fireEvent.pointerDown(node, pointer);
     fireEvent.pointerUp(window, pointer);
     fireEvent.click(node);
     expect(onClick).toHaveBeenCalledTimes(1);
+    unmount();
+  });
+
+  it('should apply position props received while moving once the move ' +
+    'ends', () => {
+    const Test = ({ x }: { x: number }) => (
+      <Graph>
+        <GraphNode id="a" x={x} y={0}>A</GraphNode>
+      </Graph>
+    );
+    const { container, rerender, unmount } = render(<Test x={0} />);
+    const node = container.querySelector<HTMLElement>('.graph-node');
+
+    fireEvent.pointerDown(node, { ...pointer, clientX: 0, clientY: 0 });
+    fireEvent.pointerMove(window, { ...pointer, clientX: 150, clientY: 0 });
+    rerender(<Test x={100} />);
+    expect(node.style.left).toBe('150px');
+    fireEvent.pointerUp(window, { ...pointer, clientX: 150, clientY: 0 });
+    expect(node.style.left).toBe('100px');
+    unmount();
+  });
+
+  it('should keep its own size styles when autoSize is disabled', () => {
+    const style = { width: 600, height: 300 };
+    const ref = createRef<GraphRef>();
+    const { rerender, unmount } = render(
+      <Graph ref={ref} style={style}><GraphNode id="a" /></Graph>
+    );
+
+    rerender(
+      <Graph ref={ref} style={style} autoSize={false}>
+        <GraphNode id="a" />
+      </Graph>
+    );
+    expect(ref.current.innerRef.current.style.width).toBe('600px');
+    expect(ref.current.innerRef.current.style.height).toBe('300px');
     unmount();
   });
 
@@ -357,6 +394,42 @@ describe('<Graph />', () => {
     unmount();
   });
 
+  it('should notify when a connection is cancelled', () => {
+    const onConnectEnd = vi.fn();
+    const { container, unmount } = render(
+      <Graph onConnectEnd={onConnectEnd}>
+        <GraphNode id="a"><GraphHandle type="source" /></GraphNode>
+      </Graph>
+    );
+
+    fireEvent.pointerDown(container.querySelector('.graph-handle'), pointer);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(onConnectEnd).toHaveBeenCalledWith(expect.objectContaining({
+      connection: null,
+      cancelled: true,
+    }));
+    fireEvent.pointerUp(window, pointer);
+    expect(onConnectEnd).toHaveBeenCalledTimes(1);
+    unmount();
+  });
+
+  it('should keep the connection line attached to a moving origin', () => {
+    const ref = createRef<GraphRef>();
+    const { container, unmount } = render(
+      <Graph ref={ref} connectionLineType="straight">
+        <GraphNode id="a" x={0}><GraphHandle type="source" /></GraphNode>
+      </Graph>
+    );
+
+    fireEvent.keyDown(container.querySelector('.graph-handle'), { key: 'Enter' });
+    expect(container.querySelector('.graph-connection-line-path')
+      .getAttribute('d')).toBe('M0,0 L0,0');
+    act(() => ref.current.store.setNode('a', { x: 50 }));
+    expect(container.querySelector('.graph-connection-line-path')
+      .getAttribute('d')).toBe('M50,0 L0,0');
+    unmount();
+  });
+
   it('should cancel a connection when its origin handle is removed', () => {
     const onConnect = vi.fn();
     const Test = ({ withSource = true }: { withSource?: boolean }) => (
@@ -389,10 +462,12 @@ describe('<Graph />', () => {
     );
 
     ref.current.store.setNode('a', { width: 100, height: 40 });
+    const node = { minX: 10, minY: 20, maxX: 110, maxY: 60 };
+
     expect(ref.current.store.getAnchor('a', undefined, 'source'))
-      .toEqual({ x: 110, y: 40, position: 'right' });
+      .toEqual({ x: 110, y: 40, position: 'right', node });
     expect(ref.current.store.getAnchor('a', undefined, 'target'))
-      .toEqual({ x: 10, y: 40, position: 'left' });
+      .toEqual({ x: 10, y: 40, position: 'left', node });
     unmount();
   });
 });
@@ -444,5 +519,32 @@ describe('Graph edge paths', () => {
       { x: 200, y: 0, position: 'top' },
       options,
     ).path).toBe('M0,100 L20,100 L20,-20 L200,-20 L200,0');
+  });
+
+  it('should detour around nodes when step handles face away from each ' +
+    'other on the same line', () => {
+    const options = { borderRadius: 0 };
+
+    expect(getStepPath(
+      { x: 300, y: 0, position: 'right' },
+      { x: 0, y: 0, position: 'left' },
+      options,
+    ).path).toBe('M300,0 L320,0 L320,20 L-20,20 L-20,0 L0,0');
+
+    expect(getStepPath(
+      {
+        x: 300,
+        y: 0,
+        position: 'right',
+        node: { minX: 200, minY: -30, maxX: 300, maxY: 30 },
+      },
+      {
+        x: 0,
+        y: 0,
+        position: 'left',
+        node: { minX: 0, minY: -30, maxX: 100, maxY: 30 },
+      },
+      options,
+    ).path).toBe('M300,0 L320,0 L320,-50 L-20,-50 L-20,0 L0,0');
   });
 });

@@ -19,6 +19,8 @@ export declare interface GraphPoint {
 
 export declare interface GraphAnchor extends GraphPoint {
   position: GraphHandlePosition;
+  /** Bounding box of the anchor's node, used to route edges around it */
+  node?: GraphBounds;
 }
 
 export declare interface GraphBounds {
@@ -60,6 +62,8 @@ export declare interface GraphConnectEndParams {
   connection: GraphConnection | null;
   /** Pointer position (in graph coordinates) when the connection ended */
   position: GraphPoint;
+  /** Whether the connection was aborted (Escape, pointer cancel, ...) */
+  cancelled: boolean;
 }
 
 export declare interface GraphNodeEntry {
@@ -257,12 +261,19 @@ export class GraphStore {
     const handle = handleId
       ? handles?.get(handleId)
       : Array.from(handles?.values() || []).find(h => h.type === type);
+    const bounds = {
+      minX: node.x,
+      minY: node.y,
+      maxX: node.x + node.width,
+      maxY: node.y + node.height,
+    };
 
     if (handle) {
       return {
         x: node.x + handle.x,
         y: node.y + handle.y,
         position: handle.position,
+        node: bounds,
       };
     }
 
@@ -270,6 +281,7 @@ export class GraphStore {
       x: type === 'source' ? node.x + node.width : node.x,
       y: node.y + node.height / 2,
       position: type === 'source' ? 'right' : 'left',
+      node: bounds,
     };
   }
 
@@ -398,7 +410,7 @@ export class GraphStore {
     const { from, hovered } = this.connection;
     const connection = this.getConnection(from, hovered);
 
-    this.cancelConnection();
+    this.clearConnection();
 
     if (connection) {
       this.options.onConnect?.(connection);
@@ -409,6 +421,7 @@ export class GraphStore {
       to: hovered,
       connection,
       position: cursor,
+      cancelled: false,
     });
   }
 
@@ -417,6 +430,19 @@ export class GraphStore {
       return;
     }
 
+    const { from } = this.connection;
+
+    this.clearConnection();
+    this.options.onConnectEnd?.({
+      from,
+      to: null,
+      connection: null,
+      position: this.cursor,
+      cancelled: true,
+    });
+  }
+
+  clearConnection () {
     this.connection = null;
     this.emit('connection', 'connection:cursor');
   }
