@@ -1,6 +1,7 @@
 import type {
   GraphAnchor,
   GraphBounds,
+  GraphBox,
   GraphHandlePosition,
   GraphPoint,
 } from '../Graph/store';
@@ -31,7 +32,12 @@ const getBounds = (points: GraphPoint[]): GraphBounds => ({
   maxY: Math.max(...points.map(p => p.y)),
 });
 
-export const getBoundsBox = ({ minX, minY, maxX, maxY }: GraphBounds) => ({
+export const getBoundsBox = ({
+  minX,
+  minY,
+  maxX,
+  maxY,
+}: GraphBounds): GraphBox => ({
   left: minX,
   top: minY,
   width: Math.max(maxX - minX, 1),

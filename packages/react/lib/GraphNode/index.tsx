@@ -61,7 +61,7 @@ export declare interface GraphNodeProps extends Omit<
   onMoveEnd?: (position: GraphPoint, e: PointerEvent) => void;
 }
 
-export interface DragState {
+export declare interface GraphNodeDragState {
   pointerId: number;
   offsetX: number;
   offsetY: number;
@@ -93,7 +93,7 @@ const GraphNode = ({
 }: GraphNodeProps) => {
   const graph = useGraph();
   const innerRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<DragState | null>(null);
+  const drag = useRef<GraphNodeDragState | null>(null);
   const justMoved = useRef(false);
   const [position, setPosition] = useState({ x, y });
   const [moving, setMoving] = useState(false);

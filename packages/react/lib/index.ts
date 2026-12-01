@@ -198,6 +198,9 @@ export {
   type GraphStore,
   type GraphStoreKey,
   type GraphBounds,
+  type GraphBox,
+  type GraphEdgeAnchors,
+  type GraphHandleBox,
   type GraphStoreOptions,
   type GraphNodeEntry,
   type GraphHandleEntry,
@@ -236,7 +239,7 @@ export {
   default as GraphNode,
   type GraphNodeRef,
   type GraphNodeProps,
-  type DragState,
+  type GraphNodeDragState,
 } from './GraphNode';
 export {
   default as InfiniteCanvas,

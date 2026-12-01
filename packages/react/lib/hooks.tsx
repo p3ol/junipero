@@ -19,6 +19,7 @@ import {
 } from './contexts';
 import type {
   GraphConnection,
+  GraphEdgeAnchors,
   GraphStore,
   GraphStoreKey,
 } from './Graph/store';
@@ -84,8 +85,8 @@ export const useGraphEdgeAnchors = ({
   sourceHandle,
   target,
   targetHandle,
-}: GraphConnection) => {
-  const selector = useCallback((graph: GraphStore) => ({
+}: GraphConnection): GraphEdgeAnchors => {
+  const selector = useCallback((graph: GraphStore): GraphEdgeAnchors => ({
     source: graph.getAnchor(source, sourceHandle, 'source'),
     target: graph.getAnchor(target, targetHandle, 'target'),
   }), [source, sourceHandle, target, targetHandle]);

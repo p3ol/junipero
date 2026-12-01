@@ -28,6 +28,18 @@ export declare interface GraphBounds {
   maxY: number;
 }
 
+export declare interface GraphBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export declare interface GraphEdgeAnchors {
+  source: GraphAnchor | null;
+  target: GraphAnchor | null;
+}
+
 export declare interface GraphConnection {
   source: string;
   sourceHandle?: string;
