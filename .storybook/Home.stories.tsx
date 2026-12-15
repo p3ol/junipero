@@ -443,55 +443,91 @@ const Actions = () => (
   </Tile>
 );
 
+const products: Logo.LogoLockupProps[] = [
+  { product: 'poool' },
+  { product: 'access' },
+  { product: 'engage' },
+  { product: 'flow' },
+  { product: 'split' },
+  { product: 'pages' },
+  { product: 'junipero' },
+  { product: 'konqueror' },
+  { product: 'darwin' },
+  { product: 'darwin', cx: true },
+];
+
 const Brand = () => (
-  <Tile>
-    <Card.Content className="flex flex-col gap-5">
-      <Logo.Fold product="junipero" />
-      <div className="flex flex-wrap gap-3">
-        { (['poool', 'access', 'engage', 'flow', 'split', 'pages'] as const)
-          .map(product => (
-            <Logo.Mark key={product} product={product} size={32} />
-          )) }
+  <Card.Root>
+    <Card.Header>
+      <Card.Title>Company & products</Card.Title>
+      <Card.Description>Logos, lockups and fold tiles.</Card.Description>
+    </Card.Header>
+    <Card.Content className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-end gap-x-12 gap-y-6">
+        <Logo.Wordmark size={40} />
+        <Logo.Wordmark product="darwin" size={40} />
+        <Logo.Wordmark product="darwin" cx size={40} />
+      </div>
+      <div
+        className={classNames(
+          'grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3',
+          'xl:grid-cols-5',
+        )}
+      >
+        { products.map(props => (
+          <Logo.Lockup
+            key={props.product + (props.cx ? '-cx' : '')}
+            size={32}
+            { ...props }
+          />
+        )) }
+      </div>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        { (['poool', 'access', 'junipero'] as const).map(product => (
+          <Logo.Fold key={product} product={product} />
+        )) }
       </div>
     </Card.Content>
-  </Tile>
+  </Card.Root>
 );
 
 export const Home = () => (
-  <div
-    className={classNames(
-      'relative isolate mx-auto flex max-w-[1240px] flex-col gap-10 px-6',
-      'py-10',
-    )}
-  >
-    <PrismBackground
-      blur={140}
-      seed={Math.random()}
+  <div className="min-h-screen overflow-x-clip">
+    <div
       className={classNames(
-        '-top-72 -right-1/2 h-[720px] w-[min(1080px,100%)]',
+        'relative isolate mx-auto flex max-w-[1240px] flex-col gap-10 px-6',
+        'py-10',
       )}
-    />
-    <header className="flex flex-wrap items-end justify-between gap-6">
-      <div className="flex flex-col gap-3">
-        <Logo.Lockup product="junipero" size={32} />
-        <p className="max-w-xl text-muted-foreground">
-          Accessible React components built on Radix primitives and styled
-          with Tailwind. Switch between dark and light with the toolbar theme
-          picker.
-        </p>
+    >
+      <PrismBackground
+        blur={140}
+        seed={Math.random()}
+        className={classNames(
+          '-top-72 -right-1/2 h-[720px] w-[min(1080px,100%)]',
+        )}
+      />
+      <header className="flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-col gap-3">
+          <Logo.Lockup product="junipero" size={32} />
+          <p className="max-w-xl text-muted-foreground">
+            Accessible React components built on Radix primitives and styled
+            with Tailwind. Switch between dark and light with the toolbar theme
+            picker.
+          </p>
+        </div>
+        <Badge variant="outline">v4</Badge>
+      </header>
+      <Onboarding />
+      <div className="columns-1 gap-6 md:columns-2 xl:columns-3">
+        <SignIn />
+        <Metric />
+        <Schedule />
+        <OfferSettings />
+        <Notifications />
+        <Paywalls />
+        <Verification />
+        <Actions />
       </div>
-      <Badge variant="outline">v4</Badge>
-    </header>
-    <Onboarding />
-    <div className="columns-1 gap-6 md:columns-2 xl:columns-3">
-      <SignIn />
-      <Metric />
-      <Schedule />
-      <OfferSettings />
-      <Notifications />
-      <Paywalls />
-      <Verification />
-      <Actions />
       <Brand />
     </div>
   </div>

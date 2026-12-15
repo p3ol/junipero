@@ -12,6 +12,6 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-body {
+body:not(.sb-main-fullscreen) {
   padding: 20px;
 }
