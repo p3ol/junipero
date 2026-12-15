@@ -3,6 +3,7 @@
 @import "../packages/transitions/lib/transitions.css";
 
 @source "../packages";
+@source "./Home.stories.tsx";
 
 html, body {
   background: var(--color-background);

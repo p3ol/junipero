@@ -5,9 +5,6 @@ import './index.css';
 
 const preview: Preview = {
   parameters: {
-    options: {
-      storySort: ['React'],
-    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
