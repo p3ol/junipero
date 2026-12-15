@@ -49,7 +49,7 @@ exports[`<Dialog /> > should render 1`] = `
     tabindex="-1"
   >
     <div
-      class="flex flex-col gap-1.5 px-6 pt-6 pb-4 group-data-[closable=true]/dialog:pr-13"
+      class="flex flex-col gap-1.5 px-6 pt-6 pb-3 group-data-[closable=true]/dialog:pr-13"
       data-slot="dialog-header"
     >
       <h2
@@ -68,7 +68,7 @@ exports[`<Dialog /> > should render 1`] = `
       </p>
     </div>
     <div
-      class="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm"
+      class="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-1 pb-6 text-sm"
       data-slot="dialog-body"
     >
       Body
