@@ -1,7 +1,7 @@
 {
   "name": "@junipero/theme",
   "version": "3.17.0",
-  "description": "🏔 Junipero Design System Common Theme",
+  "description": "🏔 Junipero Design System precompiled stylesheet",
   "type": "module",
   "main": "dist/junipero.min.css",
   "cdn": "dist/junipero.min.css",
@@ -20,6 +20,9 @@
     "clean": "rm -rf ./dist || true",
     "build": "yarn clean && node --import=tsx ./script/build.ts",
     "generate-types": "exit 0"
+  },
+  "devDependencies": {
+    "@junipero/react": "workspace:^"
   },
   "publishConfig": {
     "access": "public"

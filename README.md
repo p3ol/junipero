@@ -29,7 +29,7 @@
 | Name | Description | |
 | :--: | :--: | :--: |
 | `@junipero/react` | Simple and beautiful React components for the web | [documentation](https://github.com/p3ol/junipero/tree/master/packages/react) |
-| `@junipero/theme` | Theme base for Junipero | [documentation](https://github.com/p3ol/junipero/tree/master/packages/theme) |
+| `@junipero/theme` | Precompiled stylesheet for apps without Tailwind | [documentation](https://github.com/p3ol/junipero/tree/master/packages/theme) |
 | `@junipero/transitions` | A collection of common React transitions we use inside Junipero | [documentation](https://github.com/p3ol/junipero/tree/master/packages/transitions) |
 | `@junipero/hooks` | Custom React hooks we use inside Junipero packages | [documentation](https://github.com/p3ol/junipero/tree/master/packages/hooks) |
 | `@junipero/core` | Simple utilities we commonly use inside Junipero packages | [documentation](https://github.com/p3ol/junipero/tree/master/packages/core) |

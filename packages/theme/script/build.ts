@@ -3,9 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import fse from 'fs-extra';
-import sass from 'sass';
 import postcss from 'postcss';
-import autoprefixer from 'autoprefixer';
+import tailwindcss from '@tailwindcss/postcss';
 
 export interface CompileOptions {
   input: string;
@@ -16,60 +15,24 @@ const compile = async ({ input, output }: CompileOptions) => {
   console.log('Compiling',
     `${input.split('/').pop()} -> ${output.split('/').pop()}`);
 
-  const { css, sourceMap } = await sass.compileAsync(input, {
-    style: 'compressed',
-    sourceMap: true,
-    sourceMapIncludeSources: true,
-    loadPaths: [
-      path.resolve('./lib/utils'),
-    ],
-  });
-
-  const { css: prefixedCss } = await postcss([
-    autoprefixer(),
-  ]).process(css, {
+  const { css, map } = await postcss([
+    tailwindcss({ optimize: { minify: true } }),
+  ]).process(await fs.promises.readFile(input, 'utf-8'), {
     from: input,
     to: output,
-    map: {
-      prev: sourceMap,
-      inline: false,
-    },
+    map: { inline: false },
   });
 
-  await fse.outputFile(
-    output,
-    prefixedCss + `\n/*# sourceMappingURL=${output.split('/').pop()}.map */`,
-  );
+  await fse.outputFile(output, css);
 
-  sourceMap.sources = sourceMap.sources
-    .map(s => s.replace(/file:\/{3}(?:.+)\/(.+)\.sass/, '$1.sass'));
-
-  await fse.outputFile(
-    output + '.map',
-    JSON.stringify(sourceMap) || '',
-  );
+  if (map) {
+    await fse.outputFile(output + '.map', map.toString());
+  }
 };
 
 (async () => {
-  const components = fs
-    .readdirSync(path.resolve('./lib'), { withFileTypes: true })
-    .filter(f =>
-      !f.isDirectory() &&
-      !/index/.test(f.name) &&
-      fs.existsSync(path.resolve('./lib', f.name))
-    )
-    .map(f => f.name.replace('.sass', ''));
-
-  for (const component of components) {
-    await compile({
-      input: path.resolve('./lib', `${component}.sass`),
-      output: path.resolve('./dist/css', `${component}.min.css`),
-    });
-  }
-
-  // index
   await compile({
-    input: path.resolve('./lib/index.sass'),
+    input: path.resolve('./lib/index.css'),
     output: path.resolve('./dist/junipero.min.css'),
   });
 })();

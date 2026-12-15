@@ -31,6 +31,12 @@ Junipero v4 is styled with [Tailwind CSS v4](https://tailwindcss.com). Import Ta
 
 The theme defines the design tokens (`bg-background`, `text-muted-foreground`, `border-input`…), the fonts and the control sizes, and tells Tailwind to scan Junipero's components for their classes.
 
+Not using Tailwind? Install [`@junipero/theme`](https://github.com/p3ol/junipero/tree/master/packages/theme) and import its precompiled stylesheet instead:
+
+```javascript
+import '@junipero/theme/dist/junipero.min.css';
+```
+
 Load the fonts (Geist, Geist Mono and Space Grotesk), for example from Google Fonts:
 
 ```html

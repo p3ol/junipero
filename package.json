@@ -54,7 +54,6 @@
     "postcss-load-config": "6.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sass": "1.109.0",
     "storybook": "11.0.5",
     "tailwindcss": "4.3.5",
     "tsdown": "0.23.10",
