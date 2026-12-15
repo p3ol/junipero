@@ -1,23 +1,17 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<TouchableZone /> > should display 1`] = `
-<div>
-  <a
-    class="junipero touchable-zone"
-  />
-</div>
-`;
-
 exports[`<TouchableZone /> > should render children 1`] = `
 <div>
-  <a
-    class="junipero touchable-zone"
+  <button
+    class="inline-flex items-center justify-center gap-2 p-6 rounded-lg border border-dashed border-border bg-muted text-sm text-muted-foreground cursor-pointer select-none outline-none transition-colors hover:bg-accent hover:text-accent-foreground active:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+    data-slot="touchable-zone"
+    type="button"
   >
-    <div
+    <span
       class="subContent"
     >
       sub content
-    </div>
-  </a>
+    </span>
+  </button>
 </div>
 `;

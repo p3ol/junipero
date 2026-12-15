@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Table /> > should render using props 1`] = `
+<div>
+  <table
+    class="w-full caption-bottom border-collapse bg-card text-sm text-card-foreground"
+    data-slot="table"
+  >
+    <thead
+      class="bg-muted"
+      data-slot="table-header"
+    >
+      <tr
+        class="border-b border-border transition-colors"
+        data-slot="table-row"
+      >
+        <th
+          class="h-10 px-4 align-middle whitespace-nowrap font-mono text-overline font-medium uppercase text-muted-foreground text-left"
+          data-slot="table-column-header-cell"
+          scope="col"
+        >
+          name
+        </th>
+        <th
+          class="h-10 px-4 align-middle whitespace-nowrap font-mono text-overline font-medium uppercase text-muted-foreground text-left"
+          data-slot="table-column-header-cell"
+          scope="col"
+        >
+          age
+        </th>
+      </tr>
+    </thead>
+    <tbody
+      data-slot="table-body"
+    >
+      <tr
+        class="border-b border-border transition-colors hover:bg-accent data-[state=selected]:bg-muted"
+        data-slot="table-row"
+      >
+        <td
+          class="h-12 px-4 align-middle whitespace-nowrap text-sm"
+          data-slot="table-cell"
+        >
+          John
+        </td>
+        <td
+          class="h-12 px-4 align-middle whitespace-nowrap text-sm"
+          data-slot="table-cell"
+        >
+          25
+        </td>
+      </tr>
+      <tr
+        class="border-b border-border transition-colors hover:bg-accent data-[state=selected]:bg-muted"
+        data-slot="table-row"
+      >
+        <td
+          class="h-12 px-4 align-middle whitespace-nowrap text-sm"
+          data-slot="table-cell"
+        >
+          Jane
+        </td>
+        <td
+          class="h-12 px-4 align-middle whitespace-nowrap text-sm"
+          data-slot="table-cell"
+        >
+          30
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+`;

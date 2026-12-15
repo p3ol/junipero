@@ -17,7 +17,7 @@
 ## Installation
 
 ```bash
-yarn add @junipero/react junipero/react-d3-plugin d3
+yarn add @junipero/react-d3-plugin d3
 ```
 
 ## Usage
@@ -41,6 +41,8 @@ export default () => (
   >
     <Curve
       type="area"
+      fillStyle="hatched"
+      strokeStyle="dashed"
       xAxisIndex={0}
       yAxisIndex={1}
     />
@@ -48,7 +50,13 @@ export default () => (
 );
 ```
 
-Don't forget to add our default theme to your app using [@junipero/theme](https://github.com/p3ol/junipero/tree/master/packages/theme), or create your own theme.
+Charts are styled with Tailwind CSS v4 and the `@junipero/react` theme tokens. Import both in your stylesheet so Tailwind picks up the classes used by the charts:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+@import "@junipero/react-d3-plugin/theme.css";
+```
 
 #### Dependencies
 
@@ -56,7 +64,6 @@ These libraries are not bundled with this package and required at runtime:
 - [react](https://www.npmjs.com/package/react)
 - [react-dom](https://www.npmjs.com/package/react-dom)
 - [d3](https://www.npmjs.com/package/d3)
-- [@junipero/react](https://www.npmjs.com/package/@junipero/react)
 
 
 ## [Documentation](https://junipero.design/components)

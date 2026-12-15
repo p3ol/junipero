@@ -1,16 +1,9 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 
-import type { GraphConnection } from './store';
-import type { GraphEdgeType } from '../GraphEdge/paths';
-import type { GraphEdgeLineStyle } from '../GraphEdge';
-import InfiniteCanvas from '../InfiniteCanvas';
-import InfiniteCanvasZoom from '../InfiniteCanvasZoom';
-import GraphNode from '../GraphNode';
-import GraphHandle from '../GraphHandle';
-import GraphEdge from '../GraphEdge';
+import * as InfiniteCanvas from '../InfiniteCanvas';
+import * as TextField from '../TextField';
 import Button from '../Button';
-import TextField from '../TextField';
-import Graph from '.';
+import * as Graph from '.';
 
 export default { title: 'react/Graph' };
 
@@ -23,13 +16,14 @@ interface NodeData {
   outputs?: string[];
 }
 
-interface EdgeData extends GraphConnection {
+interface EdgeData extends Graph.GraphConnection {
   id: string;
 }
 
 const getEdgeId = ({
   source, sourceHandle, target, targetHandle,
-}: GraphConnection) => `${source}.${sourceHandle}->${target}.${targetHandle}`;
+}: Graph.GraphConnection) =>
+  `${source}.${sourceHandle}->${target}.${targetHandle}`;
 
 const INITIAL_NODES: NodeData[] = [
   { id: 'trigger', x: 0, y: 120, title: 'Page view', outputs: ['out'] },
@@ -46,12 +40,23 @@ const INITIAL_NODES: NodeData[] = [
 ];
 
 const INITIAL_EDGES: EdgeData[] = [
-  { source: 'trigger', sourceHandle: 'out', target: 'condition', targetHandle: 'in' },
-  { source: 'condition', sourceHandle: 'yes', target: 'content', targetHandle: 'in' },
+  {
+    source: 'trigger',
+    sourceHandle: 'out',
+    target: 'condition',
+    targetHandle: 'in',
+  },
+  {
+    source: 'condition',
+    sourceHandle: 'yes',
+    target: 'content',
+    targetHandle: 'in',
+  },
 ].map(e => ({ ...e, id: getEdgeId(e) }));
 
 const handleStyle = (index: number, count: number) => ({
-  top: `calc(${((index + 1) / (count + 1)) * 100}% - var(--size) / 2)`,
+  top: `calc(${((index + 1) / (count + 1)) * 100}% - ` +
+    'var(--handle-size, 10px) / 2)',
 });
 
 export const InsideInfiniteCanvas = () => {
@@ -62,7 +67,7 @@ export const InsideInfiniteCanvas = () => {
   const moveNode = (id: string, x: number, y: number) =>
     setNodes(n => n.map(node => node.id === id ? { ...node, x, y } : node));
 
-  const onConnect = (connection: GraphConnection) => {
+  const onConnect = (connection: Graph.GraphConnection) => {
     const id = getEdgeId(connection);
     setEdges(e => e.some(edge => edge.id === id)
       ? e : [...e, { ...connection, id }]);
@@ -82,35 +87,53 @@ export const InsideInfiniteCanvas = () => {
     const id = `node-${Date.now()}`;
     setNodes(n => [
       ...n,
-      { id, x: 300, y: 350, title: 'New step', inputs: ['in'], outputs: ['out'] },
+      {
+        id,
+        x: 300,
+        y: 350,
+        title: 'New step',
+        inputs: ['in'],
+        outputs: ['out'],
+      },
     ]);
   };
 
   return (
-    <InfiniteCanvas
-      className="fixed top-0 left-0 w-screen h-screen"
+    <InfiniteCanvas.Root
+      className="fixed top-0 left-0 h-screen w-screen"
       background={{ pattern: 'dot' }}
       onClick={() => setSelected(null)}
       overlay={(
         <>
-          <div className="absolute top-2 left-4 z-50 flex items-center gap-2">
-            <Button onClick={addNode}>Add node</Button>
-            <Button disabled={!selected} onClick={removeSelected}>
+          <div
+            className="absolute top-2 left-4 z-50 flex items-center gap-2"
+            onClick={e => e.stopPropagation()}
+          >
+            <Button size="1" onClick={addNode}>Add node</Button>
+            <Button
+              size="1"
+              variant="outline"
+              disabled={!selected}
+              onClick={removeSelected}
+            >
               Remove selected
             </Button>
           </div>
-          <div className="absolute bottom-8 right-8 z-50">
-            <InfiniteCanvasZoom />
+          <div
+            className="absolute right-8 bottom-8 z-50"
+            onClick={e => e.stopPropagation()}
+          >
+            <InfiniteCanvas.Zoom />
           </div>
         </>
       )}
     >
-      <Graph
+      <Graph.Root
         onConnect={onConnect}
         isValidConnection={c => c.source !== c.target}
       >
         { nodes.map(node => (
-          <GraphNode
+          <Graph.Node
             key={node.id}
             id={node.id}
             x={node.x}
@@ -123,11 +146,11 @@ export const InsideInfiniteCanvas = () => {
             }}
             onMoveEnd={({ x, y }) => moveNode(node.id, x, y)}
           >
-            <div className="font-bold">{ node.title }</div>
-            <div className="text-xs opacity-60">{ node.id }</div>
+            <div className="font-medium">{ node.title }</div>
+            <div className="text-xs text-muted-foreground">{ node.id }</div>
 
             { node.inputs?.map((input, i) => (
-              <GraphHandle
+              <Graph.Handle
                 key={input}
                 id={input}
                 type="target"
@@ -135,7 +158,7 @@ export const InsideInfiniteCanvas = () => {
               />
             )) }
             { node.outputs?.map((output, i) => (
-              <GraphHandle
+              <Graph.Handle
                 key={output}
                 id={output}
                 type="source"
@@ -143,11 +166,11 @@ export const InsideInfiniteCanvas = () => {
                 title={output}
               />
             )) }
-          </GraphNode>
+          </Graph.Node>
         )) }
 
         { edges.map(edge => (
-          <GraphEdge
+          <Graph.Edge
             key={edge.id}
             { ...edge }
             arrow
@@ -160,48 +183,74 @@ export const InsideInfiniteCanvas = () => {
             }}
           />
         )) }
-      </Graph>
-    </InfiniteCanvas>
+      </Graph.Root>
+    </InfiniteCanvas.Root>
   );
 };
 
 export const Standalone = () => {
-  const [connections, setConnections] = useState<GraphConnection[]>([]);
+  const [connections, setConnections] = useState<Graph.GraphConnection[]>([]);
 
   return (
     <div>
-      <p className="mb-4">
+      <p className="mb-4 text-sm text-muted-foreground">
         Graphs can be used without an InfiniteCanvas. Drag from a handle to
         another one to connect them.
       </p>
-      <Graph
+      <Graph.Root
         autoSize={false}
-        className="w-[600px] h-[300px] border border-dashed border-slate-400"
+        className="h-[300px] w-[600px] rounded-lg border border-dashed"
         onConnect={c => setConnections(cs => [...cs, c])}
       >
-        <GraphNode id="a" x={40} y={40}>
+        <Graph.Node id="a" x={40} y={40}>
           Node A
-          <GraphHandle type="source" />
-        </GraphNode>
-        <GraphNode id="b" x={380} y={180} dragHandle=".drag-handle">
-          <div className="drag-handle cursor-grab font-bold">
+          <Graph.Handle type="source" />
+        </Graph.Node>
+        <Graph.Node id="b" x={340} y={160} dragHandle=".drag-handle">
+          <div className="drag-handle cursor-grab font-medium">
             Node B (drag me here)
           </div>
-          <TextField className="nodrag mt-2" placeholder="Not draggable" />
-          <GraphHandle type="target" />
-        </GraphNode>
-        <GraphNode id="c" x={380} y={20} draggable={false}>
+          <TextField.Root
+            data-nodrag
+            size="1"
+            className="mt-2"
+            placeholder="Not draggable"
+          />
+          <Graph.Handle type="target" />
+        </Graph.Node>
+        <Graph.Node id="c" x={380} y={20} draggable={false}>
           Node C (fixed)
-          <GraphHandle type="target" position="top" />
-        </GraphNode>
+          <Graph.Handle type="target" position="top" />
+        </Graph.Node>
 
         { connections.map(c => (
-          <GraphEdge key={getEdgeId(c)} { ...c } animated />
+          <Graph.Edge key={getEdgeId(c)} { ...c } animated />
         )) }
-      </Graph>
+      </Graph.Root>
     </div>
   );
 };
+
+export const CustomNodes = () => (
+  <InfiniteCanvas.Root className="fixed top-0 left-0 h-screen w-screen">
+    <Graph.Root>
+      <Graph.Node asChild id="a" x={0} y={0}>
+        <article className="flex flex-col gap-1">
+          <span className="text-overline text-muted-foreground uppercase">
+            Article
+          </span>
+          <span className="font-medium">Rendered with asChild</span>
+          <Graph.Handle type="source" />
+        </article>
+      </Graph.Node>
+      <Graph.Node id="b" x={320} y={60}>
+        Target
+        <Graph.Handle type="target" />
+      </Graph.Node>
+      <Graph.Edge source="a" target="b" arrow />
+    </Graph.Root>
+  </InfiniteCanvas.Root>
+);
 
 export const HandlesInsideContent = () => {
   const [options, setOptions] = useState([
@@ -213,7 +262,7 @@ export const HandlesInsideContent = () => {
     { source: 'question', sourceHandle: 'second', target: 'no' },
   ].map(e => ({ ...e, id: getEdgeId(e) })));
 
-  const onConnect = (connection: GraphConnection) => {
+  const onConnect = (connection: Graph.GraphConnection) => {
     const id = getEdgeId(connection);
     setEdges(e => e.some(edge => edge.id === id)
       ? e : [...e, { ...connection, id }]);
@@ -225,74 +274,74 @@ export const HandlesInsideContent = () => {
   };
 
   return (
-    <InfiniteCanvas
-      className="fixed top-0 left-0 w-screen h-screen"
+    <InfiniteCanvas.Root
+      className="fixed top-0 left-0 h-screen w-screen"
       overlay={(
         <div className="absolute top-2 left-4 z-50 flex items-center gap-2">
-          <Button onClick={addOption}>Add option</Button>
+          <Button size="1" onClick={addOption}>Add option</Button>
         </div>
       )}
     >
-      <Graph onConnect={onConnect}>
-        <GraphNode id="question" x={0} y={0} className="w-[260px]">
-          <div className="font-bold">Card title</div>
-          <p className="text-sm opacity-70">
+      <Graph.Root onConnect={onConnect}>
+        <Graph.Node id="question" x={0} y={0} className="w-[260px]">
+          <div className="font-medium">Card title</div>
+          <p className="text-sm text-muted-foreground">
             Each option below has its own handle, placed at its own level.
           </p>
 
           { options.map(option => (
             <div key={option.id}>
-              <hr className="my-2 -mx-[15px] opacity-20" />
-              <div className="relative -mx-[15px] px-[15px] py-1">
+              <hr className="-mx-4 my-2 border-border" />
+              <div className="relative -mx-4 px-4 py-1">
                 { option.label }
-                <GraphHandle id={option.id} type="source" />
+                <Graph.Handle id={option.id} type="source" />
               </div>
             </div>
           )) }
-        </GraphNode>
+        </Graph.Node>
 
-        <GraphNode id="yes" x={400} y={-40}>
+        <Graph.Node id="yes" x={400} y={-40}>
           Yes path
-          <GraphHandle type="target" />
-        </GraphNode>
-        <GraphNode id="no" x={400} y={120}>
+          <Graph.Handle type="target" />
+        </Graph.Node>
+        <Graph.Node id="no" x={400} y={120}>
           No path
-          <GraphHandle type="target" />
-        </GraphNode>
+          <Graph.Handle type="target" />
+        </Graph.Node>
 
         { edges.map(edge => (
-          <GraphEdge key={edge.id} { ...edge } arrow />
+          <Graph.Edge key={edge.id} { ...edge } arrow />
         )) }
-      </Graph>
-    </InfiniteCanvas>
+      </Graph.Root>
+    </InfiniteCanvas.Root>
   );
 };
 
 export const EdgeTypes = () => {
-  const types: GraphEdgeType[] = ['bezier', 'step', 'straight'];
+  const types: Graph.GraphEdgeType[] = ['bezier', 'step', 'straight'];
 
   return (
-    <InfiniteCanvas className="fixed top-0 left-0 w-screen h-screen">
-      <Graph>
+    <InfiniteCanvas.Root className="fixed top-0 left-0 h-screen w-screen">
+      <Graph.Root>
         { types.map((type, i) => (
-          <GraphNode key={`${type}-s`} id={`${type}-s`} x={0} y={i * 150}>
+          <Graph.Node key={`${type}-s`} id={`${type}-s`} x={0} y={i * 150}>
             { type }
-            <GraphHandle type="source" />
-          </GraphNode>
+            <Graph.Handle type="source" />
+          </Graph.Node>
         )) }
         { types.map((type, i) => (
-          <GraphNode
+          <Graph.Node
             key={`${type}-t`}
             id={`${type}-t`}
             x={350}
             y={i * 150 + 60}
           >
             target
-            <GraphHandle type="target" position="top" />
-          </GraphNode>
+            <Graph.Handle type="target" position="top" />
+          </Graph.Node>
         )) }
         { types.map(type => (
-          <GraphEdge
+          <Graph.Edge
             key={type}
             type={type}
             source={`${type}-s`}
@@ -301,31 +350,41 @@ export const EdgeTypes = () => {
             arrow
           />
         )) }
-      </Graph>
-    </InfiniteCanvas>
+      </Graph.Root>
+    </InfiniteCanvas.Root>
   );
 };
 
 export const LineStyles = () => {
-  const styles: GraphEdgeLineStyle[] = ['solid', 'dashed', 'dotted'];
+  const styles: Graph.GraphEdgeLineStyle[] = ['solid', 'dashed', 'dotted'];
 
   return (
-    <InfiniteCanvas className="fixed top-0 left-0 w-screen h-screen">
-      <Graph>
+    <InfiniteCanvas.Root className="fixed top-0 left-0 h-screen w-screen">
+      <Graph.Root>
         { styles.map((lineStyle, i) => (
-          <GraphNode key={`${lineStyle}-s`} id={`${lineStyle}-s`} x={0} y={i * 100}>
+          <Graph.Node
+            key={`${lineStyle}-s`}
+            id={`${lineStyle}-s`}
+            x={0}
+            y={i * 100}
+          >
             { lineStyle }
-            <GraphHandle type="source" />
-          </GraphNode>
+            <Graph.Handle type="source" />
+          </Graph.Node>
         )) }
         { styles.map((lineStyle, i) => (
-          <GraphNode key={`${lineStyle}-t`} id={`${lineStyle}-t`} x={350} y={i * 100}>
+          <Graph.Node
+            key={`${lineStyle}-t`}
+            id={`${lineStyle}-t`}
+            x={350}
+            y={i * 100}
+          >
             target
-            <GraphHandle type="target" />
-          </GraphNode>
+            <Graph.Handle type="target" />
+          </Graph.Node>
         )) }
         { styles.map(lineStyle => (
-          <GraphEdge
+          <Graph.Edge
             key={lineStyle}
             source={`${lineStyle}-s`}
             target={`${lineStyle}-t`}
@@ -334,15 +393,15 @@ export const LineStyles = () => {
           />
         )) }
 
-        <GraphNode id="animated-s" x={0} y={300}>
+        <Graph.Node id="animated-s" x={0} y={300}>
           animated dotted
-          <GraphHandle type="source" />
-        </GraphNode>
-        <GraphNode id="animated-t" x={350} y={300}>
+          <Graph.Handle type="source" />
+        </Graph.Node>
+        <Graph.Node id="animated-t" x={350} y={300}>
           target
-          <GraphHandle type="target" />
-        </GraphNode>
-        <GraphEdge
+          <Graph.Handle type="target" />
+        </Graph.Node>
+        <Graph.Edge
           source="animated-s"
           target="animated-t"
           lineStyle="dotted"
@@ -350,15 +409,15 @@ export const LineStyles = () => {
           arrow
         />
 
-        <GraphNode id="custom-s" x={0} y={400}>
+        <Graph.Node id="custom-s" x={0} y={400}>
           custom pattern
-          <GraphHandle type="source" />
-        </GraphNode>
-        <GraphNode id="custom-t" x={350} y={400}>
+          <Graph.Handle type="source" />
+        </Graph.Node>
+        <Graph.Node id="custom-t" x={350} y={400}>
           target
-          <GraphHandle type="target" />
-        </GraphNode>
-        <GraphEdge
+          <Graph.Handle type="target" />
+        </Graph.Node>
+        <Graph.Edge
           source="custom-s"
           target="custom-t"
           arrow
@@ -366,10 +425,10 @@ export const LineStyles = () => {
           style={{
             '--stroke-dasharray': '12 3 2 3',
             '--stroke-width': 2,
-            '--stroke-color': 'var(--junipero-grapefruit)',
-          } as React.CSSProperties}
+            '--stroke-color': 'var(--color-info)',
+          } as CSSProperties}
         />
-      </Graph>
-    </InfiniteCanvas>
+      </Graph.Root>
+    </InfiniteCanvas.Root>
   );
 };

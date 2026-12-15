@@ -2,18 +2,262 @@
 
 exports[`@junipero/tailwind-plugin > should generate the correct CSS 1`] = `
 "/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
 @layer theme, utilities;
 @layer theme {
   :root, :host {
-    --color-red-500: oklch(63.7% 0.237 25.331);
+    --spacing: 0.25rem;
   }
 }
 @layer utilities {
-  .bg-velvet {
-    background-color: #5C56DF;
+  .border-input {
+    border-color: var(--color-input);
   }
-  .outline-red-500 {
-    outline-color: var(--color-red-500);
+  .bg-alpha-black-70 {
+    background-color: #000000b3;
+  }
+  .bg-background {
+    background-color: var(--color-background);
+  }
+  .bg-neutral-800 {
+    background-color: #262626;
+  }
+  .bg-red-700 {
+    background-color: #c0352c;
+  }
+  .bg-tile-light {
+    background-color: #e2e2e2;
+  }
+  .text-foreground {
+    color: var(--color-foreground);
+  }
+  .text-muted-foreground {
+    color: var(--color-muted-foreground);
+  }
+  .text-prism-pink {
+    color: #ff1466;
+  }
+  .ring-ring {
+    --tw-ring-color: var(--color-ring);
+  }
+  .floating\\:shadow-none:is([data-slot=popover-content], [data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=select-content], [data-slot=combobox-content], [data-slot=date-picker-content], [data-slot=color-field-content], [data-slot=tooltip-content], [data-slot=dialog-content]) {
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .floating\\:shadow-none :is([data-slot=popover-content], [data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content], [data-slot=select-content], [data-slot=combobox-content], [data-slot=date-picker-content], [data-slot=color-field-content], [data-slot=tooltip-content], [data-slot=dialog-content]) {
+    --tw-shadow: 0 0 #0000;
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .dropdown-menu\\:rounded-none:is([data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content]) {
+    border-radius: 0;
+  }
+  .dropdown-menu\\:rounded-none :is([data-slot=dropdown-menu-content], [data-slot=dropdown-menu-sub-content]) {
+    border-radius: 0;
+  }
+  .dropdown-menu-item\\:h-10:is([data-slot=dropdown-menu-item], [data-slot=dropdown-menu-checkbox-item], [data-slot=dropdown-menu-radio-item], [data-slot=dropdown-menu-sub-trigger]) {
+    height: calc(var(--spacing) * 10);
+  }
+  .dropdown-menu-item\\:h-10 :is([data-slot=dropdown-menu-item], [data-slot=dropdown-menu-checkbox-item], [data-slot=dropdown-menu-radio-item], [data-slot=dropdown-menu-sub-trigger]) {
+    height: calc(var(--spacing) * 10);
+  }
+  .tooltip\\:bg-secondary:is([data-slot=tooltip-content]) {
+    background-color: var(--color-secondary);
+  }
+  .tooltip\\:bg-secondary :is([data-slot=tooltip-content]) {
+    background-color: var(--color-secondary);
+  }
+  .dialog-close\\:hidden:is([data-slot=dialog-close]) {
+    display: none;
+  }
+  .dialog-close\\:hidden :is([data-slot=dialog-close]) {
+    display: none;
+  }
+  .select-item\\:px-4:is([data-slot=select-item]) {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .select-item\\:px-4 :is([data-slot=select-item]) {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .dropdown-menu-open\\:bg-accent:is([data-slot=dropdown-menu-trigger][data-state=open]) {
+    background-color: var(--color-accent);
+  }
+  :is([data-slot=dropdown-menu-trigger][data-state=open]) .dropdown-menu-open\\:bg-accent {
+    background-color: var(--color-accent);
+  }
+  .floating-open\\:rotate-180:is([data-slot=popover-trigger][data-state=open], [data-slot=dropdown-menu-trigger][data-state=open], [data-slot=tooltip-trigger]:not([data-state=closed]), [data-slot=dialog-trigger][data-state=open], [data-slot=select-trigger][data-state=open], [data-slot=combobox][data-state=open], [data-slot=date-picker][data-state=open], [data-slot=color-field][data-state=open]) {
+    rotate: 180deg;
+  }
+  :is([data-slot=popover-trigger][data-state=open], [data-slot=dropdown-menu-trigger][data-state=open], [data-slot=tooltip-trigger]:not([data-state=closed]), [data-slot=dialog-trigger][data-state=open], [data-slot=select-trigger][data-state=open], [data-slot=combobox][data-state=open], [data-slot=date-picker][data-state=open], [data-slot=color-field][data-state=open]) .floating-open\\:rotate-180 {
+    rotate: 180deg;
+  }
+  .slot-\\[calendar-day\\]\\:rounded-full:is([data-slot=calendar-day]) {
+    border-radius: calc(infinity * 1px);
+  }
+  .slot-\\[calendar-day\\]\\:rounded-full :is([data-slot=calendar-day]) {
+    border-radius: calc(infinity * 1px);
+  }
+}
+@layer base {
+  :root, .dark, [data-theme=dark] {
+    --color-background: #0a0a0a;
+    --color-foreground: #ededed;
+    --color-card: #111111;
+    --color-card-foreground: #ededed;
+    --color-popover: #161616;
+    --color-popover-foreground: #ededed;
+    --color-primary: #ededed;
+    --color-primary-hover: #ffffff;
+    --color-primary-foreground: #0a0a0a;
+    --color-secondary: #1f1f1f;
+    --color-secondary-hover: #262626;
+    --color-secondary-foreground: #ededed;
+    --color-muted: #1a1a1a;
+    --color-muted-foreground: #a1a1a1;
+    --color-accent: #262626;
+    --color-accent-foreground: #ededed;
+    --color-border: #262626;
+    --color-input: #6e6e6e;
+    --color-ring: #ffffff;
+    --color-destructive: #c0352c;
+    --color-destructive-hover: #a82d25;
+    --color-destructive-foreground: #ffffff;
+    --color-danger: #ef6f66;
+    --color-danger-subtle: #2e1210;
+    --color-danger-border: #7a2a24;
+    --color-success: #5fc28f;
+    --color-success-subtle: #0e2419;
+    --color-success-border: #1d5a3c;
+    --color-warning: #f2b548;
+    --color-warning-subtle: #2a1f0a;
+    --color-warning-border: #6b4c12;
+    --color-info: #6fa8ff;
+    --color-info-subtle: #0d1b33;
+    --color-info-border: #24467d;
+    --color-overlay: #000000b3;
+    --color-shadow: #000000cc;
+  }
+  .light, [data-theme=light] {
+    --color-background: #fafafa;
+    --color-foreground: #111111;
+    --color-card: #ffffff;
+    --color-card-foreground: #111111;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #111111;
+    --color-primary: #111111;
+    --color-primary-hover: #2b2b2b;
+    --color-primary-foreground: #fafafa;
+    --color-secondary: #f2f2f2;
+    --color-secondary-hover: #e3e3e3;
+    --color-secondary-foreground: #111111;
+    --color-muted: #f2f2f2;
+    --color-muted-foreground: #5c5c5c;
+    --color-accent: #ebebeb;
+    --color-accent-foreground: #111111;
+    --color-border: #e3e3e3;
+    --color-input: #c7c7c7;
+    --color-ring: #0a0a0a;
+    --color-destructive: #c0352c;
+    --color-destructive-hover: #a82d25;
+    --color-destructive-foreground: #ffffff;
+    --color-danger: #c0352c;
+    --color-danger-subtle: #fcecea;
+    --color-danger-border: #f2c1bc;
+    --color-success: #1d7a4c;
+    --color-success-subtle: #e8f5ee;
+    --color-success-border: #b9dfc9;
+    --color-warning: #8a5a00;
+    --color-warning-subtle: #fdf4e2;
+    --color-warning-border: #f1d9a6;
+    --color-info: #1f5fc4;
+    --color-info-subtle: #e9f0fc;
+    --color-info-border: #bcd0f2;
+    --color-overlay: #0a0a0a66;
+    --color-shadow: #1111111f;
+  }
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+    }
   }
 }
     "

@@ -15,30 +15,45 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./theme.css": "./dist/theme.css"
   },
   "author": "Ugo Stephant <ugo@poool.fr>",
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "engines": {
     "node": ">= 22"
   },
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
   },
   "dependencies": {
-    "@floating-ui/react": "0.27.20",
     "@junipero/core": "^3.14.1",
     "@junipero/hooks": "^3.15.2",
-    "@radix-ui/react-slot": "1.5.3"
+    "@radix-ui/react-checkbox": "1.4.4",
+    "@radix-ui/react-dialog": "1.3.4",
+    "@radix-ui/react-dropdown-menu": "2.2.4",
+    "@radix-ui/react-popover": "1.3.4",
+    "@radix-ui/react-radio-group": "1.5.4",
+    "@radix-ui/react-select": "2.4.4",
+    "@radix-ui/react-slider": "1.6.4",
+    "@radix-ui/react-slot": "1.5.3",
+    "@radix-ui/react-switch": "1.4.4",
+    "@radix-ui/react-tabs": "1.2.4",
+    "@radix-ui/react-toast": "1.3.4",
+    "@radix-ui/react-tooltip": "1.4.4"
   },
   "scripts": {
     "clean": "rm -rf ./dist || true",
-    "build": "yarn clean && yarn build:code && yarn build:dts",
+    "build": "yarn clean && yarn build:code && yarn build:dts && yarn build:css",
     "build:code": "yarn run -T tsdown",
     "build:dts": "yarn run -T tsc --project ./tsconfig.build.json",
-    "test": "jest"
+    "test": "yarn run -T vitest run --coverage",
+    "build:css": "cp lib/theme.css dist/theme.css"
   },
   "publishConfig": {
     "access": "public"

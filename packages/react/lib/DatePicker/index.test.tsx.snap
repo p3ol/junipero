@@ -1,0 +1,909 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<DatePicker /> > should render > default 1`] = `
+<div>
+  <div
+    class="relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+    data-slot="date-picker"
+    data-state="closed"
+  >
+    <button
+      aria-expanded="false"
+      aria-haspopup="dialog"
+      class="flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
+      data-slot="date-picker-trigger"
+      data-state="closed"
+      title="01/02/2019"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="shrink-0 text-muted-foreground"
+        data-slot="icon"
+        fill="none"
+        height="16"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M8 2v4"
+        />
+        <path
+          d="M16 2v4"
+        />
+        <rect
+          height="18"
+          rx="2"
+          width="18"
+          x="3"
+          y="4"
+        />
+        <path
+          d="M3 10h18"
+        />
+      </svg>
+      <span
+        class="min-w-0 flex-1 truncate text-foreground"
+        data-slot="date-picker-value"
+      >
+        01/02/2019
+      </span>
+    </button>
+    <button
+      aria-label="Clear"
+      class="flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
+      data-slot="date-picker-clear"
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        class="shrink-0"
+        data-slot="icon"
+        fill="none"
+        height="16"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M18 6 6 18"
+        />
+        <path
+          d="m6 6 12 12"
+        />
+      </svg>
+    </button>
+    <input
+      type="hidden"
+      value="2019-02-01T00:00:00.000Z"
+    />
+  </div>
+</div>
+`;
+
+exports[`<DatePicker /> > should render > opened 1`] = `
+<body>
+  <span
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+  <div>
+    <div
+      class="relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+      data-radix-popper-align="start"
+      data-radix-popper-side="bottom"
+      data-slot="date-picker"
+      data-state="open"
+    >
+      <button
+        aria-controls="radix-_r_0_"
+        aria-expanded="true"
+        aria-haspopup="dialog"
+        class="flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
+        data-slot="date-picker-trigger"
+        data-state="open"
+        title="01/02/2019"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0 text-muted-foreground"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M8 2v4"
+          />
+          <path
+            d="M16 2v4"
+          />
+          <rect
+            height="18"
+            rx="2"
+            width="18"
+            x="3"
+            y="4"
+          />
+          <path
+            d="M3 10h18"
+          />
+        </svg>
+        <span
+          class="min-w-0 flex-1 truncate text-foreground"
+          data-slot="date-picker-value"
+        >
+          01/02/2019
+        </span>
+      </button>
+      <button
+        aria-label="Clear"
+        class="flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
+        data-slot="date-picker-clear"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M18 6 6 18"
+          />
+          <path
+            d="m6 6 12 12"
+          />
+        </svg>
+      </button>
+      <input
+        type="hidden"
+        value="2019-02-01T00:00:00.000Z"
+      />
+    </div>
+  </div>
+  <div
+    data-radix-popper-content-wrapper=""
+    style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 8px); min-width: max-content; --radix-popper-transform-origin: 0% 0px; z-index: auto; --radix-popper-available-width: 0px; --radix-popper-available-height: -8px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px;"
+  >
+    <div
+      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out p-3 flex flex-col gap-3"
+      data-align="start"
+      data-side="bottom"
+      data-slot="date-picker-content"
+      data-state="open"
+      id="radix-_r_0_"
+      role="dialog"
+      style="--radix-popover-content-transform-origin: var(--radix-popper-transform-origin); --radix-popover-content-available-width: var(--radix-popper-available-width); --radix-popover-content-available-height: var(--radix-popper-available-height); --radix-popover-trigger-width: var(--radix-popper-anchor-width); --radix-popover-trigger-height: var(--radix-popper-anchor-height);"
+      tabindex="-1"
+    >
+      <div
+        class="flex w-fit flex-col gap-2"
+        data-slot="calendar"
+      >
+        <div
+          class="flex w-full items-center justify-between"
+          data-slot="calendar-header"
+        >
+          <button
+            aria-label="Previous month"
+            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            data-slot="calendar-previous"
+            data-variant="ghost"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="shrink-0"
+              data-slot="icon"
+              fill="none"
+              height="16"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="16"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m15 18-6-6 6-6"
+              />
+            </svg>
+          </button>
+          <div
+            aria-live="polite"
+            class="text-sm font-medium text-foreground"
+            data-slot="calendar-title"
+            id="_r_3_"
+          >
+            February
+             
+            2019
+          </div>
+          <button
+            aria-label="Next month"
+            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            data-slot="calendar-next"
+            data-variant="ghost"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="shrink-0"
+              data-slot="icon"
+              fill="none"
+              height="16"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.5"
+              viewBox="0 0 24 24"
+              width="16"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="m9 18 6-6-6-6"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          aria-labelledby="_r_3_"
+          class="flex flex-col gap-2"
+          data-slot="calendar-grid"
+          role="grid"
+        >
+          <div
+            class="flex"
+            role="row"
+          >
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Mon
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Tue
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Wed
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Thu
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Fri
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Sat
+            </div>
+            <div
+              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              data-slot="calendar-week-day"
+              role="columnheader"
+            >
+              Sun
+            </div>
+          </div>
+          <div
+            class="flex"
+            data-slot="calendar-week"
+            role="row"
+          >
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="28 January 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                28
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="29 January 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                29
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="30 January 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                30
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="31 January 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                31
+              </button>
+            </div>
+            <div
+              aria-selected="true"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="1 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
+                data-selected="true"
+                data-slot="calendar-day"
+                tabindex="0"
+                type="button"
+              >
+                1
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="2 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                2
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="3 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                3
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex"
+            data-slot="calendar-week"
+            role="row"
+          >
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="4 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                4
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="5 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                5
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="6 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                6
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="7 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                7
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="8 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                8
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="9 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                9
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="10 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                10
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex"
+            data-slot="calendar-week"
+            role="row"
+          >
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="11 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                11
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="12 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                12
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="13 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                13
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="14 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                14
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="15 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                15
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="16 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                16
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="17 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                17
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex"
+            data-slot="calendar-week"
+            role="row"
+          >
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="18 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                18
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="19 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                19
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="20 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                20
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="21 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                21
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="22 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                22
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="23 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                23
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="24 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                24
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex"
+            data-slot="calendar-week"
+            role="row"
+          >
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="25 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                25
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="26 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                26
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="27 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                27
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="28 February 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                28
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="1 March 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                1
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="2 March 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                2
+              </button>
+            </div>
+            <div
+              aria-selected="false"
+              class="flex"
+              role="gridcell"
+            >
+              <button
+                aria-label="3 March 2019"
+                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                data-outside="true"
+                data-slot="calendar-day"
+                tabindex="-1"
+                type="button"
+              >
+                3
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+</body>
+`;

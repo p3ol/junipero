@@ -1,40 +1,50 @@
-import {
-  type ElementType,
-  useImperativeHandle,
-  useRef,
-} from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { classNames } from '@junipero/core';
+import { Slot } from '@radix-ui/react-slot';
 
-import type {
-  JuniperoRef,
-  SpecialComponentPropsWithRef,
-} from '../types';
+export declare type BadgeVariant =
+  | 'default'
+  | 'outline'
+  | 'solid'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'info';
 
-export declare interface BadgeRef extends JuniperoRef {}
-
-export declare interface BadgeProps
-  extends SpecialComponentPropsWithRef<any, BadgeRef> {
-  tag?: ElementType;
+export declare interface BadgeProps extends ComponentPropsWithRef<'span'> {
+  asChild?: boolean;
+  variant?: BadgeVariant;
 }
 
 const Badge = ({
-  ref,
+  asChild,
   className,
-  tag: Tag = 'span',
+  variant = 'default',
   ...rest
 }: BadgeProps) => {
-  const innerRef = useRef<HTMLElement>(null);
-
-  useImperativeHandle(ref, () => ({
-    isJunipero: true,
-    innerRef,
-  }));
+  const Comp = asChild ? Slot : 'span';
 
   return (
-    <Tag
+    <Comp
+      data-slot="badge"
+      data-variant={variant}
       { ...rest }
-      ref={innerRef}
-      className={classNames('junipero', 'badge', className)}
+      className={classNames(
+        'inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2',
+        'text-xs font-medium whitespace-nowrap [&_svg]:size-3',
+        {
+          default: 'bg-secondary text-secondary-foreground',
+          outline: 'border border-border text-foreground',
+          solid: 'bg-primary text-primary-foreground',
+          success: 'border border-success-border bg-success-subtle ' +
+            'text-success',
+          warning: 'border border-warning-border bg-warning-subtle ' +
+            'text-warning',
+          danger: 'border border-danger-border bg-danger-subtle text-danger',
+          info: 'border border-info-border bg-info-subtle text-info',
+        }[variant],
+        className,
+      )}
     />
   );
 };

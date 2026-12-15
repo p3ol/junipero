@@ -1,7 +1,6 @@
 export {
   default as Axis,
   type AxisProps,
-  type AxisRef,
   type AxisObject,
   type AxisDataType,
 } from './Axis';
@@ -9,26 +8,31 @@ export {
 export {
   default as Bar,
   type BarProps,
-  type BarRef,
+  type BarFillStyle,
 } from './Bar';
 
 export {
   default as Chart,
   type ChartProps,
-  type ChartRef,
+  type ChartState,
 } from './Chart';
 
 export {
   default as Curve,
   type CurveProps,
-  type CurveRef,
+  type CurveStrokeStyle,
+  type CurveFillStyle,
 } from './Curve';
 
 export {
   default as Marker,
   type MarkerProps,
-  type MarkerRef,
 } from './Marker';
+
+export {
+  default as ChartTooltip,
+  type ChartTooltipProps,
+} from './Tooltip';
 
 export {
   useChart,

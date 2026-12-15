@@ -1,5 +1,5 @@
 import {
-  type RefObject,
+  type ComponentPropsWithRef,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -7,27 +7,13 @@ import {
   useReducer,
   useRef,
 } from 'react';
-import {
-  type JuniperoRef,
-  type SpecialComponentPropsWithRef,
-  classNames,
-  mockState,
-  useEventListener,
-  endOfDay,
-  startOfDay,
-} from '@junipero/react';
+import { classNames, mockState, endOfDay, startOfDay } from '@junipero/core';
 import * as d3 from 'd3';
 
 import { type ChartContextType, ChartContext } from '../contexts';
 import Axis, { type AxisObject } from '../Axis';
 
-export declare interface ChartRef extends JuniperoRef {
-  innerRef: RefObject<SVGSVGElement>;
-  axis: AxisObject[];
-}
-
-export declare interface ChartProps
-  extends SpecialComponentPropsWithRef<'svg', ChartRef> {
+export declare interface ChartProps extends ComponentPropsWithRef<'svg'> {
   axis: AxisObject[];
   redrawThreshold?: number;
   linearDomainMaxMargin?: number;
@@ -57,7 +43,6 @@ const Chart = ({
   ...rest
 }: ChartProps) => {
   const innerRef = useRef<SVGSVGElement>(null);
-  const resizeTimerRef = useRef<NodeJS.Timeout>(null);
   const [state, dispatch] = useReducer(mockState<ChartState>, {
     width: 0,
     height: 0,
@@ -67,6 +52,8 @@ const Chart = ({
     paddingBottom: 0,
     cursor: null,
   });
+
+  useImperativeHandle(ref, () => innerRef.current, []);
 
   const axis = useMemo(() => (axisProp || []).map(a => {
     if (!state.width || !state.height) {
@@ -94,7 +81,7 @@ const Chart = ({
         break;
       case 'scaleBand':
         domain = d3.scaleBand()
-          .domain(a.data as any) // TODO fix this
+          .domain(a.data as any)
           .paddingInner(bandDomainInnerPadding)
           .paddingOuter(bandDomainOuterPadding);
         break;
@@ -136,22 +123,7 @@ const Chart = ({
     state.paddingBottom,
   ]);
 
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    axis,
-    isJunipero: true,
-  }));
-
-  useEffect(() => {
-    onResize();
-  }, []);
-
-  useEventListener('resize', () => {
-    clearTimeout(resizeTimerRef.current);
-    resizeTimerRef.current = setTimeout(() => onResize(), redrawThreshold);
-  }, []);
-
-  const onResize = () => {
+  const onResize = useCallback(() => {
     const styles = globalThis.getComputedStyle(innerRef.current);
     const rect = innerRef.current.getBoundingClientRect();
 
@@ -165,26 +137,43 @@ const Chart = ({
       paddingTop: parseInt(styles.paddingTop || '0', 10),
       paddingBottom: parseInt(styles.paddingBottom || '0', 10),
     });
-  };
+  }, []);
 
-  /* istanbul ignore next: cannot be tested */
-  const onMouseMove = useCallback((e: MouseEvent) => {
-    if (!axis || state.width === 0) {
-      return;
-    }
+  useEffect(() => {
+    onResize();
 
-    const [x, y] = d3.pointer(e);
+    let timer: ReturnType<typeof setTimeout>;
 
-    dispatch({ cursor: { x, y } });
-  }, [state.width, axis]);
+    const onWindowResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(onResize, redrawThreshold);
+    };
+
+    globalThis.addEventListener('resize', onWindowResize);
+
+    return () => {
+      clearTimeout(timer);
+      globalThis.removeEventListener('resize', onWindowResize);
+    };
+  }, [onResize, redrawThreshold]);
 
   useEffect(() => {
     const ref = innerRef.current;
 
     d3
       .select(ref)
-      .on('mousemove', onMouseMove)
-      .on('mouseout', onMouseOut);
+      .on('mousemove', (e: MouseEvent) => {
+        if (state.width === 0) {
+          return;
+        }
+
+        const [x, y] = d3.pointer(e);
+
+        dispatch({ cursor: { x, y } });
+      })
+      .on('mouseout', () => {
+        dispatch({ cursor: null });
+      });
 
     return () => {
       d3
@@ -192,14 +181,9 @@ const Chart = ({
         .on('mousemove', null)
         .on('mouseout', null);
     };
-  }, [onMouseMove]);
+  }, [state.width]);
 
-  /* istanbul ignore next: cannot be tested */
-  const onMouseOut = () => {
-    dispatch({ cursor: null });
-  };
-
-  const getContext = useCallback((): ChartContextType => ({
+  const context = useMemo((): ChartContextType => ({
     axis,
     width: state.width,
     height: state.height,
@@ -220,11 +204,15 @@ const Chart = ({
   ]);
 
   return (
-    <ChartContext value={getContext()}>
+    <ChartContext value={context}>
       <svg
+        data-slot="chart"
         { ...rest }
-        className={classNames('junipero chart', className)}
         ref={innerRef}
+        className={classNames(
+          'overflow-visible text-foreground',
+          className,
+        )}
       >
         { axis.filter(a => !!a).map((a, i) => (
           <Axis key={i} axis={a} />

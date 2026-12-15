@@ -1,15 +1,5 @@
-import {
-  type RefObject,
-  useImperativeHandle,
-  useRef,
-  useEffect,
-  useMemo,
-} from 'react';
-import {
-  type JuniperoRef,
-  type SpecialComponentPropsWithRef,
-  classNames,
-} from '@junipero/react';
+import { type ComponentPropsWithRef, useRef, useEffect, useMemo } from 'react';
+import { classNames } from '@junipero/core';
 import * as d3 from 'd3';
 
 import { getAxisType, getAxisFunction } from '../utils';
@@ -48,24 +38,14 @@ export declare interface AxisObject<T = AxisDataType> {
   stackKeys?: string[];
 }
 
-export declare interface AxisRef extends JuniperoRef {
-  innerRef: RefObject<SVGGElement>;
-  gridRef: RefObject<SVGGElement>;
-  ticksRef: RefObject<SVGGElement>;
-}
-
-export declare interface AxisProps
-  extends SpecialComponentPropsWithRef<'g', AxisRef> {
+export declare interface AxisProps extends ComponentPropsWithRef<'g'> {
   axis: AxisObject;
 }
 
 const Axis = ({
-  ref,
-  className,
   axis,
   ...rest
 }: AxisProps) => {
-  const innerRef = useRef<SVGGElement>(null);
   const ticksRef = useRef<SVGGElement>(null);
   const gridRef = useRef<SVGGElement>(null);
   const {
@@ -76,13 +56,7 @@ const Axis = ({
     paddingBottom,
     paddingLeft,
   } = useChart();
-
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    gridRef,
-    ticksRef,
-    isJunipero: true,
-  }));
+  const type = axis?.type ? getAxisType(axis.type) : undefined;
 
   const shift = useMemo(() => {
     if (!axis) {
@@ -140,22 +114,28 @@ const Axis = ({
 
   return (
     <g
-      className={classNames(
-        'junipero axis',
-        { [getAxisType(axis?.type)]: !!axis?.type },
-        className
-      )}
-      ref={innerRef}
+      data-slot="chart-axis"
+      data-axis={type}
       { ...rest }
     >
       <g
         ref={ticksRef}
-        className="junipero extra ticks"
+        data-slot="chart-axis-ticks"
+        className={classNames(
+          'font-mono text-xs text-muted-foreground',
+          '[&_line]:stroke-transparent',
+          type === 'bottom' && '[&_text]:[text-anchor:end] ' +
+            '[&_text]:[transform:translate(-10px,10px)_rotate(-65deg)]',
+        )}
         transform={`translate(${shift[0]}, ${shift[1]})`}
       />
 
       { axis?.grid && (
-        <g ref={gridRef} className="grid" />
+        <g
+          ref={gridRef}
+          data-slot="chart-axis-grid"
+          className="pointer-events-none [&_line]:stroke-border"
+        />
       ) }
     </g>
   );

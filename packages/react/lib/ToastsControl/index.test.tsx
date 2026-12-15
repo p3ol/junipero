@@ -1,8 +1,7 @@
+import type { ReactNode } from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { ReactNode } from 'react';
 
-import { useToasts } from '../hooks';
-import ToastsControl from '.';
+import ToastsControl, { useToasts } from '.';
 
 describe('useToasts()', () => {
   it('should render hook', () => {
@@ -59,5 +58,22 @@ describe('useToasts()', () => {
     expect(result.current.toasts[0].content).toEqual('1');
     expect(result.current.toasts[1].content).toEqual('2');
     expect(result.current.toasts[2].content).toEqual('3');
+  });
+
+  it('should generate ids and dismiss by index', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <ToastsControl generateId={() => 'custom-id'}>
+        { children }
+      </ToastsControl>
+    );
+    const { result } = renderHook(() => useToasts(), { wrapper });
+    await act(async () => Promise.resolve(
+      result.current.add({ content: 'Content' })
+    ));
+    expect(result.current.toasts[0].index).toBe('custom-id');
+    await act(async () => Promise.resolve(
+      result.current.dismiss({ index: 'custom-id' })
+    ));
+    expect(result.current.toasts).toHaveLength(0);
   });
 });

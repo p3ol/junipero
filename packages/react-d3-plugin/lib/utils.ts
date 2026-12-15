@@ -40,3 +40,17 @@ export const scaleBandInvert = (scale: d3.ScaleBand<Date | number>) => {
     return index;
   };
 };
+
+export const SERIE_COLORS = [
+  'text-foreground',
+  'text-prism-pink',
+  'text-prism-violet',
+  'text-prism-blue',
+  'text-prism-cyan',
+  'text-prism-green',
+  'text-prism-orange',
+];
+
+export const getSerieColorClassName = (index = 0) => index === 0
+  ? SERIE_COLORS[0]
+  : SERIE_COLORS[((index - 1) % (SERIE_COLORS.length - 1)) + 1];

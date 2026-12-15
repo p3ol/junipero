@@ -3,119 +3,137 @@
 exports[`<Tabs /> > should allow to render tabs from prop > First tab 1`] = `
 <div>
   <div
-    class="junipero tabs"
+    class="flex flex-col gap-4 data-[orientation=vertical]:flex-row"
+    data-orientation="horizontal"
+    data-slot="tabs"
+    data-variant="line"
+    dir="ltr"
   >
-    <ul
-      class="titles"
-    >
-      <li
-        class="title active"
-      >
-        <a
-          href="#"
-        >
-          Tab 1
-        </a>
-      </li>
-      <li
-        class="title"
-      >
-        <a
-          href="#"
-        >
-          Tab 2
-        </a>
-      </li>
-    </ul>
     <div
-      class="content"
+      aria-orientation="horizontal"
+      class="flex h-10 items-stretch gap-6 border-b border-border"
+      data-orientation="horizontal"
+      data-slot="tabs-list"
+      data-variant="line"
+      role="tablist"
+      style="outline: medium;"
+      tabindex="0"
     >
-      <div
-        class="tab"
+      <button
+        aria-controls="radix-_r_b_-content-0"
+        aria-selected="true"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-4 relative rounded-sm text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[state=active]:after:bg-primary"
+        data-orientation="horizontal"
+        data-radix-collection-item=""
+        data-slot="tabs-trigger"
+        data-state="active"
+        data-variant="line"
+        id="radix-_r_b_-trigger-0"
+        role="tab"
+        tabindex="-1"
+        type="button"
       >
-        One
-      </div>
+        Tab 1
+      </button>
+      <button
+        aria-controls="radix-_r_b_-content-1"
+        aria-selected="false"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-4 relative rounded-sm text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[state=active]:after:bg-primary"
+        data-orientation="horizontal"
+        data-radix-collection-item=""
+        data-slot="tabs-trigger"
+        data-state="inactive"
+        data-variant="line"
+        id="radix-_r_b_-trigger-1"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Tab 2
+      </button>
+      <button
+        aria-controls="radix-_r_b_-content-2"
+        aria-selected="false"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-4 relative rounded-sm text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[state=active]:after:bg-primary"
+        data-disabled=""
+        data-orientation="horizontal"
+        data-radix-collection-item=""
+        data-slot="tabs-trigger"
+        data-state="inactive"
+        data-variant="line"
+        disabled=""
+        id="radix-_r_b_-trigger-2"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Tab 3
+      </button>
+      <button
+        aria-controls="radix-_r_b_-content-3"
+        aria-selected="false"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-4 relative rounded-sm text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[state=active]:after:bg-primary"
+        data-disabled=""
+        data-orientation="horizontal"
+        data-radix-collection-item=""
+        data-slot="tabs-trigger"
+        data-state="inactive"
+        data-variant="line"
+        disabled=""
+        id="radix-_r_b_-trigger-3"
+        role="tab"
+        tabindex="-1"
+        type="button"
+      >
+        Tab 4
+      </button>
     </div>
-  </div>
-</div>
-`;
-
-exports[`<Tabs /> > should allow to render tabs from prop > Second tab 1`] = `
-<div>
-  <div
-    class="junipero tabs"
-  >
-    <ul
-      class="titles"
-    >
-      <li
-        class="title"
-      >
-        <a
-          href="#"
-        >
-          Tab 1
-        </a>
-      </li>
-      <li
-        class="title active"
-      >
-        <a
-          href="#"
-        >
-          Tab 2
-        </a>
-      </li>
-    </ul>
     <div
-      class="content"
+      aria-labelledby="radix-_r_b_-trigger-0"
+      class="flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      data-orientation="horizontal"
+      data-slot="tabs-content"
+      data-state="active"
+      id="radix-_r_b_-content-0"
+      role="tabpanel"
+      style="animation-duration: 0s;"
+      tabindex="0"
     >
-      <div
-        class="tab"
-      >
-        Two
-      </div>
+      One
     </div>
-  </div>
-</div>
-`;
-
-exports[`<Tabs /> > should fire onToggle event when changing tab 1`] = `
-<div>
-  <div
-    class="junipero tabs"
-  >
-    <ul
-      class="titles"
-    >
-      <li
-        class="title"
-      >
-        <a
-          href="#"
-        >
-          Tab 1
-        </a>
-      </li>
-      <li
-        class="title active"
-      >
-        <a
-          href="#"
-        >
-          Tab 2
-        </a>
-      </li>
-    </ul>
     <div
-      class="content"
-    >
-      <div
-        class="tab"
-      >
-        Two
-      </div>
-    </div>
+      aria-labelledby="radix-_r_b_-trigger-1"
+      class="flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      data-orientation="horizontal"
+      data-slot="tabs-content"
+      data-state="inactive"
+      hidden=""
+      id="radix-_r_b_-content-1"
+      role="tabpanel"
+      tabindex="0"
+    />
+    <div
+      aria-labelledby="radix-_r_b_-trigger-2"
+      class="flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      data-orientation="horizontal"
+      data-slot="tabs-content"
+      data-state="inactive"
+      hidden=""
+      id="radix-_r_b_-content-2"
+      role="tabpanel"
+      tabindex="0"
+    />
+    <div
+      aria-labelledby="radix-_r_b_-trigger-3"
+      class="flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      data-orientation="horizontal"
+      data-slot="tabs-content"
+      data-state="inactive"
+      hidden=""
+      id="radix-_r_b_-content-3"
+      role="tabpanel"
+      tabindex="0"
+    />
   </div>
 </div>
 `;
@@ -123,69 +141,51 @@ exports[`<Tabs /> > should fire onToggle event when changing tab 1`] = `
 exports[`<Tabs /> > should render 1`] = `
 <div>
   <div
-    class="junipero tabs"
+    class="flex flex-col gap-4 data-[orientation=vertical]:flex-row"
+    data-orientation="horizontal"
+    data-slot="tabs"
+    data-variant="line"
+    dir="ltr"
   >
-    <ul
-      class="titles"
-    >
-      <li
-        class="title active"
-      >
-        <a
-          href="#"
-        >
-          Tab 1
-        </a>
-      </li>
-    </ul>
     <div
-      class="content"
+      aria-orientation="horizontal"
+      class="flex h-10 items-stretch gap-6 border-b border-border"
+      data-orientation="horizontal"
+      data-slot="tabs-list"
+      data-variant="line"
+      role="tablist"
+      style="outline: medium;"
+      tabindex="0"
     >
-      <div
-        class="tab"
+      <button
+        aria-controls="radix-_r_0_-content-one"
+        aria-selected="true"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap font-medium text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-4 relative rounded-sm text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-transparent data-[state=active]:after:bg-primary"
+        data-orientation="horizontal"
+        data-radix-collection-item=""
+        data-slot="tabs-trigger"
+        data-state="active"
+        data-variant="line"
+        id="radix-_r_0_-trigger-one"
+        role="tab"
+        tabindex="-1"
+        type="button"
       >
-        Content
-      </div>
+        Tab 1
+      </button>
     </div>
-  </div>
-</div>
-`;
-
-exports[`<Tabs /> > shouldn't change active tab if tab is disabled 1`] = `
-<div>
-  <div
-    class="junipero tabs"
-  >
-    <ul
-      class="titles"
-    >
-      <li
-        class="title active"
-      >
-        <a
-          href="#"
-        >
-          Tab 1
-        </a>
-      </li>
-      <li
-        class="title disabled"
-      >
-        <a
-          href="#"
-        >
-          Tab 2
-        </a>
-      </li>
-    </ul>
     <div
-      class="content"
+      aria-labelledby="radix-_r_0_-trigger-one"
+      class="flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      data-orientation="horizontal"
+      data-slot="tabs-content"
+      data-state="active"
+      id="radix-_r_0_-content-one"
+      role="tabpanel"
+      style="animation-duration: 0s;"
+      tabindex="0"
     >
-      <div
-        class="tab"
-      >
-        One
-      </div>
+      Content
     </div>
   </div>
 </div>

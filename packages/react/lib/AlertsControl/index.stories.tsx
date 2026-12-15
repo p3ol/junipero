@@ -1,41 +1,53 @@
-import { useRef } from 'react';
-
-import { slideInDownMenu } from '../../../transitions/lib';
-import { useAlerts } from '../hooks';
-import Alerts, { type AlertsRef } from '../Alerts';
-import AlertsControl from '.';
+import type { AlertVariant } from '../Alert';
+import Alerts from '../Alerts';
+import Button from '../Button';
+import AlertsControl, { useAlerts } from '.';
 
 export default { title: 'react/AlertsControl' };
 
-const icon = <i className="material-icons">info</i>;
+const variants: AlertVariant[] = [
+  'default', 'info', 'success', 'warning', 'danger',
+];
 
 const Comp = () => {
   const { add } = useAlerts();
-  const ref = useRef<AlertsRef>(null);
 
   return (
-    <>
-      <p>
-        <button
-          onClick={() => add({
-            type: 'success',
-            duration: 5000,
-            title: 'Title',
-            content: 'Content',
-            icon,
-            index: '1',
-          })}
-        >
-          Add alert
-        </button>
-      </p>
-      <Alerts ref={ref} animateAlert={slideInDownMenu} />
-    </>
+    <div className="flex w-[560px] flex-col gap-4">
+      <div className="flex gap-2">
+        { variants.map(v => (
+          <Button
+            key={v}
+            variant="outline"
+            onClick={() => add({
+              type: v,
+              duration: 5000,
+              title: 'Title',
+              content: 'Content',
+            })}
+          >
+            Add { v } alert
+          </Button>
+        )) }
+      </div>
+      <Alerts />
+    </div>
   );
 };
 
 export const Basic = () => (
   <AlertsControl>
     <Comp />
+  </AlertsControl>
+);
+
+export const Persistent = () => (
+  <AlertsControl
+    alerts={[
+      { title: 'Payment failed', content: 'Update your card.', type: 'danger' },
+      { title: 'Draft saved', type: 'success', dismissible: false },
+    ]}
+  >
+    <Alerts className="w-[560px]" />
   </AlertsControl>
 );

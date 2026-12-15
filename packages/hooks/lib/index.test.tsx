@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { render, fireEvent } from '@testing-library/react';
 import { vi } from 'vitest';
 import { classNames } from '@junipero/core';
@@ -9,6 +9,8 @@ import {
   useInterval,
   useEffectAfterMount,
   useLayoutEffectAfterMount,
+  useControllableState,
+  useMergedRefs,
 } from '.';
 
 const TestComponent = (
@@ -122,6 +124,80 @@ describe('useLayoutEffectAfterMount(cb, changes)', () => {
       <EffectsTestComponent enabled={true} onLayoutEffect={onLayoutEffect} />
     );
     expect(onLayoutEffect).toHaveBeenCalledTimes(1);
+    unmount();
+  });
+});
+
+describe('useControllableState({ value, defaultValue, onChange })', () => {
+  const Counter = (
+    { value, defaultValue, onChange }:
+    { value?: number, defaultValue?: number, onChange?: (v: number) => void }
+  ) => {
+    const [count, setCount] = useControllableState({
+      value,
+      defaultValue,
+      onChange,
+    });
+
+    return (
+      <button onClick={() => setCount(c => (c ?? 0) + 1)}>{ count }</button>
+    );
+  };
+
+  it('should manage its own state when uncontrolled', () => {
+    const onChange = vi.fn();
+    const { getByRole, unmount } = render(
+      <Counter defaultValue={1} onChange={onChange} />
+    );
+    fireEvent.click(getByRole('button'));
+    expect(getByRole('button').textContent).toBe('2');
+    expect(onChange).toHaveBeenCalledWith(2);
+    unmount();
+  });
+
+  it('should only notify when controlled', () => {
+    const onChange = vi.fn();
+    const { getByRole, rerender, unmount } = render(
+      <Counter value={5} onChange={onChange} />
+    );
+    fireEvent.click(getByRole('button'));
+    expect(getByRole('button').textContent).toBe('5');
+    expect(onChange).toHaveBeenCalledWith(6);
+    rerender(<Counter value={6} onChange={onChange} />);
+    expect(getByRole('button').textContent).toBe('6');
+    unmount();
+  });
+
+  it('should not notify when the value does not change', () => {
+    const onChange = vi.fn();
+
+    const Same = () => {
+      const [v, setV] = useControllableState({ defaultValue: 'a', onChange });
+
+      return <button onClick={() => setV('a')}>{ v }</button>;
+    };
+
+    const { getByRole, unmount } = render(<Same />);
+    fireEvent.click(getByRole('button'));
+    expect(onChange).not.toHaveBeenCalled();
+    unmount();
+  });
+});
+
+describe('useMergedRefs(...refs)', () => {
+  it('should assign the node to every given ref', () => {
+    const objectRef = createRef<HTMLDivElement>();
+    const callbackRef = vi.fn();
+
+    const Comp = () => {
+      const ref = useMergedRefs<HTMLDivElement>(objectRef, callbackRef);
+
+      return <div ref={ref} />;
+    };
+
+    const { container, unmount } = render(<Comp />);
+    expect(objectRef.current).toBe(container.firstChild);
+    expect(callbackRef).toHaveBeenCalledWith(container.firstChild);
     unmount();
   });
 });

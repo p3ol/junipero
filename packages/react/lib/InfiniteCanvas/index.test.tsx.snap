@@ -1,59 +1,15 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<InfiniteCanvas /> > should center on a given element 1`] = `
+exports[`<InfiniteCanvas.Root /> > should render an infinite canvas 1`] = `
 <div>
   <div
-    class="junipero infinite-canvas cursor-mode-default"
+    class="relative isolate overflow-hidden"
+    data-cursor-mode="default"
+    data-slot="infinite-canvas"
   >
     <div
-      class="infinite-canvas-content"
-      style="transform: translate3d(-792.308px, -246.154px, 0px) scale3d(1.23077, 1.23077, 1); transform-origin: 0px 0px;"
-    >
-      <div
-        style="width: 2000px; height: 2000px;"
-      >
-        Content
-      </div>
-      <div>
-        Target
-      </div>
-    </div>
-    <svg
-      class="infinite-canvas-background"
-    >
-      <pattern
-        height="20"
-        id="_r_4_"
-        patternTransform="translate(-792.3076923076924 -246.1538461538462) scale(1.2307692307692308) translate(1 1)"
-        patternUnits="userSpaceOnUse"
-        width="20"
-      >
-        <circle
-          cx="1"
-          cy="1"
-          fill="var(--dots-color)"
-          r="1"
-        />
-      </pattern>
-      <rect
-        fill="url(#_r_4_)"
-        height="100%"
-        width="100%"
-        x="0"
-        y="0"
-      />
-    </svg>
-  </div>
-</div>
-`;
-
-exports[`<InfiniteCanvas /> > should render an infinite canvas 1`] = `
-<div>
-  <div
-    class="junipero infinite-canvas cursor-mode-default"
-  >
-    <div
-      class="infinite-canvas-content"
+      class="relative z-1 h-fit w-fit overflow-visible"
+      data-slot="infinite-canvas-content"
       style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1); transform-origin: 0px 0px;"
     >
       <div
@@ -63,7 +19,9 @@ exports[`<InfiniteCanvas /> > should render an infinite canvas 1`] = `
       </div>
     </div>
     <svg
-      class="infinite-canvas-background"
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-0 size-full text-border"
+      data-slot="infinite-canvas-background"
     >
       <pattern
         height="20"
@@ -75,7 +33,7 @@ exports[`<InfiniteCanvas /> > should render an infinite canvas 1`] = `
         <circle
           cx="1"
           cy="1"
-          fill="var(--dots-color)"
+          fill="currentColor"
           r="1"
         />
       </pattern>
@@ -89,4 +47,307 @@ exports[`<InfiniteCanvas /> > should render an infinite canvas 1`] = `
     </svg>
   </div>
 </div>
+`;
+
+exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
+<body
+  data-scroll-locked="1"
+  style="pointer-events: none;"
+>
+  <span
+    aria-hidden="true"
+    data-aria-hidden="true"
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+  <div
+    aria-hidden="true"
+    data-aria-hidden="true"
+  >
+    <div
+      class="relative isolate overflow-hidden"
+      data-cursor-mode="default"
+      data-slot="infinite-canvas"
+    >
+      <div
+        class="relative z-1 h-fit w-fit overflow-visible"
+        data-slot="infinite-canvas-content"
+        style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1); transform-origin: 0px 0px;"
+      >
+        <div
+          style="width: 1000px; height: 1000px;"
+        >
+          Content
+        </div>
+      </div>
+      <div
+        class="inline-flex items-center gap-1"
+        data-slot="infinite-canvas-zoom"
+        role="group"
+      >
+        <button
+          aria-label="Zoom Out"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          data-slot="infinite-canvas-zoom-out"
+          data-variant="outline"
+          title="Zoom Out"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="shrink-0"
+            data-slot="icon"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="8"
+            />
+            <path
+              d="m21 21-4.35-4.35"
+            />
+            <path
+              d="M8 11h6"
+            />
+          </svg>
+        </button>
+        <button
+          aria-controls="radix-_r_i_"
+          aria-expanded="true"
+          aria-haspopup="menu"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent min-w-16 tabular-nums"
+          data-radix-popper-align="end"
+          data-radix-popper-side="top"
+          data-slot="infinite-canvas-zoom-trigger"
+          data-state="open"
+          data-trigger="click"
+          data-variant="outline"
+          id="radix-_r_h_"
+          type="button"
+        >
+          100%
+        </button>
+        <button
+          aria-label="Zoom In"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          data-slot="infinite-canvas-zoom-in"
+          data-variant="outline"
+          title="Zoom In"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="shrink-0"
+            data-slot="icon"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="11"
+              cy="11"
+              r="8"
+            />
+            <path
+              d="m21 21-4.35-4.35"
+            />
+            <path
+              d="M11 8v6"
+            />
+            <path
+              d="M8 11h6"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Fit into View"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          data-slot="infinite-canvas-zoom-fit"
+          data-variant="outline"
+          title="Fit into View"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="shrink-0"
+            data-slot="icon"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M8 3H5a2 2 0 0 0-2 2v3"
+            />
+            <path
+              d="M21 8V5a2 2 0 0 0-2-2h-3"
+            />
+            <path
+              d="M3 16v3a2 2 0 0 0 2 2h3"
+            />
+            <path
+              d="M16 21h3a2 2 0 0 0 2-2v-3"
+            />
+          </svg>
+        </button>
+      </div>
+      <svg
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 size-full text-border"
+        data-slot="infinite-canvas-background"
+      >
+        <pattern
+          height="20"
+          id="_r_g_"
+          patternTransform="translate(0 0) scale(1) translate(1 1)"
+          patternUnits="userSpaceOnUse"
+          width="20"
+        >
+          <circle
+            cx="1"
+            cy="1"
+            fill="currentColor"
+            r="1"
+          />
+        </pattern>
+        <rect
+          fill="url(#_r_g_)"
+          height="100%"
+          width="100%"
+          x="0"
+          y="0"
+        />
+      </svg>
+    </div>
+  </div>
+  <div
+    data-radix-popper-content-wrapper=""
+    dir="ltr"
+    style="position: fixed; left: 0px; top: 0px; transform: translate(0px, -200%); min-width: max-content; --radix-popper-transform-origin:  ; z-index: auto;"
+  >
+    <div
+      aria-labelledby="radix-_r_h_"
+      aria-orientation="vertical"
+      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out flex min-w-60 flex-col overflow-x-hidden overflow-y-auto p-1 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) min-w-40"
+      data-align="end"
+      data-orientation="vertical"
+      data-radix-menu-content=""
+      data-side="top"
+      data-slot="infinite-canvas-zoom-content"
+      data-state="open"
+      dir="ltr"
+      id="radix-_r_i_"
+      role="menu"
+      style="outline: medium; pointer-events: auto; --radix-dropdown-menu-content-transform-origin: var(--radix-popper-transform-origin); --radix-dropdown-menu-content-available-width: var(--radix-popper-available-width); --radix-dropdown-menu-content-available-height: var(--radix-popper-available-height); --radix-dropdown-menu-trigger-width: var(--radix-popper-anchor-width); --radix-dropdown-menu-trigger-height: var(--radix-popper-anchor-height); animation: none;"
+      tabindex="-1"
+    >
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        Fit into View
+      </div>
+      <div
+        aria-orientation="horizontal"
+        class="my-1 h-px shrink-0 bg-border"
+        data-slot="dropdown-menu-separator"
+        role="separator"
+      />
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        200%
+      </div>
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        100%
+      </div>
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        50%
+      </div>
+      <div
+        aria-orientation="horizontal"
+        class="my-1 h-px shrink-0 bg-border"
+        data-slot="dropdown-menu-separator"
+        role="separator"
+      />
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        Zoom In
+      </div>
+      <div
+        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        data-orientation="vertical"
+        data-radix-collection-item=""
+        data-slot="dropdown-menu-item"
+        data-variant="default"
+        role="menuitem"
+        tabindex="-1"
+      >
+        Zoom Out
+      </div>
+    </div>
+  </div>
+  <span
+    aria-hidden="true"
+    data-aria-hidden="true"
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+</body>
 `;

@@ -1,31 +1,28 @@
 import {
+  type ComponentPropsWithRef,
   type DragEvent,
-  type ComponentPropsWithoutRef,
-  type Ref,
   useState,
 } from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { classNames } from '@junipero/core';
 import { useTimeout } from '@junipero/hooks';
 
-export declare type DraggableRef = any;
-
-export declare interface DraggableProps
-  extends ComponentPropsWithoutRef<any> {
-  ref?: Ref<DraggableRef>;
+export declare interface DraggableProps extends Omit<
+  ComponentPropsWithRef<'div'>,
+  'onDrag' | 'onDragStart' | 'onDragEnd'
+> {
+  asChild?: boolean;
   data?: any;
   disabled?: boolean;
   dragImage?: Element;
   dragImageOffset?: { x: number; y: number };
   onDrag?(e: DragEvent<HTMLElement>): void;
-  onBeforeDragStart?(e: DragEvent): void;
-  onDragStart?(e: DragEvent, target?: DOMRect): void;
-  onDragEnd?(e: DragEvent): void;
+  onBeforeDragStart?(e: DragEvent<HTMLElement>): void;
+  onDragStart?(e: DragEvent<HTMLElement>, target?: DOMRect): void;
+  onDragEnd?(e: DragEvent<HTMLElement>): void;
 }
 
 const Draggable = ({
-  ref,
-  className,
+  asChild,
   dragImage,
   disabled = false,
   data = {},
@@ -36,6 +33,7 @@ const Draggable = ({
   onDragEnd,
   ...rest
 }: DraggableProps) => {
+  const Comp = asChild ? Slot : 'div';
   const [dragged, setDragged] = useState(false);
   const [dragAnimation, setDragAnimation] = useState(false);
 
@@ -57,9 +55,7 @@ const Draggable = ({
       return;
     }
 
-    const targetRect = e.currentTarget.getBoundingClientRect();
-
-    onDragStart?.(e, targetRect);
+    onDragStart?.(e, e.currentTarget.getBoundingClientRect());
 
     if (e.defaultPrevented) {
       return;
@@ -103,17 +99,12 @@ const Draggable = ({
   };
 
   return (
-    <Slot
+    <Comp
+      data-slot="draggable"
+      data-dragging={(!disabled && dragAnimation) || undefined}
+      data-dragged={(!disabled && dragged) || undefined}
+      data-disabled={disabled || undefined}
       { ...rest }
-      ref={ref}
-      className={classNames(
-        className,
-        {
-          dragging: !disabled && dragAnimation,
-          dragged: !disabled && dragged,
-          draggable: !disabled,
-        }
-      )}
       draggable={!disabled}
       onDragStart={onDragStart_}
       onDrag={onDrag_}

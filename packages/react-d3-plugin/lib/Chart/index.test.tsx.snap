@@ -3,15 +3,18 @@
 exports[`<Chart /> > should render 1`] = `
 <div>
   <svg
-    class="junipero chart"
+    class="overflow-visible text-foreground"
+    data-slot="chart"
     height="500"
     width="1000"
   >
     <g
-      class="junipero axis bottom"
+      data-axis="bottom"
+      data-slot="chart-axis"
     >
       <g
-        class="junipero extra ticks"
+        class="font-mono text-xs text-muted-foreground [&_line]:stroke-transparent [&_text]:[text-anchor:end] [&_text]:[transform:translate(-10px,10px)_rotate(-65deg)]"
+        data-slot="chart-axis-ticks"
         fill="none"
         font-family="sans-serif"
         font-size="10"
@@ -49,7 +52,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             y="8"
           >
-            2020-10-01T06:00:00.000Z
+            2020-10-01T12:00:00.000Z
           </text>
         </g>
         <g
@@ -66,7 +69,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             y="8"
           >
-            2020-10-01T12:00:00.000Z
+            2020-10-02T00:00:00.000Z
           </text>
         </g>
         <g
@@ -83,7 +86,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             y="8"
           >
-            2020-10-01T18:00:00.000Z
+            2020-10-02T12:00:00.000Z
           </text>
         </g>
         <g
@@ -100,16 +103,18 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             y="8"
           >
-            2020-10-02T00:00:00.000Z
+            2020-10-03T00:00:00.000Z
           </text>
         </g>
       </g>
     </g>
     <g
-      class="junipero axis left"
+      data-axis="left"
+      data-slot="chart-axis"
     >
       <g
-        class="junipero extra ticks"
+        class="font-mono text-xs text-muted-foreground [&_line]:stroke-transparent"
+        data-slot="chart-axis-ticks"
         fill="none"
         font-family="sans-serif"
         font-size="10"
@@ -147,7 +152,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            20
+            10
           </text>
         </g>
         <g
@@ -164,7 +169,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            40
+            20
           </text>
         </g>
         <g
@@ -181,7 +186,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            60
+            30
           </text>
         </g>
         <g
@@ -198,7 +203,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            80
+            40
           </text>
         </g>
         <g
@@ -215,7 +220,7 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            100
+            50
           </text>
         </g>
         <g
@@ -232,12 +237,13 @@ exports[`<Chart /> > should render 1`] = `
             fill="currentColor"
             x="-23"
           >
-            120
+            60
           </text>
         </g>
       </g>
       <g
-        class="grid"
+        class="pointer-events-none [&_line]:stroke-border"
+        data-slot="chart-axis-grid"
         fill="none"
         font-family="sans-serif"
         font-size="10"
@@ -351,37 +357,50 @@ exports[`<Chart /> > should render 1`] = `
       </g>
     </g>
     <g
-      class="junipero curve"
+      class="pointer-events-none text-foreground"
+      data-fill-style="gradient"
+      data-serie-index="0"
+      data-slot="chart-curve"
+      data-stroke-style="solid"
+      data-type="area"
     >
       <defs>
         <lineargradient
-          id="gradient"
-          x1="0%"
-          x2="0%"
-          y1="0%"
-          y2="100%"
+          data-fill-style="gradient"
+          data-slot="chart-pattern"
+          id="_r_0_"
+          x1="0"
+          x2="0"
+          y1="0"
+          y2="1"
         >
           <stop
             offset="0%"
-            stop-color="var(--main-color)"
-            stop-opacity="0.4"
+            stop-color="currentColor"
+            stop-opacity="0.3"
           />
           <stop
             offset="80%"
-            stop-color="var(--gradient-stop-color)"
+            stop-color="currentColor"
             stop-opacity="0"
           />
         </lineargradient>
       </defs>
       <g>
         <path
-          class="area"
-          d="M0,500L1000,115.385L1000,500L0,500Z"
-          style="fill: url("#gradient");"
+          d="M0,423.077C166.667,269.231,333.333,115.385,500,115.385C666.667,115.385,833.333,192.308,1000,269.231L1000,500C833.333,500,666.667,500,500,500C333.333,500,166.667,500,0,500Z"
+          data-slot="chart-curve-area"
+          fill="url(#_r_0_)"
+          stroke="none"
         />
         <path
-          class="line"
-          d="M0,500L1000,115.385"
+          d="M0,423.077C166.667,269.231,333.333,115.385,500,115.385C666.667,115.385,833.333,192.308,1000,269.231"
+          data-slot="chart-curve-line"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
         />
       </g>
     </g>

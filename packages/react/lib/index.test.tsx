@@ -3,8 +3,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { mockState } from '@junipero/core';
 import { useTimeout } from '@junipero/hooks';
 
-import type { FieldContent } from './types';
-import TextField from './TextField';
+import * as TextField from './TextField';
 
 interface State {
   value: {
@@ -28,7 +27,7 @@ describe('mockState: inside react', () => {
         dispatch(s => ({ value: { ...s.value, content: ['foo'] } }));
       }, 1, []);
 
-      const onTextChange = ({ value }: FieldContent) => {
+      const onTextChange = (value: string) => {
         dispatch(s => ({ value: { ...s.value, text: value } }));
       };
 
@@ -40,10 +39,10 @@ describe('mockState: inside react', () => {
 
       return (
         <div>
-          <TextField
+          <TextField.Root
             data-testid="Field"
             value={state.value.text}
-            onChange={onTextChange}
+            onValueChange={onTextChange}
           />
           <button onClick={onContentChange}>Add content</button>
           <div>Text: { state.value.text }</div>

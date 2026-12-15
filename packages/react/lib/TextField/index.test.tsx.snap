@@ -1,138 +1,105 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<TextField /> > should allow to be used with a FieldControl 1`] = `
+exports[`<TextField.Root /> > should allow to be used inside a Field 1`] = `
 <div>
-  <label
-    class="junipero label invalid"
-    for="name"
-  >
-    Name
-  </label>
   <div
-    class="junipero text-field dirty invalid"
+    class="group/field flex flex-col gap-1.5"
+    data-invalid="true"
+    data-slot="field"
+  >
+    <label
+      class="inline-flex items-center gap-1.5 text-small font-medium text-foreground select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled]/field:opacity-50"
+      data-slot="label"
+      for="_r_0_"
+      id="_r_0_-label"
+    >
+      Name
+    </label>
+    <div
+      class="relative flex items-center gap-2 cursor-text h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50 [&>[data-slot=icon]]:text-muted-foreground"
+      data-invalid=""
+      data-slot="text-field"
+    >
+      <input
+        aria-describedby="_r_0_-description _r_0_-message"
+        aria-invalid="true"
+        class="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+        data-dirty=""
+        data-invalid=""
+        id="_r_0_"
+        placeholder="Name"
+        type="text"
+        value="John"
+      />
+    </div>
+    <p
+      class="flex items-center gap-1.5 text-xs text-danger"
+      data-slot="field-message"
+      id="_r_0_-message"
+      role="alert"
+    >
+      <svg
+        aria-hidden="true"
+        class="shrink-0"
+        data-slot="icon"
+        fill="none"
+        height="14"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+        width="14"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="10"
+        />
+        <path
+          d="m15 9-6 6"
+        />
+        <path
+          d="m9 9 6 6"
+        />
+      </svg>
+      Name is invalid
+    </p>
+  </div>
+</div>
+`;
+
+exports[`<TextField.Root /> > should be invalid if validation fails 1`] = `
+<div>
+  <div
+    class="relative flex items-center gap-2 cursor-text h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50 [&>[data-slot=icon]]:text-muted-foreground"
+    data-invalid=""
+    data-slot="text-field"
   >
     <input
-      class="field"
-      id="name"
+      aria-invalid="true"
+      class="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+      data-dirty=""
+      data-invalid=""
       placeholder="Name"
       type="text"
       value="John"
     />
   </div>
-  <div
-    class="junipero abstract invalid"
-  >
-    Enter your name
-  </div>
 </div>
 `;
 
-exports[`<TextField /> > should allow to reset the field 1`] = `
+exports[`<TextField.Root /> > should not allow to change value when disabled 1`] = `
 <div>
   <div
-    class="junipero text-field dirty valid"
+    class="relative flex items-center gap-2 cursor-text h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50 [&>[data-slot=icon]]:text-muted-foreground"
+    data-disabled=""
+    data-slot="text-field"
   >
     <input
-      class="field"
-      type="text"
-      value="Jane"
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should allow to reset the field 2`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid"
-  >
-    <input
-      class="field"
-      type="text"
-      value="John"
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should be invalid if validation fails 1`] = `
-<div>
-  <div
-    class="junipero text-field dirty invalid"
-  >
-    <input
-      class="field"
-      placeholder="Name"
-      type="text"
-      value="John"
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should blur on scroll > focused 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty focused"
-  >
-    <input
-      class="field"
-      type="number"
-      value=""
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should blur on scroll > unfocused 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty"
-  >
-    <input
-      class="field"
-      type="number"
-      value=""
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should do the given action on scroll if onWheel is set > always focused 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty focused"
-  >
-    <input
-      class="field"
-      type="number"
-      value=""
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should do the given action on scroll if onWheel is set > focused 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty focused"
-  >
-    <input
-      class="field"
-      type="number"
-      value=""
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should not allow to change value when disabled 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty disabled"
-  >
-    <input
-      class="field"
+      class="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+      data-disabled=""
       disabled=""
       type="text"
       value=""
@@ -141,29 +108,17 @@ exports[`<TextField /> > should not allow to change value when disabled 1`] = `
 </div>
 `;
 
-exports[`<TextField /> > should render 1`] = `
+exports[`<TextField.Root /> > should render 1`] = `
 <div>
   <div
-    class="junipero text-field pristine valid empty"
+    class="relative flex items-center gap-2 cursor-text h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50 [&>[data-slot=icon]]:text-muted-foreground"
+    data-slot="text-field"
   >
     <input
-      class="field"
+      class="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
       placeholder="Name"
       type="text"
       value=""
-    />
-  </div>
-</div>
-`;
-
-exports[`<TextField /> > should render a textarea if rows is set to > 1 1`] = `
-<div>
-  <div
-    class="junipero text-field pristine valid empty"
-  >
-    <textarea
-      class="field"
-      rows="2"
     />
   </div>
 </div>

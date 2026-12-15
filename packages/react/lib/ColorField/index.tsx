@@ -1,56 +1,37 @@
-import type { UseDismissProps } from '@floating-ui/react';
 import {
-  type ReactNode,
-  type RefObject,
-  type MouseEvent,
+  type CSSProperties,
+  type ChangeEvent,
+  type ComponentPropsWithRef,
   type FocusEvent,
-  useImperativeHandle,
-  useReducer,
-  useRef,
-  useEffect,
-  useLayoutEffect,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  Fragment,
   useMemo,
+  useRef,
   useState,
 } from 'react';
+import { classNames, parseColor, stringifyColor } from '@junipero/core';
+import { useControllableState, useMergedRefs } from '@junipero/hooks';
+import * as Slider from '@radix-ui/react-slider';
+
 import {
-  classNames,
-  exists,
-  stringifyColor,
-  parseColor,
-  mockState,
-} from '@junipero/core';
-import { useEventListener } from '@junipero/hooks';
+  type ControlSize,
+  controlTextClassName,
+  getControlSizeClassName,
+} from '../Button';
+import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { ChevronDown, ChevronUp } from '../icons';
+import * as Popover from '../Popover';
+import * as Tooltip from '../Tooltip';
 
-import type {
-  FieldContent,
-  JuniperoRef,
-  SpecialComponentPropsWithRef,
-} from '../types';
-import type { TransitionProps } from '../Transition';
-import { useFieldControl } from '../hooks';
-import Dropdown, { type DropdownProps, type DropdownRef } from '../Dropdown';
-import DropdownToggle from '../DropdownToggle';
-import DropdownMenu from '../DropdownMenu';
-import TextField, { type TextFieldRef } from '../TextField';
-import FieldControl from '../FieldControl';
-import Tooltip from '../Tooltip';
-
-export declare interface ColorFieldRef extends JuniperoRef {
-  dirty: boolean;
-  valid: boolean;
-  value: string;
-  blur(): void;
-  close(): void;
-  focus(): void;
-  open(): void;
-  reset(): void;
-  toggle(): void;
-  colorAlphaRef: RefObject<HTMLDivElement>;
-  colorHueRef: RefObject<HTMLDivElement>;
-  colorLightnessRef: RefObject<HTMLDivElement>;
-  innerRef: RefObject<DropdownRef>;
-  textFieldRef: RefObject<TextFieldRef>;
-}
+export declare type ColorFieldFormat =
+  | 'auto'
+  | 'hex'
+  | 'rgb'
+  | 'rgba'
+  | 'hsl'
+  | 'hsla';
 
 export declare interface ColorFieldPreset {
   /** Value given to the field when picked (e.g. `#6C5CE7`, `var(--brand)`) */
@@ -79,35 +60,16 @@ export declare interface ColorFieldMenuContentHelpers {
 }
 
 export declare interface ColorFieldProps extends Omit<
-  SpecialComponentPropsWithRef<typeof Dropdown, ColorFieldRef>,
-  'trigger' | 'onChange'
-> {
-  autoFocus?: boolean;
-  className?: string;
-  disabled?: boolean;
-  dismissOptions?: UseDismissProps;
-  format?: 'auto' | 'hex' | 'rgb' | 'rgba' | 'hsla';
-  globalEventsTarget?: EventTarget;
-  id?: string;
-  name?: string;
-  placeholder?: string;
-  required?: boolean;
-  tabIndex?: number;
-  valid?: boolean;
-  value?: string;
-  trigger?: DropdownProps['trigger'] | 'focus';
-  animateMenu?(
-    menu: ReactNode,
-    opts: { opened: boolean } & Partial<TransitionProps>,
-  ): ReactNode;
-  onBlur?(e: FocusEvent<HTMLInputElement>): void;
-  onChange?(field: FieldContent<string>): void;
-  onFocus?(e: FocusEvent<HTMLInputElement>): void;
-  onToggle?({ opened }: { opened: boolean }): void;
-  onValidate?(
-    value: string,
-    { dirty, required }: { dirty?: boolean; required?: boolean }
-  ): boolean;
+  ComponentPropsWithRef<'input'>,
+  'value' | 'defaultValue' | 'size' | 'children'
+>, FieldStateProps<string> {
+  alphaLabel?: string;
+  container?: Popover.PopoverContentProps['container'];
+  defaultOpen?: boolean;
+  format?: ColorFieldFormat;
+  hueLabel?: string;
+  open?: boolean;
+  openOnFocus?: boolean;
   /**
    * Colors that can be picked in one click, displayed in the color menu
    * below the color wheel. They can be split into groups, each with its own
@@ -116,6 +78,10 @@ export declare interface ColorFieldProps extends Omit<
   presets?: (ColorFieldPreset | ColorFieldPresetGroup)[];
   /** Displayed above the presets that are not in a group */
   presetsLabel?: ReactNode;
+  saturationLabel?: string;
+  size?: ControlSize;
+  toggleLabel?: string;
+  onOpenChange?(open: boolean): void;
   /**
    * Extra content displayed inside the color menu, below the color wheel
    * & presets
@@ -123,157 +89,89 @@ export declare interface ColorFieldProps extends Omit<
   renderMenuContent?(helpers: ColorFieldMenuContentHelpers): ReactNode;
 }
 
-export declare interface ColorFieldState {
-  value: string;
-  a: number;
+interface Hsva {
   h: number;
   s: number;
   v: number;
-  valid: boolean;
-  dirty: boolean;
-  opened: boolean;
-  handleMoving: boolean;
-  handleType: string | null;
-  focused: boolean;
+  a: number;
 }
 
+const clamp = (value: number) => Math.min(1, Math.max(0, value || 0));
+
+const defaultHsva: Hsva = { h: 0, s: 0, v: 1, a: 1 };
+
+const checkerboard = 'repeating-conic-gradient(var(--color-tile-light) ' +
+  '0% 25%, var(--color-tile-dark) 0% 50%) 50% / 8px 8px';
+
 const ColorField = ({
-  ref,
+  alphaLabel = 'Alpha',
   className,
-  dismissOptions,
-  globalEventsTarget,
-  id,
-  name,
-  placeholder,
-  tabIndex,
-  trigger,
-  valid,
-  value,
-  opened,
-  children,
-  autoFocus = false,
-  disabled = false,
+  container,
+  defaultOpen = false,
+  defaultValue = '',
+  disabled,
   format = 'auto',
-  required = false,
-  animateMenu,
+  hueLabel = 'Hue',
+  id,
+  invalid,
+  name,
+  open: openProp,
+  openOnFocus = false,
+  presets,
+  presetsLabel = 'Presets',
+  ref,
+  required,
+  saturationLabel = 'Saturation and brightness',
+  size,
+  style,
+  toggleLabel = 'Toggle color picker',
+  value: valueProp,
   onBlur,
   onChange,
   onFocus,
-  onToggle,
-  onValidate = (val, { required }) => !!val || !required,
-  presets,
-  presetsLabel = 'Presets',
+  onOpenChange,
+  onValidate,
+  onValueChange,
   renderMenuContent,
   ...rest
 }: ColorFieldProps) => {
-  const innerRef = useRef<DropdownRef>(null);
-  const textFieldRef = useRef<TextFieldRef>(null);
-  const colorLightnessRef = useRef<HTMLDivElement>(null);
-  const colorHueRef = useRef<HTMLDivElement>(null);
-  const colorAlphaRef = useRef<HTMLDivElement>(null);
-  const { update: updateControl } = useFieldControl();
-  // Whether the raw value is being edited (displayed instead of the selected
-  // preset's title)
-  const [editing, setEditing] = useState(false);
-  const fromPigment = useRef(false);
-  const [state, dispatch] = useReducer(mockState<ColorFieldState>, {
-    value: value ?? '',
-    a: 100,
-    h: 0,
-    s: 0,
-    v: 0,
-    valid: valid ?? false,
-    dirty: false,
-    opened: (autoFocus || opened) ?? false,
-    handleMoving: false,
-    handleType: null,
-    focused: false,
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRefs(ref, inputRef);
+  const field = useFieldState<string>({
+    defaultValue,
+    disabled,
+    id,
+    invalid,
+    required,
+    value: valueProp,
+    onValidate,
+    onValueChange,
+  }, inputRef);
+  const [open, setOpen] = useControllableState<boolean>({
+    value: openProp,
+    defaultValue: defaultOpen,
+    onChange: onOpenChange,
   });
-
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    textFieldRef,
-    colorLightnessRef,
-    colorHueRef,
-    colorAlphaRef,
-    value: state.value,
-    valid: state.valid,
-    dirty: state.dirty,
-    open,
-    close,
-    toggle,
-    focus,
-    blur,
-    reset,
-    isJunipero: true,
+  const [editing, setEditing] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [syncedValue, setSyncedValue] = useState(field.value);
+  const [hsva, setHsva] = useState<Hsva>(() => ({
+    ...defaultHsva,
+    ...parseColor(field.value),
   }));
 
-  useEffect(() => {
-    if (exists(value)) {
-      onColorChange_(value, { valuePropChange: true });
+  if (field.value !== syncedValue) {
+    const parsed = parseColor(field.value);
+
+    setSyncedValue(field.value);
+
+    if (parsed) {
+      setHsva({ ...defaultHsva, ...parsed });
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps,@eslint-react/exhaustive-deps
-  }, [value]);
+  }
 
-  useLayoutEffect(() => {
-    dispatch({ h: state.h, s: state.s, v: state.v, a: state.a });
-  // eslint-disable-next-line react-hooks/exhaustive-deps,@eslint-react/exhaustive-deps
-  }, [autoFocus, state.opened]);
-
-  useEventListener('mousemove', e => {
-    onMouseMove_(e);
-  }, [], {
-    target: globalEventsTarget,
-    enabled: state.handleMoving && state.handleType && !disabled,
-  });
-
-  useEventListener('mouseup', () => {
-    onMouseUp_();
-  }, [], {
-    target: globalEventsTarget,
-    enabled: state.handleMoving && state.handleType && !disabled,
-  });
-
-  const onColorChange_ = (
-    val: string,
-    { valuePropChange }: { valuePropChange?: boolean} = {}
-  ) => {
-    const parsed = parseColor(val);
-    const { h = 0, s = 0, v = 1, a = 1 } = parsed || {};
-
-    state.value = val;
-    state.valid = onValidate?.(state.value, { required });
-
-    if (!valuePropChange) {
-      state.dirty = true;
-      textFieldRef?.current?.setDirty(true);
-    }
-
-    dispatch({
-      h: h * 360,
-      s: s * 100,
-      v: 100 - (v * 100),
-      a: a * 100,
-      value: state.value,
-      valid: state.valid,
-      dirty: state.dirty,
-    });
-
-    updateControl?.({ valid: state.valid, dirty: state.dirty });
-
-    if (!valuePropChange) {
-      onChange?.({ value: state.value, valid: state.valid });
-    }
-  };
-
-  const onPresetClick = (preset: ColorFieldPreset) => {
-    onColorChange_(preset.value);
-    setEditing(false);
-    close();
-  };
-
-  // Presets that are not in a group are gathered in a group of their own,
-  // labelled with `presetsLabel`
   const presetGroups = useMemo(() => {
     const groups: ColorFieldPresetGroup[] = [];
     let ungrouped: ColorFieldPresetGroup | undefined;
@@ -297,372 +195,425 @@ const ColorField = ({
   const selectedPreset = useMemo(() => (
     presetGroups
       .flatMap(g => g.presets)
-      .find(p => p.value === state.value)
-  ), [presetGroups, state.value]);
+      .find(p => p.value === field.value)
+  ), [presetGroups, field.value]);
 
-  const onChange_ = (field: FieldContent<string>) => {
-    onColorChange_(field.value, { valuePropChange: false });
+  const onOpenChange_ = (next: boolean) => {
+    if (field.disabled) {
+      return;
+    }
+
+    setOpen(next);
+    field.setFocused(next || document.activeElement === inputRef.current);
   };
 
-  const onFocus_ = (e: FocusEvent<HTMLInputElement>) => {
-    // Focused to edit the value (not by opening the menu from the pigment)
-    if (!fromPigment.current) {
-      setEditing(true);
+  const pick = (next: Hsva) => {
+    if (field.disabled) {
+      return;
     }
 
-    fromPigment.current = false;
+    const value = stringifyColor(next, format);
 
-    if (trigger === 'focus') {
-      innerRef.current?.open();
+    setHsva(next);
+    setSyncedValue(value);
+    field.setValue(value);
+  };
+
+  const pickFromPointer = (e: PointerEvent<HTMLDivElement>) => {
+    const rect = areaRef.current.getBoundingClientRect();
+
+    pick({
+      ...hsva,
+      s: clamp((e.clientX - rect.left) / rect.width),
+      v: 1 - clamp((e.clientY - rect.top) / rect.height),
+    });
+  };
+
+  const onAreaPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || field.disabled) {
+      return;
     }
 
-    if (!state.opened) {
-      updateControl?.({ focused: true });
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+    pickFromPointer(e);
+  };
+
+  const onAreaPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (dragging) {
+      pickFromPointer(e);
+    }
+  };
+
+  const onAreaKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = (e.shiftKey ? 10 : 1) * (
+      ['ArrowLeft', 'ArrowDown'].includes(e.key) ? -1 : 1
+    );
+    const key = ({
+      ArrowLeft: 's',
+      ArrowRight: 's',
+      ArrowDown: 'v',
+      ArrowUp: 'v',
+    } as Record<string, 's' | 'v'>)[e.key];
+
+    if (!key) {
+      return;
+    }
+
+    e.preventDefault();
+    pick({
+      ...hsva,
+      [key]: clamp((Math.round(hsva[key] * 100) + step) / 100),
+    });
+  };
+
+  const onInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    onChange?.(e);
+    field.setValue(e.target.value);
+  };
+
+  const onInputFocus = (e: FocusEvent<HTMLInputElement>) => {
+    setEditing(true);
+    field.setFocused(true);
+
+    if (openOnFocus) {
+      onOpenChange_(true);
     }
 
     onFocus?.(e);
   };
 
-  const onBlur_ = (e: FocusEvent<HTMLInputElement>) => {
+  const onInputBlur = (e: FocusEvent<HTMLInputElement>) => {
     setEditing(false);
 
-    if (trigger === 'focus') {
-      innerRef.current?.close();
-    }
-
-    if (!state.opened) {
-      updateControl?.({ focused: false });
+    if (!open) {
+      field.setFocused(false);
     }
 
     onBlur?.(e);
   };
 
-  const onToggle_ = ({ opened }: { opened: boolean }) => {
-    dispatch({ opened });
-    updateControl?.({ focused: opened });
-    onToggle?.({ opened });
-  };
+  const onAnchorPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
 
-  const onTogglePreview = (e: MouseEvent) => {
+    if (target.closest('input, button')) {
+      return;
+    }
+
     e.preventDefault();
 
-    if (!state.opened) {
-      fromPigment.current = true;
-      textFieldRef.current?.focus();
-      fromPigment.current = false;
-    }
-
-    innerRef.current?.toggle();
-  };
-
-  const getCursorPosition = (type: string) => {
-    switch (type) {
-      case 'hue':
-        return {
-          x: colorHueRef.current?.offsetWidth * (state.h / 360),
-          y: 0,
-        };
-      case 'alpha':
-        return {
-          x: colorAlphaRef.current?.offsetWidth * (state.a / 100),
-          y: 0,
-        };
-      default:
-        return {
-          x: colorLightnessRef.current?.offsetWidth * (state.s / 100),
-          y: colorLightnessRef.current?.offsetHeight * (state.v / 100),
-        };
+    if (target.closest('[data-slot=color-field-swatch]')) {
+      onOpenChange_(!open);
+    } else {
+      inputRef.current?.focus();
     }
   };
 
-  const onMouseDown_ = (type: string, e: MouseEvent) => {
-    if (e.button !== 0) {
-      return;
-    }
-
-    state.handleMoving = true;
-    state.handleType = type;
-    dispatch({ handleMoving: true, handleType: type });
-    onMouseMove_(e);
+  const onPresetClick = (preset: ColorFieldPreset) => {
+    field.setValue(preset.value);
+    setEditing(false);
+    onOpenChange_(false);
   };
 
-  const onMouseMove_ = (e: MouseEvent) => {
-    if (
-      typeof window === 'undefined' || !state.handleMoving ||
-      !state.handleType || disabled
-    ) {
-      return;
-    }
-
-    let offsetX, offsetY, offsetWidth, offsetHeight;
-
-    switch (state.handleType) {
-      case 'hue':
-        offsetX = colorHueRef.current?.getBoundingClientRect().left;
-        offsetWidth = colorHueRef.current?.offsetWidth;
-        state.h = Math.max(0,
-          Math.min(360,
-            360 * (e.pageX - offsetX - window.pageXOffset) / offsetWidth)
-        );
-        break;
-      case 'alpha':
-        offsetX = colorAlphaRef.current?.getBoundingClientRect().left;
-        offsetWidth = colorAlphaRef.current?.offsetWidth;
-        state.a = Math.max(0,
-          Math.min(100,
-            100 * (e.pageX - offsetX - window.pageXOffset) / offsetWidth)
-        );
-        break;
-      default:
-        offsetWidth = colorLightnessRef.current?.offsetWidth;
-        offsetX = colorLightnessRef.current?.getBoundingClientRect().left;
-        state.s = Math.max(0,
-          Math.min(100,
-            100 * (e.pageX - offsetX - window.pageXOffset) / offsetWidth)
-        );
-
-        offsetHeight = colorLightnessRef.current?.offsetHeight;
-        offsetY = colorLightnessRef.current?.getBoundingClientRect().top;
-        state.v = Math.max(0,
-          Math.min(100,
-            100 * (e.pageY - offsetY - window.pageYOffset) / offsetHeight)
-        );
-    }
-
-    state.value = stringifyColor({
-      h: state.h / 360,
-      s: state.s / 100,
-      v: (100 - state.v) / 100,
-      a: state.a / 100,
-    }, format);
-    state.valid = onValidate?.(state.value, { required, dirty: true });
-    textFieldRef.current?.setDirty(true);
-
-    dispatch({
-      h: state.h,
-      s: state.s,
-      v: state.v,
-      a: state.a,
-      dirty: true,
-      value: state.value,
-      valid: state.valid,
-    });
-
-    updateControl?.({ valid: state.valid, dirty: true });
-    onChange?.({ value: state.value, valid: state.valid });
-  };
-
-  const onMouseUp_ = () => {
-    if (!state.handleMoving || !state.handleType || disabled) {
-      return;
-    }
-
-    dispatch({ handleMoving: false, handleType: null });
-  };
-
-  const open = () => {
-    innerRef.current?.open();
-  };
-
-  const close = () => {
-    innerRef.current?.close();
-  };
-
-  const toggle = () => {
-    innerRef.current?.toggle();
-  };
-
-  const focus = () => {
-    textFieldRef.current?.focus();
-  };
-
-  const blur = () => {
-    textFieldRef.current?.blur();
-  };
-
-  const reset = () => {
-    state.dirty = false;
-    onColorChange_(value, { valuePropChange: true });
-    textFieldRef.current?.reset();
-  };
-
-  const isEmpty = () =>
-    !!state.value;
+  const opaque = stringifyColor({ ...hsva, a: 1 }, 'rgb');
+  const pureHue = stringifyColor({ h: hsva.h, s: 1, v: 1, a: 1 }, 'rgb');
+  const Chevron = open ? ChevronUp : ChevronDown;
 
   return (
-    <Dropdown
-      { ...rest }
-      opened={state.opened}
-      ref={innerRef}
-      disabled={disabled}
-      clickOptions={{ toggle: false, keyboardHandlers: false }}
-      className={classNames(
-        'color-field',
-        state.dirty ? 'dirty' : 'pristine',
-        !state.valid && state.dirty ? 'invalid' : 'valid',
-        {
-          empty: isEmpty(),
-          moving: state.handleMoving,
-          focused: state.focused,
-        },
-        className
-      )}
-      dismissOptions={{
-        ...!trigger && { enabled: true },
-        ...dismissOptions,
-      }}
-      trigger={trigger === 'focus' ? 'manual' : trigger ?? 'manual'}
-      onToggle={onToggle_}
-    >
-      <DropdownToggle>
-        <div className="inner">
-          <FieldControl>
-            <TextField
-              id={id}
-              name={name}
-              autoFocus={autoFocus}
-              ref={textFieldRef}
-              value={selectedPreset && !editing &&
-                typeof selectedPreset.title === 'string'
-                ? selectedPreset.title
-                : state.value}
-              placeholder={placeholder}
-              onFocus={onFocus_}
-              onBlur={onBlur_}
-              onChange={onChange_}
-              disabled={disabled}
-              tabIndex={tabIndex}
-              valid={state.valid || !state.dirty || state.opened}
-            />
-          </FieldControl>
-
-          <a
-            className="pigment"
-            onClick={onTogglePreview}
-            style={{ backgroundColor: selectedPreset?.color ?? state.value }}
+    <Popover.Root open={open} onOpenChange={onOpenChange_}>
+      <Popover.Anchor asChild>
+        <div
+          ref={anchorRef}
+          data-slot="color-field"
+          data-state={open ? 'open' : 'closed'}
+          data-invalid={field.controlProps['data-invalid']}
+          data-disabled={field.controlProps['data-disabled']}
+          style={style}
+          className={classNames(
+            'relative flex items-center gap-2 cursor-text pl-2',
+            'pr-(--control-input-padding-x)',
+            'h-(--control-height) rounded-md border border-input',
+            'bg-background bg-clip-padding transition-colors',
+            'focus-within:outline-2 focus-within:-outline-offset-1',
+            'focus-within:outline-ring data-[invalid]:outline-danger',
+            'data-[state=open]:outline-2 data-[state=open]:-outline-offset-1',
+            'data-[state=open]:outline-ring',
+            'data-[invalid]:border-danger',
+            'data-[disabled]:cursor-not-allowed data-[disabled]:border-border',
+            'data-[disabled]:bg-muted data-[disabled]:opacity-50',
+            getControlSizeClassName(size),
+            className,
+          )}
+          onPointerDown={onAnchorPointerDown}
+        >
+          <span
+            data-slot="color-field-swatch"
+            className={classNames(
+              'size-4 shrink-0 cursor-pointer rounded-sm',
+              'inset-ring inset-ring-foreground/25',
+            )}
+            style={{
+              '--swatch-color': selectedPreset?.color || field.value ||
+                'transparent',
+              background: 'linear-gradient(var(--swatch-color) 0 0), ' +
+                checkerboard,
+            } as CSSProperties}
+          />
+          <input
+            { ...rest }
+            { ...field.controlProps }
+            ref={mergedRef}
+            type="text"
+            autoComplete="off"
+            spellCheck={false}
+            value={selectedPreset && !editing &&
+              typeof selectedPreset.title === 'string'
+              ? selectedPreset.title
+              : field.value ?? ''}
+            className={classNames(
+              'h-full min-w-0 flex-1 bg-transparent font-mono',
+              controlTextClassName,
+              'text-foreground outline-none placeholder:text-muted-foreground',
+              'disabled:cursor-not-allowed',
+            )}
+            onChange={onInputChange}
+            onFocus={onInputFocus}
+            onBlur={onInputBlur}
+          />
+          <Popover.Trigger asChild>
+            <button
+              type="button"
+              aria-label={toggleLabel}
+              disabled={field.disabled}
+              data-slot="color-field-trigger"
+              className={classNames(
+                'flex shrink-0 cursor-pointer items-center justify-center',
+                'rounded-sm text-muted-foreground outline-none',
+                'disabled:cursor-not-allowed',
+              )}
+            >
+              <Chevron />
+            </button>
+          </Popover.Trigger>
+          <input type="hidden" name={name} value={field.value ?? ''} />
+        </div>
+      </Popover.Anchor>
+      <Popover.Content
+        sideOffset={8}
+        container={container}
+        data-slot="color-field-content"
+        className="flex w-64 flex-col gap-3"
+        onOpenAutoFocus={e => {
+          if (document.activeElement === inputRef.current) {
+            e.preventDefault();
+          }
+        }}
+        onInteractOutside={e => {
+          if (anchorRef.current?.contains(e.target as Node)) {
+            e.preventDefault();
+          }
+        }}
+      >
+        <div
+          ref={areaRef}
+          role="slider"
+          tabIndex={field.disabled ? undefined : 0}
+          aria-label={saturationLabel}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(hsva.s * 100)}
+          aria-valuetext={`${Math.round(hsva.s * 100)}%, ` +
+            `${Math.round(hsva.v * 100)}%`}
+          aria-disabled={field.disabled || undefined}
+          data-slot="color-field-area"
+          data-dragging={dragging || undefined}
+          className={classNames(
+            'relative h-36 w-full cursor-crosshair touch-none rounded-md',
+            'outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
+          )}
+          style={{
+            backgroundColor: pureHue,
+            backgroundImage: 'linear-gradient(to top, rgb(0 0 0), ' +
+              'transparent), linear-gradient(to right, rgb(255 255 255), ' +
+              'transparent)',
+          }}
+          onPointerDown={onAreaPointerDown}
+          onPointerMove={onAreaPointerMove}
+          onPointerUp={() => setDragging(false)}
+          onLostPointerCapture={() => setDragging(false)}
+          onKeyDown={onAreaKeyDown}
+        >
+          <span
+            data-slot="color-field-area-thumb"
+            className={classNames(
+              'pointer-events-none absolute size-3 -translate-x-1/2',
+              '-translate-y-1/2 rounded-full border-2 border-ring shadow-sm',
+            )}
+            style={{
+              left: `${hsva.s * 100}%`,
+              top: `${(1 - hsva.v) * 100}%`,
+              backgroundColor: opaque,
+            }}
           />
         </div>
-      </DropdownToggle>
-      <DropdownMenu animate={animateMenu} className="color-menu">
-        <div className="color-wheel">
-          <div
-            className="lightness"
-            ref={colorLightnessRef}
-            onMouseDown={onMouseDown_.bind(null, 'lightness')}
-            style={{
-              backgroundColor: stringifyColor({
-                h: state.h / 360,
-                s: 1,
-                v: 1,
-                a: 1,
-              }),
-            }}
-          >
-            <a
-              className="handle"
-              style={{
-                transform: 'translate3d(' +
-                  `${getCursorPosition('lightness').x}px, ` +
-                  `${getCursorPosition('lightness').y}px, ` +
-                  '0)',
-              }}
-            />
-          </div>
-          <div className="controls">
-            <div className="sliders">
-              <div
-                className="hue"
-                ref={colorHueRef}
-                onMouseDown={onMouseDown_.bind(null, 'hue')}
-              >
-                <a
-                  className="handle"
-                  style={{
-                    transform: 'translate3d(' +
-                      `${getCursorPosition('hue').x}px, ` +
-                      '0, 0)',
-                  }}
-                />
-              </div>
-              <div
-                className="alpha"
-                ref={colorAlphaRef}
-                onMouseDown={onMouseDown_.bind(null, 'alpha')}
+        <div className="flex items-center gap-3">
+          <div className="flex flex-1 flex-col gap-2">
+            <Slider.Root
+              data-slot="color-field-hue"
+              max={360}
+              step={1}
+              value={[Math.round(hsva.h * 360)]}
+              disabled={field.disabled}
+              className={classNames(
+                'relative flex h-3 w-full touch-none select-none',
+                'items-center',
+              )}
+              onValueChange={([h]) => pick({ ...hsva, h: h / 360 })}
+            >
+              <Slider.Track
+                className="relative h-3 grow rounded-full"
                 style={{
-                  backgroundColor: stringifyColor({
-                    h: state.h / 360,
-                    s: 1,
-                    v: 1,
-                    a: 1,
-                  }),
-                }}
-              >
-                <a
-                  className="handle"
-                  style={{
-                    transform: 'translate3d(' +
-                      `${getCursorPosition('alpha').x}px, ` +
-                      '0, 0)',
-                  }}
-                />
-              </div>
-            </div>
-            <div className="color-preview">
-              <div
-                className="preview-inner"
-                style={{
-                  backgroundColor: stringifyColor({
-                    h: state.h / 360,
-                    s: state.s / 100,
-                    v: (100 - state.v) / 100,
-                    a: state.a / 100,
-                  }),
+                  background: 'linear-gradient(to right, ' +
+                    Array.from({ length: 7 }, (_, i) => (
+                      `hsl(${i * 60} 100% 50%)`
+                    )).join(', ') + ')',
                 }}
               />
-            </div>
+              <Slider.Thumb
+                aria-label={hueLabel}
+                className={classNames(
+                  'block size-4 rounded-full border-2 border-ring shadow-sm',
+                  'outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'focus-visible:ring-offset-2',
+                  'focus-visible:ring-offset-popover',
+                )}
+                style={{ backgroundColor: pureHue }}
+              />
+            </Slider.Root>
+            <Slider.Root
+              data-slot="color-field-alpha"
+              max={100}
+              step={1}
+              value={[Math.round(hsva.a * 100)]}
+              disabled={field.disabled}
+              className={classNames(
+                'relative flex h-3 w-full touch-none select-none',
+                'items-center',
+              )}
+              onValueChange={([a]) => pick({ ...hsva, a: a / 100 })}
+            >
+              <Slider.Track
+                className="relative h-3 grow rounded-full"
+                style={{
+                  background: `linear-gradient(to right, transparent, ${
+                    opaque}), ${checkerboard}`,
+                }}
+              />
+              <Slider.Thumb
+                aria-label={alphaLabel}
+                className={classNames(
+                  'block size-4 rounded-full border-2 border-ring shadow-sm',
+                  'outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'focus-visible:ring-offset-2',
+                  'focus-visible:ring-offset-popover',
+                )}
+                style={{
+                  background: `linear-gradient(${
+                    stringifyColor(hsva, 'rgba')} 0 0), ${checkerboard}`,
+                }}
+              />
+            </Slider.Root>
           </div>
+          <div
+            data-slot="color-field-preview"
+            className={classNames(
+              'size-8 shrink-0 rounded-md',
+              'inset-ring inset-ring-foreground/25',
+            )}
+            style={{
+              background: `linear-gradient(${
+                stringifyColor(hsva, 'rgba')} 0 0), ${checkerboard}`,
+            }}
+          />
         </div>
-        { presetGroups.map((group, g) => (
-          <div key={g} className="presets">
-            { group.label && (
-              <div className="presets-label">{ group.label }</div>
-            ) }
-            <div className="presets-list">
-              { group.presets.map((preset, i) => (
-                <Tooltip
-                  key={i}
-                  text={preset.title}
-                  disabled={!preset.title}
-                  placement="top"
-                >
-                  <button
-                    type="button"
-                    className={classNames('preset', {
-                      active: state.value === preset.value,
-                    })}
-                    aria-label={typeof preset.title === 'string'
-                      ? preset.title : preset.value}
-                    aria-pressed={state.value === preset.value}
-                    style={{ backgroundColor: preset.color ?? preset.value }}
-                    onClick={onPresetClick.bind(null, preset)}
-                  />
-                </Tooltip>
-              )) }
-            </div>
-          </div>
-        )) }
+        { presetGroups.length > 0 && (
+          <Tooltip.Provider>
+            { presetGroups.map((group, g) => (
+              <div
+                key={g}
+                data-slot="color-field-presets"
+                className="flex flex-col gap-1.5"
+              >
+                { group.label && (
+                  <div
+                    data-slot="color-field-presets-label"
+                    className="text-xs text-muted-foreground"
+                  >
+                    { group.label }
+                  </div>
+                ) }
+                <div className="flex flex-wrap gap-1.5">
+                  { group.presets.map((preset, i) => {
+                    const selected = field.value === preset.value;
+                    const button = (
+                      <button
+                        type="button"
+                        aria-label={typeof preset.title === 'string'
+                          ? preset.title : preset.value}
+                        aria-pressed={selected}
+                        disabled={field.disabled}
+                        data-slot="color-field-preset"
+                        data-state={selected ? 'on' : 'off'}
+                        className={classNames(
+                          'size-5 cursor-pointer rounded-sm outline-none',
+                          'inset-ring inset-ring-foreground/25',
+                          'disabled:pointer-events-none',
+                          selected
+                            ? 'ring-2 ring-ring ring-offset-2 ' +
+                              'ring-offset-popover'
+                            : 'focus-visible:ring-2 focus-visible:ring-ring ' +
+                              'focus-visible:ring-offset-2 ' +
+                              'focus-visible:ring-offset-popover',
+                        )}
+                        style={{
+                          backgroundColor: preset.color ?? preset.value,
+                        }}
+                        onClick={() => onPresetClick(preset)}
+                      />
+                    );
+
+                    return preset.title ? (
+                      <Tooltip.Root key={i}>
+                        <Tooltip.Trigger asChild>{ button }</Tooltip.Trigger>
+                        <Tooltip.Content
+                          side="top"
+                          container={container}
+                          data-slot="color-field-preset-tooltip"
+                        >
+                          { preset.title }
+                        </Tooltip.Content>
+                      </Tooltip.Root>
+                    ) : (
+                      <Fragment key={i}>{ button }</Fragment>
+                    );
+                  }) }
+                </div>
+              </div>
+            )) }
+          </Tooltip.Provider>
+        ) }
         { renderMenuContent && (
-          <div className="menu-content">
+          <div data-slot="color-field-content-extra">
             { renderMenuContent({
-              value: state.value,
-              setValue: val => onColorChange_(val),
-              close,
+              value: field.value,
+              setValue: field.setValue,
+              close: () => onOpenChange_(false),
             }) }
           </div>
         ) }
-      </DropdownMenu>
-      { children }
-    </Dropdown>
+      </Popover.Content>
+    </Popover.Root>
   );
 };
 

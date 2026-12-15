@@ -1,2352 +1,701 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<Calendar /> > should allow to navigate between months > next month 1`] = `
+exports[`<Calendar /> > should render 1`] = `
 <div>
   <div
-    class="junipero calendar"
+    class="flex w-fit flex-col gap-2"
+    data-slot="calendar"
   >
     <div
-      class="calendar-header"
+      class="flex w-full items-center justify-between"
+      data-slot="calendar-header"
     >
-      <div
-        class="current-month"
-      >
-        <strong>
-          January
-        </strong>
-         2019
-      </div>
-      <div
-        class="navigation"
+      <button
+        aria-label="Previous month"
+        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        data-slot="calendar-previous"
+        data-variant="ghost"
+        type="button"
       >
         <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          aria-hidden="true"
+          class="shrink-0"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
+            d="m15 18-6-6 6-6"
           />
         </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
-        >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
+      </button>
+      <div
+        aria-live="polite"
+        class="text-sm font-medium text-foreground"
+        data-slot="calendar-title"
+        id="_r_0_"
+      >
+        February
+         
+        2019
       </div>
+      <button
+        aria-label="Next month"
+        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        data-slot="calendar-next"
+        data-variant="ghost"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m9 18 6-6-6-6"
+          />
+        </svg>
+      </button>
     </div>
     <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info active"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        10
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should allow to navigate between months > previous month 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
+      aria-labelledby="_r_0_"
+      class="flex flex-col gap-2"
+      data-slot="calendar-grid"
+      role="grid"
     >
       <div
-        class="current-month"
+        class="flex"
+        role="row"
       >
-        <strong>
-          December
-        </strong>
-         2018
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Mo
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Tu
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          We
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Th
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Fr
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Sa
+        </div>
+        <div
+          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          data-slot="calendar-week-day"
+          role="columnheader"
+        >
+          Su
+        </div>
       </div>
       <div
-        class="navigation"
+        class="flex"
+        data-slot="calendar-week"
+        role="row"
       >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          <button
+            aria-label="28 January 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            28
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        6
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should have a 3 days limited datepicker when min/max is set 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
-    >
-      <div
-        class="current-month"
-      >
-        <strong>
-          December
-        </strong>
-         2019
+          <button
+            aria-label="29 January 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            29
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="30 January 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            30
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="31 January 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            31
+          </button>
+        </div>
+        <div
+          aria-selected="true"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="1 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
+            data-selected="true"
+            data-slot="calendar-day"
+            tabindex="0"
+            type="button"
+          >
+            1
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="2 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            2
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="3 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            3
+          </button>
+        </div>
       </div>
       <div
-        class="navigation"
+        class="flex"
+        data-slot="calendar-week"
+        role="row"
       >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          <button
+            aria-label="4 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            4
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info active"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        5
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should not let you pick a disabled date 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
-    >
-      <div
-        class="current-month"
-      >
-        <strong>
-          December
-        </strong>
-         2019
+          <button
+            aria-label="5 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            5
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="6 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            6
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="7 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            7
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="8 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            8
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="9 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            9
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="10 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            10
+          </button>
+        </div>
       </div>
       <div
-        class="navigation"
+        class="flex"
+        data-slot="calendar-week"
+        role="row"
       >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          <button
+            aria-label="11 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            11
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive disabled"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info disabled"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info active"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should render > default 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
-    >
-      <div
-        class="current-month"
-      >
-        <strong>
-          February
-        </strong>
-         2019
+          <button
+            aria-label="12 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            12
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="13 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            13
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="14 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            14
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="15 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            15
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="16 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            16
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="17 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            17
+          </button>
+        </div>
       </div>
       <div
-        class="navigation"
+        class="flex"
+        data-slot="calendar-week"
+        role="row"
       >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          <button
+            aria-label="18 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            18
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info active"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        10
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should switch to next month when right arrow is clicked even if the 31st day is selected 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
-    >
-      <div
-        class="current-month"
-      >
-        <strong>
-          February
-        </strong>
-         2019
+          <button
+            aria-label="19 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            19
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="20 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            20
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="21 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            21
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="22 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            22
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="23 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            23
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="24 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            24
+          </button>
+        </div>
       </div>
       <div
-        class="navigation"
+        class="flex"
+        data-slot="calendar-week"
+        role="row"
       >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
+          <button
+            aria-label="25 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            25
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
         >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
+          <button
+            aria-label="26 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            26
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="27 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            27
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="28 February 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            28
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="1 March 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            1
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="2 March 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            2
+          </button>
+        </div>
+        <div
+          aria-selected="false"
+          class="flex"
+          role="gridcell"
+        >
+          <button
+            aria-label="3 March 2019"
+            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            data-outside="true"
+            data-slot="calendar-day"
+            tabindex="-1"
+            type="button"
+          >
+            3
+          </button>
+        </div>
       </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        10
-      </a>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Calendar /> > should switch to previous month when left arrow is clicked even if the 31th day is selected 1`] = `
-<div>
-  <div
-    class="junipero calendar"
-  >
-    <div
-      class="calendar-header"
-    >
-      <div
-        class="current-month"
-      >
-        <strong>
-          November
-        </strong>
-         2019
-      </div>
-      <div
-        class="navigation"
-      >
-        <svg
-          class="junipero icon arrow-left"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
-        >
-          <path
-            d="M5.59863 9.04065L1.66113 5.04065L5.59863 1.04065"
-          />
-        </svg>
-        <svg
-          class="junipero icon arrow-right"
-          height="11"
-          viewBox="0 0 7 11"
-          width="7"
-        >
-          <path
-            d="M1.72388 9.04065L5.66138 5.04065L1.72388 1.04065"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="calendar-body"
-    >
-      <span
-        class="week-day junipero info"
-      >
-        Mon
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Tue
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Wen
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Thu
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Fri
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sat
-      </span>
-      <span
-        class="week-day junipero info"
-      >
-        Sun
-      </span>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        31
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        8
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        9
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        10
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        11
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        12
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        13
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        14
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        15
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        16
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        17
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        18
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        19
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        20
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        21
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        22
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        23
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        24
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        25
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        26
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        27
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        28
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        29
-      </a>
-      <a
-        class="day junipero info"
-        href="#"
-      >
-        30
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        1
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        2
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        3
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        4
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        5
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        6
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        7
-      </a>
-      <a
-        class="day junipero info inactive"
-        href="#"
-      >
-        8
-      </a>
     </div>
   </div>
 </div>

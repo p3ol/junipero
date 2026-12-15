@@ -1,57 +1,90 @@
+import { createRef } from 'react';
 import { createEvent, fireEvent, render } from '@testing-library/react';
 import { vi } from 'vitest';
 
 import Droppable from '.';
 
+const dragOver = (elmt: Element, clientY: number) => {
+  const event = createEvent.dragOver(elmt);
+  Object.defineProperty(event, 'clientY', { value: clientY });
+  fireEvent(elmt, event);
+};
+
 describe('<Droppable />', () => {
   it('should render', () => {
+    const onDragEnter = vi.fn();
     const onDragOver = vi.fn();
     const onDragLeave = vi.fn();
     const { container, unmount } = render(
-      <Droppable onDragOver={onDragOver} onDragLeave={onDragLeave}>
+      <Droppable
+        asChild
+        onDragEnter={onDragEnter}
+        onDragOver={onDragOver}
+        onDragLeave={onDragLeave}
+      >
         <p>hello</p>
       </Droppable>
     );
+    const p = container.querySelector('p');
+
     expect(container).toMatchSnapshot();
+    expect(p.dataset.slot).toBe('droppable');
+    expect(p.dataset.over).toBeUndefined();
 
-    fireEvent.dragEnter(container.querySelector('p'));
-    expect(container).toMatchSnapshot('drag entered');
+    fireEvent.dragEnter(p);
+    expect(onDragEnter).toHaveBeenCalled();
+    expect(p.dataset.over).toBe('true');
+    expect(p.dataset.position).toBeUndefined();
 
-    const dragAboveEvent = createEvent.dragOver(container.querySelector('p'));
-    Object.defineProperty(dragAboveEvent, 'clientY', { value: -1 });
-    fireEvent(container.querySelector('p'), dragAboveEvent);
-    expect(onDragOver).toHaveBeenCalled();
-    expect(container).toMatchSnapshot('drag above');
+    dragOver(p, -1);
+    expect(onDragOver).toHaveBeenLastCalledWith(expect.anything(), 'before');
+    expect(p.dataset.position).toBe('before');
 
-    const dragBelowEvent = createEvent.dragOver(container.querySelector('p'));
-    Object.defineProperty(dragBelowEvent, 'clientY', { value: 1 });
-    fireEvent(container.querySelector('p'), dragBelowEvent);
-    expect(container).toMatchSnapshot('drag below');
+    dragOver(p, 1);
+    expect(onDragOver).toHaveBeenLastCalledWith(expect.anything(), 'after');
+    expect(p.dataset.position).toBe('after');
 
-    fireEvent.dragLeave(container.querySelector('p'));
-    expect(container).toMatchSnapshot('drag leave');
+    fireEvent.dragLeave(p);
     expect(onDragLeave).toHaveBeenCalled();
+    expect(p.dataset.over).toBeUndefined();
+    expect(p.dataset.position).toBeUndefined();
 
+    unmount();
+  });
+
+  it('should render a div by default and forward its ref', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container, unmount } = render(
+      <Droppable ref={ref}>hello</Droppable>
+    );
+
+    expect(ref.current).toBe(container.firstChild);
+    expect(ref.current.tagName).toBe('DIV');
     unmount();
   });
 
   it('should trigger onDrop event when drop', () => {
     const onDrop = vi.fn();
     const { container, unmount } = render(
-      <Droppable onDrop={onDrop}><p>hello</p></Droppable>
+      <Droppable asChild onDrop={onDrop}><p>hello</p></Droppable>
     );
+    const p = container.querySelector('p');
 
-    fireEvent.dragEnter(container.querySelector('p'));
-    const dragOverEvent = createEvent.dragOver(container.querySelector('p'));
-    Object.defineProperty(dragOverEvent, 'clientY', { value: 1 });
-    fireEvent(container.querySelector('p'), dragOverEvent);
-    expect(container).toMatchSnapshot('drag over');
+    fireEvent.dragEnter(p);
+    dragOver(p, 1);
+    expect(p.dataset.position).toBe('after');
 
-    fireEvent.drop(container.querySelector('p'), {
-      dataTransfer: { getData: () => '{}' },
+    fireEvent.drop(p, {
+      dataTransfer: { getData: () => '{"name":"foo"}' },
     });
 
-    expect(onDrop).toHaveBeenCalled();
+    expect(onDrop).toHaveBeenCalledWith(
+      { name: 'foo' },
+      'after',
+      expect.anything(),
+    );
+    expect(p.dataset.over).toBeUndefined();
+    expect(p.dataset.position).toBeUndefined();
 
     unmount();
   });
@@ -62,6 +95,7 @@ describe('<Droppable />', () => {
     const onDragLeave = vi.fn();
     const { container, unmount } = render(
       <Droppable
+        asChild
         onDrop={onDrop}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -70,16 +104,18 @@ describe('<Droppable />', () => {
         <p>hello</p>
       </Droppable>
     );
+    const p = container.querySelector('p');
 
-    fireEvent.dragEnter(container.querySelector('p'));
-    const dragOverEvent = createEvent.dragOver(container.querySelector('p'));
-    Object.defineProperty(dragOverEvent, 'clientY', { value: 1 });
-    fireEvent(container.querySelector('p'), dragOverEvent);
-    expect(container).toMatchSnapshot('drag over');
+    expect(p.dataset.disabled).toBe('true');
+    fireEvent.dragEnter(p);
+    dragOver(p, 1);
+    expect(p.dataset.over).toBeUndefined();
+    expect(p.dataset.position).toBeUndefined();
 
-    fireEvent.drop(container.querySelector('p'), {
+    fireEvent.drop(p, {
       dataTransfer: { getData: () => '{}' },
     });
+    fireEvent.dragLeave(p);
 
     expect(onDrop).not.toHaveBeenCalled();
     expect(onDragOver).not.toHaveBeenCalled();
@@ -94,19 +130,18 @@ describe('<Droppable />', () => {
     const { container, unmount } = render(
       <Droppable onDrop={onDropParent}>
         <div>
-          <Droppable onDrop={onDropChild}>
+          <Droppable asChild onDrop={onDropChild}>
             <p>hello</p>
           </Droppable>
         </div>
       </Droppable>
     );
+    const p = container.querySelector('p');
 
-    fireEvent.dragEnter(container.querySelector('p'));
-    const dragOverEvent = createEvent.dragOver(container.querySelector('p'));
-    Object.defineProperty(dragOverEvent, 'clientY', { value: 1 });
-    fireEvent(container.querySelector('p'), dragOverEvent);
+    fireEvent.dragEnter(p);
+    dragOver(p, 1);
 
-    fireEvent.drop(container.querySelector('p'), {
+    fireEvent.drop(p, {
       dataTransfer: { getData: () => '{}' },
     });
 

@@ -1,0 +1,54 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Combobox.Root /> > should render 1`] = `
+<div>
+  <div
+    class="relative flex items-center gap-2 min-h-(--control-height) px-(--control-input-padding-x) py-0.5 rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors cursor-text focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+    data-radix-popper-align="start"
+    data-radix-popper-side="bottom"
+    data-slot="combobox"
+    data-state="open"
+  >
+    <div
+      class="relative flex min-w-0 flex-1 flex-wrap items-center gap-1"
+      data-slot="combobox-values"
+    >
+      <input
+        aria-autocomplete="list"
+        aria-controls="_r_0_"
+        aria-expanded="true"
+        aria-haspopup="listbox"
+        autocomplete="off"
+        class="h-6 min-w-16 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+        placeholder="Name"
+        role="combobox"
+        type="text"
+        value=""
+      />
+    </div>
+    <div
+      class="flex shrink-0 items-center gap-1 text-muted-foreground"
+      data-slot="combobox-icons"
+    >
+      <svg
+        aria-hidden="true"
+        class="shrink-0"
+        data-slot="icon"
+        fill="none"
+        height="16"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+        viewBox="0 0 24 24"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="m18 15-6-6-6 6"
+        />
+      </svg>
+    </div>
+  </div>
+</div>
+`;

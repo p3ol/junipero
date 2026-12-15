@@ -1,26 +1,25 @@
 import { useState } from 'react';
 
-import { useInfiniteCanvas } from '../hooks';
+import * as InfiniteCanvas from '../InfiniteCanvas';
 import Button from '../Button';
-import InfiniteCanvas from '../InfiniteCanvas';
 import Moveable, { type MoveableProps } from '.';
 
 export default { title: 'react/Moveable' };
 
 export const Basic = () => (
-  <Moveable>
+  <Moveable asChild>
     <Button>Click me!</Button>
   </Moveable>
 );
 
 export const WithPositionStrategy = () => (
-  <Moveable strategy="position">
+  <Moveable asChild strategy="position">
     <Button>Click me!</Button>
   </Moveable>
 );
 
 const ZoomedMoveable = (props: MoveableProps) => {
-  const { zoom } = useInfiniteCanvas();
+  const { zoom } = InfiniteCanvas.useInfiniteCanvas();
 
   return (
     <Moveable { ...props } transformScale={zoom} />
@@ -28,13 +27,11 @@ const ZoomedMoveable = (props: MoveableProps) => {
 };
 
 export const InsideInfiniteCanvas = () => (
-  <InfiniteCanvas
-    className="fixed top-0 left-0 w-screen h-screen"
-  >
-    <ZoomedMoveable>
+  <InfiniteCanvas.Root className="fixed top-0 left-0 h-screen w-screen">
+    <ZoomedMoveable asChild>
       <Button>Click me!</Button>
     </ZoomedMoveable>
-  </InfiniteCanvas>
+  </InfiniteCanvas.Root>
 );
 
 export const Controlled = () => {
@@ -42,19 +39,23 @@ export const Controlled = () => {
   const [disabled, setDisabled] = useState(false);
 
   return (
-    <div>
-      <Button
-        onClick={() => setPosition({ x: position.x + 10, y: position.y + 10 })}
-      >
-        Move elsewhere
-      </Button>
-      <Button
-        onClick={() => setDisabled(!disabled)}
-        className="ml-2"
-      >
-        {disabled ? 'Enable' : 'Disable'}
-      </Button>
+    <div className="flex flex-col items-start gap-4">
+      <div className="flex gap-2">
+        <Button
+          variant="outline"
+          onClick={() => setPosition({
+            x: position.x + 10,
+            y: position.y + 10,
+          })}
+        >
+          Move elsewhere
+        </Button>
+        <Button variant="outline" onClick={() => setDisabled(!disabled)}>
+          { disabled ? 'Enable' : 'Disable' }
+        </Button>
+      </div>
       <Moveable
+        asChild
         x={position.x}
         y={position.y}
         disabled={disabled}
@@ -67,7 +68,7 @@ export const Controlled = () => {
 };
 
 export const OnGrid = () => (
-  <Moveable step={50}>
+  <Moveable asChild step={50}>
     <Button>Click me!</Button>
   </Moveable>
 );

@@ -1,0 +1,39 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<InputGroup.Addon /> > should render 1`] = `
+<div>
+  <div
+    class="flex shrink-0 items-center gap-(--control-gap) overflow-hidden h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-muted bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) whitespace-nowrap text-muted-foreground [&_svg]:size-4"
+    data-slot="input-group-addon"
+  >
+    €
+  </div>
+</div>
+`;
+
+exports[`<InputGroup.Root /> > should render a textfield prefix 1`] = `
+<div>
+  <div
+    class="relative flex w-full items-stretch rounded-md [&>*]:min-w-0 [&>*]:[box-shadow:none]! [&>*:focus-within]:z-10 [&>*:focus-visible]:z-10 [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>:not([data-slot=input-group-addon],[data-slot*=button])]:flex-1"
+    data-slot="input-group"
+    role="group"
+  >
+    <div
+      class="flex shrink-0 items-center gap-(--control-gap) overflow-hidden h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-muted bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) whitespace-nowrap text-muted-foreground [&_svg]:size-4"
+      data-slot="input-group-addon"
+    >
+      €
+    </div>
+    <div
+      class="relative flex items-center gap-2 cursor-text h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) transition-colors focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50 [&>[data-slot=icon]]:text-muted-foreground"
+      data-slot="text-field"
+    >
+      <input
+        class="h-full min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+        type="text"
+        value=""
+      />
+    </div>
+  </div>
+</div>
+`;

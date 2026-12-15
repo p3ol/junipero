@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "../packages/react/lib/theme.css";
+@import "../packages/transitions/lib/transitions.css";
+
+@source "../packages";
+
+html, body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 20px;
+}

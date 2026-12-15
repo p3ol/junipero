@@ -7,6 +7,7 @@ export default defineConfig({
     include: ['**/*.test.ts?(x)'],
     environment: 'jsdom',
     globals: true,
+    setupFiles: ['./packages/react/tests/setup.ts'],
     env: {
       TZ: 'UTC',
     },

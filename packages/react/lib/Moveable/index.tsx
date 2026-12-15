@@ -1,13 +1,12 @@
 import {
-  type ComponentPropsWithoutRef,
+  type ComponentPropsWithRef,
   type MouseEvent as ReactMouseEvent,
-  type Ref,
   useCallback,
   useEffect,
   useReducer,
 } from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { mockState, classNames } from '@junipero/core';
+import { mockState } from '@junipero/core';
 
 export declare interface MoveableState {
   moving: boolean;
@@ -21,38 +20,24 @@ export declare interface MoveableState {
 
 export declare type MoveableStrategy = 'transform' | 'position';
 
-export declare type MoveableRef = any;
-
-export declare interface MoveableProps extends ComponentPropsWithoutRef<any> {
-  ref?: Ref<MoveableRef>;
+export declare interface MoveableProps extends ComponentPropsWithRef<'div'> {
+  asChild?: boolean;
   x?: number;
   y?: number;
   transformScale?: number;
   strategy?: MoveableStrategy;
   disabled?: boolean;
   step?: number;
-  onMouseDown?: (
-    e: ReactMouseEvent<HTMLDivElement>
-  ) => void;
-  onMoveStart?: (
-    e: ReactMouseEvent<HTMLDivElement>
-  ) => void;
-  onMove?: (
-    state: MoveableState,
-    e: MouseEvent
-  ) => void;
-  onMoveEnd?: (
-    state: MoveableState,
-    e: MouseEvent
-  ) => void;
+  onMoveStart?: (e: ReactMouseEvent<HTMLDivElement>) => void;
+  onMove?: (state: MoveableState, e: MouseEvent) => void;
+  onMoveEnd?: (state: MoveableState, e: MouseEvent) => void;
 }
 
 const Moveable = ({
-  ref,
+  asChild,
   x,
   y,
   style,
-  className,
   step = 1,
   transformScale = 1,
   strategy = 'transform',
@@ -63,6 +48,7 @@ const Moveable = ({
   onMoveEnd,
   ...rest
 }: MoveableProps) => {
+  const Comp = asChild ? Slot : 'div';
   const [state, dispatch] = useReducer(mockState<MoveableState>, {
     moving: false,
     mouseX: 0,
@@ -154,14 +140,11 @@ const Moveable = ({
   }, [state.moving, onMouseMove, onMouseUp]);
 
   return (
-    <Slot
+    <Comp
+      data-slot="moveable"
+      data-moving={state.moving || undefined}
+      data-disabled={disabled || undefined}
       { ...rest }
-      ref={ref}
-      className={classNames(
-        className,
-        'junipero moveable',
-        { moving: state.moving }
-      )}
       style={{
         ...style,
         ...strategy === 'position' ? {

@@ -1,14 +1,19 @@
 import { type DragEvent, useCallback, useState } from 'react';
 
-import Card from '../Card';
 import Droppable, { type DraggingPositionType } from '../Droppable';
 import Draggable from '.';
 
 export default { title: 'react/Draggable' };
 
-const Item = ({ name }: { name: string}) => (
-  <Draggable data={{ name }}>
-    <Card>{ name }</Card>
+const cardClassName = 'rounded-lg border border-border bg-card px-4 py-3 ' +
+  'text-sm text-card-foreground';
+
+const DraggableItem = ({ name }: { name: string }) => (
+  <Draggable
+    data={{ name }}
+    className={cardClassName + ' cursor-grab data-[dragged]:opacity-50'}
+  >
+    { name }
   </Draggable>
 );
 
@@ -16,16 +21,20 @@ export const Basic = () => {
   const [items, setItems] = useState([]);
 
   return (
-    <div style={{ display: 'flex' }}>
-      <div style={{ marginRight: 20 }}>
+    <div className="flex gap-5">
+      <div className="flex w-40 flex-col gap-2">
         { ['Item 1', 'Item 2', 'Item 3'].map((name, i) => (
-          <Item key={i} name={name} />
+          <DraggableItem key={i} name={name} />
         )) }
       </div>
-      <Droppable onDrop={(data: any) => setItems([...items, data])}>
-        <div style={{ padding: 20, border: '1px solid #ccc' }}>
-          { items.map((item, i) => <div key={i}>{ item.name }</div>) }
-        </div>
+      <Droppable
+        className={
+          'min-h-40 w-60 rounded-lg border border-dashed border-border p-5 ' +
+          'text-sm data-[over]:border-foreground data-[over]:bg-muted'
+        }
+        onDrop={(data: any) => setItems([...items, data])}
+      >
+        { items.map((item, i) => <div key={i}>{ item.name }</div>) }
       </Droppable>
     </div>
   );
@@ -40,28 +49,35 @@ interface DroppableItemProps {
     containerPath: string | undefined,
     data: Item,
     position: DraggingPositionType,
-    e: DragEvent<HTMLDivElement>
+    e: DragEvent<HTMLElement>
   ) => void;
 }
 
 const DroppableItem = ({ item, onDrop }: DroppableItemProps) => (
-  <Droppable onDrop={onDrop.bind(null, item, undefined)}>
+  <Droppable
+    asChild
+    onDrop={onDrop.bind(null, item, undefined)}
+  >
     <Draggable
       data={item}
+      className={
+        cardClassName + ' border-t-2 border-b-2 ' +
+        'data-[position=before]:border-t-foreground ' +
+        'data-[position=after]:border-b-foreground'
+      }
       onDrag={e => e.stopPropagation()}
       onDragStart={e => e.stopPropagation()}
       onDragEnd={e => e.stopPropagation()}
     >
-      <Card>
-        <div>{ item.name }</div>
-        <Droppable onDrop={onDrop.bind(null, item, 'items')}>
-          <div className="p-4 rounded-xl bg-velvet-background">
-            { item.items.map((childItem, i) => (
-              <DroppableItem key={i} item={childItem} onDrop={onDrop} />
-            )) }
-          </div>
-        </Droppable>
-      </Card>
+      <div>{ item.name }</div>
+      <Droppable
+        className="mt-2 flex flex-col gap-2 rounded-xl bg-muted p-4"
+        onDrop={onDrop.bind(null, item, 'items')}
+      >
+        { item.items.map((childItem, i) => (
+          <DroppableItem key={i} item={childItem} onDrop={onDrop} />
+        )) }
+      </Droppable>
     </Draggable>
   </Droppable>
 );
@@ -74,7 +90,10 @@ export const Nested = () => {
     ] },
   ]);
 
-  const removeItemByName = useCallback((name: string, parent?: Item[]): Item | undefined => {
+  const removeItemByName = useCallback((
+    name: string,
+    parent?: Item[],
+  ): Item | undefined => {
     const container = parent ?? items;
 
     for (let i = 0; i < container.length; i++) {
@@ -95,7 +114,7 @@ export const Nested = () => {
     containerPath: string | undefined,
     data: Item,
     position: DraggingPositionType,
-    e: DragEvent<HTMLDivElement>
+    e: DragEvent<HTMLElement>
   ) => {
     e.stopPropagation();
 
@@ -105,24 +124,29 @@ export const Nested = () => {
 
     removeItemByName(data.name, items);
 
-    const container = containerPath ? target[containerPath as keyof Item] as Item[] : items;
-    const targetIndex = container.findIndex(item => item.name === target.name);
+    const container = containerPath
+      ? target[containerPath as keyof Item] as Item[]
+      : items;
+    const targetIndex = container
+      .findIndex(item => item.name === target.name);
 
     if (typeof targetIndex === 'undefined' || targetIndex === -1) {
       container.push(data);
     } else {
-      container.splice(position === 'before' ? targetIndex : targetIndex + 1, 0, data);
+      container.splice(
+        position === 'before' ? targetIndex : targetIndex + 1,
+        0,
+        data,
+      );
     }
 
     setItems([...items]);
   }, [removeItemByName, items]);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex w-80 flex-col gap-2">
       { items.map((item, i) => (
-        <div key={i}>
-          <DroppableItem item={item} onDrop={onDrop} />
-        </div>
+        <DroppableItem key={i} item={item} onDrop={onDrop} />
       )) }
     </div>
   );

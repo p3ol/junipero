@@ -25,7 +25,10 @@ export {
 } from './dom';
 
 export {
+  type ThemeName,
+  type ThemeColorName,
   COLORS,
+  THEME_COLORS,
   hsva2hsla,
   hsla2hsva,
   hsva2rgba,

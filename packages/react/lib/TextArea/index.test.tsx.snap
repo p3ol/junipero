@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<TextArea /> > should render a textarea 1`] = `
+<div>
+  <textarea
+    class="flex min-h-16 w-full resize-y px-(--control-input-padding-x) py-2 rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) text-foreground placeholder:text-muted-foreground outline-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-[invalid=true]:outline-danger data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+    data-slot="text-area"
+    rows="2"
+  />
+</div>
+`;

@@ -1,81 +1,53 @@
 import {
-  type RefObject,
+  type ComponentPropsWithRef,
   type ReactNode,
-  useImperativeHandle,
-  useRef,
-  useEffect,
   useMemo,
+  useRef,
 } from 'react';
-import {
-  type TooltipProps,
-  type TooltipRef,
-  type JuniperoRef,
-  type SpecialComponentPropsWithRef,
-  Tooltip,
-  classNames,
-} from '@junipero/react';
+import { classNames } from '@junipero/core';
 import * as d3 from 'd3';
 
 import { useChart } from '../hooks';
-import { scaleBandInvert } from '../utils';
+import { getSerieColorClassName, scaleBandInvert } from '../utils';
+import { FillPattern, hasPattern, usePatternId } from '../patterns';
+import ChartTooltip, { type ChartTooltipProps } from '../Tooltip';
 
-export declare interface BarRef extends JuniperoRef {
-  innerRef: RefObject<SVGGElement>;
-  tooltipRef: RefObject<TooltipRef>;
-}
+export declare type BarFillStyle = 'solid' | 'hatched' | 'dotted' | 'outline';
 
 export declare interface BarProps extends Omit<
-  SpecialComponentPropsWithRef<'g', BarRef>,
+  ComponentPropsWithRef<'g'>,
   'offset' | 'order'
 > {
   xAxisIndex: number;
   yAxisIndex: number;
   minBarWidth?: number;
+  fillStyle?: BarFillStyle | BarFillStyle[];
   tooltip?(opts: {
     position: number | Date;
     xIndex: number;
   }): ReactNode;
-  tooltipProps?: TooltipProps;
+  tooltipProps?: Omit<ChartTooltipProps, 'anchor'>;
   order?(series: d3.Series<any, any>): number[];
   offset?(series: d3.Series<any, any>, order: Iterable<number>): void;
 }
 
 const Bar = ({
-  ref,
   className,
   tooltipProps,
   xAxisIndex,
   yAxisIndex,
   minBarWidth = 15,
+  fillStyle,
   tooltip,
   order = d3.stackOrderNone,
   offset = d3.stackOffsetNone,
   ...rest
 }: BarProps) => {
-  const innerRef = useRef<SVGGElement>(null);
-  const tooltipRef = useRef<TooltipRef>(null);
+  const anchorRef = useRef<SVGGElement>(null);
+  const patternId = usePatternId();
   const { axis, cursor } = useChart();
-
-  const xAxis = useMemo(() => (
-    axis[xAxisIndex]
-  ), [axis, xAxisIndex]);
-
-  const yAxis = useMemo(() => (
-    axis[yAxisIndex]
-  ), [axis, yAxisIndex]);
-
-  useEffect(() => {
-    if (tooltip && cursor) {
-      // Force tooltip update
-      tooltipRef.current?.update?.();
-    }
-  }, [tooltip, cursor]);
-
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    tooltipRef,
-    isJunipero: true,
-  }));
+  const xAxis = axis?.[xAxisIndex];
+  const yAxis = axis?.[yAxisIndex];
 
   const { position, xIndex } = useMemo(() => {
     if (!xAxis || !cursor) {
@@ -119,35 +91,63 @@ const Bar = ({
   return (
     <>
       <g
-        ref={innerRef}
-        className={classNames('junipero bar', className)}
+        data-slot="chart-bar"
         { ...rest }
+        className={classNames('pointer-events-none', className)}
       >
-        { barStacks.map((barStack, i) => (
-          <g className={classNames('serie', barStack.key)} key={i}>
-            { barStack.map((bar, j) => (
-              <rect
-                key={j}
-                width={barWidth}
-                height={yAxis.range(bar[0]) - yAxis.range(bar[1])}
-                x={xAxis.range(xAxis.data?.[j] as Date)}
-                y={yAxis.range(bar[1])}
-              />
-            )) }
-          </g>
-        )) }
+        { barStacks.map((barStack, i) => {
+          const serieFillStyle: BarFillStyle = (
+            Array.isArray(fillStyle) ? fillStyle[i] : fillStyle
+          ) ?? 'solid';
+          const seriePatternId = `${patternId}-${i}`;
+
+          return (
+            <g
+              key={barStack.key}
+              data-slot="chart-bar-serie"
+              data-serie={barStack.key}
+              data-fill-style={serieFillStyle}
+              fill={{
+                solid: 'currentColor',
+                outline: 'none',
+              }[serieFillStyle as string] ?? `url(#${seriePatternId})`}
+              stroke={serieFillStyle === 'solid' ? 'none' : 'currentColor'}
+              strokeWidth={1}
+              className={getSerieColorClassName(i)}
+            >
+              { hasPattern(serieFillStyle) && (
+                <defs>
+                  <FillPattern
+                    id={seriePatternId}
+                    fillStyle={serieFillStyle}
+                  />
+                </defs>
+              ) }
+              { barStack.map((bar, j) => (
+                <rect
+                  key={j}
+                  data-slot="chart-bar-rect"
+                  width={barWidth}
+                  height={yAxis.range(bar[0]) - yAxis.range(bar[1])}
+                  x={xAxis.range(xAxis.data?.[j] as Date)}
+                  y={yAxis.range(bar[1])}
+                />
+              )) }
+            </g>
+          );
+        }) }
       </g>
       { tooltip && cursor && (
-        <Tooltip
-          ref={tooltipRef}
-          text={tooltip({ position, xIndex })}
-          container={tooltipProps?.container || 'body'}
-          opened={true}
-          { ...tooltipProps }
-          className={classNames('chart-tooltip', tooltipProps?.className)}
-        >
-          <g transform={`translate(${cursor.x}, ${cursor.y})`} />
-        </Tooltip>
+        <>
+          <g
+            ref={anchorRef}
+            data-slot="chart-bar-cursor"
+            transform={`translate(${cursor.x}, ${cursor.y})`}
+          />
+          <ChartTooltip { ...tooltipProps } anchor={anchorRef}>
+            { tooltip({ position, xIndex }) }
+          </ChartTooltip>
+        </>
       ) }
     </>
   );

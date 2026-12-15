@@ -22,21 +22,53 @@ yarn add @junipero/react
 
 ## Usage
 
+Junipero v4 is styled with [Tailwind CSS v4](https://tailwindcss.com). Import Tailwind and the Junipero theme in your main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@junipero/react/theme.css";
+```
+
+The theme defines the design tokens (`bg-background`, `text-muted-foreground`, `border-input`…), the fonts and the control sizes, and tells Tailwind to scan Junipero's components for their classes.
+
+Load the fonts (Geist, Geist Mono and Space Grotesk), for example from Google Fonts:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+```
+
+Then use the components:
+
 ```javascript
-import { TextField } from '@junipero/react';
+import { Button, Field, TextField } from '@junipero/react';
 
 export default () => (
-  <TextField />
+  <Field.Root>
+    <Field.Label>Offer name</Field.Label>
+    <TextField.Root placeholder="e.g. Premium annual" />
+    <Field.Description>Only visible inside Poool.</Field.Description>
+  </Field.Root>
 );
 ```
 
-Don't forget to add our default theme to your app using [@junipero/theme](https://github.com/p3ol/junipero/tree/master/packages/theme), or create your own theme.
+### Themes
+
+Junipero is dark by default. Add the `light` class (or `data-theme="light"`) on any element to switch it and its children to the light theme, and `dark` / `data-theme="dark"` to switch back.
+
+### Sizes
+
+Controls (buttons, fields, selects…) accept a `size` prop from `"1"` to `"4"`, like Radix Themes; the default is `"2"`. You can also set the size of every control inside an element with the `control-1` to `control-4` utilities: a control without a `size` prop inherits it.
+
+### Overriding styles
+
+Every component accepts a `className`, appended after its own classes, and exposes `data-slot` / `data-state` attributes you can target. Junipero does not merge conflicting Tailwind classes: use Tailwind's important modifier (e.g. `h-10!`) when you need to override one of the component's own utilities. To style parts rendered in portals (menus, tooltips, dialogs…) from one place, use the variants of [@junipero/tailwind-plugin](https://github.com/p3ol/junipero/tree/master/packages/tailwind-plugin) (`floating:`, `dropdown-menu-item:`, `dialog-close:`…).
 
 #### Dependencies
 
 These libraries are not bundled with Junipero and required at runtime:
 - [react](https://www.npmjs.com/package/react)
 - [react-dom](https://www.npmjs.com/package/react-dom)
+- [tailwindcss](https://www.npmjs.com/package/tailwindcss) v4 (to build the styles)
 
 ## [Documentation](https://junipero.design/components)
 

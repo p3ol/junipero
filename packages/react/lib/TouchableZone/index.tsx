@@ -1,33 +1,39 @@
-import type {
-  ComponentPropsWithoutRef,
-  ElementType,
-  Ref,
-} from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { classNames } from '@junipero/core';
-
-export declare type TouchableZoneRef = HTMLAnchorElement;
+import { Slot } from '@radix-ui/react-slot';
 
 export declare interface TouchableZoneProps
-  extends ComponentPropsWithoutRef<'a'> {
-  ref?: Ref<TouchableZoneRef>;
-  tag?: ElementType;
+  extends ComponentPropsWithRef<'button'> {
+  asChild?: boolean;
 }
 
 const TouchableZone = ({
-  ref,
+  asChild,
   className,
-  children,
-  tag: Tag = 'a',
   ...rest
-}: TouchableZoneProps) => (
-  <Tag
-    { ...rest }
-    ref={ref}
-    className={classNames('junipero touchable-zone', className)}
-  >
-    { children }
-  </Tag>
-);
+}: TouchableZoneProps) => {
+  const Comp = asChild ? Slot : 'button';
+
+  return (
+    <Comp
+      type={asChild ? undefined : 'button'}
+      data-slot="touchable-zone"
+      { ...rest }
+      className={classNames(
+        'inline-flex items-center justify-center gap-2 p-6',
+        'rounded-lg border border-dashed border-border bg-muted',
+        'text-sm text-muted-foreground cursor-pointer select-none',
+        'outline-none transition-colors',
+        'hover:bg-accent hover:text-accent-foreground active:bg-muted',
+        'focus-visible:ring-2 focus-visible:ring-ring',
+        'focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'disabled:pointer-events-none disabled:opacity-50',
+        'aria-disabled:pointer-events-none aria-disabled:opacity-50',
+        className,
+      )}
+    />
+  );
+};
 
 TouchableZone.displayName = 'TouchableZone';
 

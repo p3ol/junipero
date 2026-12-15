@@ -1,245 +1,218 @@
 import {
-  type KeyboardEvent,
-  type MouseEvent,
-  type RefObject,
+  type ComponentPropsWithRef,
+  type FocusEvent,
+  type PointerEvent,
   type ReactNode,
-  useEffect,
-  useImperativeHandle,
-  useReducer,
   useRef,
+  useState,
 } from 'react';
-import {
-  classNames,
-  getFloatPrecision,
-  ensureMinMax,
-  mockState,
-} from '@junipero/core';
-import { useEventListener } from '@junipero/hooks';
+import { classNames, ensureMinMax, getFloatPrecision } from '@junipero/core';
+import { useMergedRefs } from '@junipero/hooks';
+import * as RadixSlider from '@radix-ui/react-slider';
 
-import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
-import type { TransitionProps } from '../Transition';
-import Tooltip, { type TooltipRef } from '../Tooltip';
+import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { useFormResetGuard } from '../Field/useFormResetGuard';
 
-export declare interface SliderRef extends JuniperoRef {
-  moving: boolean;
-  precision: number;
-  value: number;
-  reset: () => void;
-  fillRef: RefObject<HTMLDivElement>;
-  handleRef: RefObject<HTMLDivElement>;
-  innerRef: RefObject<HTMLDivElement>;
-  slideRef: RefObject<HTMLDivElement>;
-  tooltipRef: RefObject<TooltipRef>;
-}
+export declare type SliderValue = number | number[];
 
-export declare interface SliderProps
-  extends SpecialComponentPropsWithRef<'div', SliderRef> {
-  disabled?: boolean;
-  globalEventsTarget?: EventTarget;
-  max?: number;
-  min?: number;
+export declare interface SliderProps extends Omit<
+  ComponentPropsWithRef<typeof RadixSlider.Root>,
+  'value' | 'defaultValue' | 'onValueChange' | 'onValueCommit'
+>, FieldStateProps<SliderValue> {
   maxValue?: number;
   minValue?: number;
-  step?: number;
   tooltipEnabled?: boolean;
-  value?: number;
-  animateTooltip?(
-    tooltip: ReactNode,
-    opts: {
-      opened: boolean;
-    } & Partial<TransitionProps>
-  ): ReactNode;
-  onMove?(value: number): void;
+  onValueCommit?(value: SliderValue): void;
   parseTitle?(value: number): ReactNode;
 }
 
-export declare interface SliderState {
-  value: number;
-  precision: number;
-  moving: boolean;
-}
-
 const Slider = ({
-  ref,
   className,
-  value = 0,
-  disabled = false,
-  globalEventsTarget = globalThis,
-  min = 0,
-  minValue = 0,
+  defaultValue,
+  disabled,
+  form,
+  id,
+  invalid,
   max = 100,
-  maxValue = 100,
+  maxValue = max,
+  min = 0,
+  minValue = min,
+  ref,
+  required,
   step = 1,
   tooltipEnabled = true,
-  animateTooltip,
-  onMove,
-  onMouseDown,
+  value: valueProp,
+  onBlur,
+  onFocus,
+  onLostPointerCapture,
+  onPointerDown,
+  onPointerUp,
+  onValidate = () => true,
+  onValueChange,
+  onValueCommit,
   parseTitle = v => v,
   ...rest
 }: SliderProps) => {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
-  const handleRef = useRef<HTMLDivElement>(null);
-  const slideRef = useRef<HTMLDivElement>(null);
-  const tooltipRef = useRef<TooltipRef>(null);
-  const [state, dispatch] = useReducer(mockState<SliderState>, {
-    value: parseFloat(
-      ensureMinMax(Math.round(value / step) * step, minValue, maxValue
-      ).toFixed(getFloatPrecision(step))),
-    precision: getFloatPrecision(step),
-    moving: false,
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const mergedRef = useMergedRefs(ref, rootRef);
+  const formRef = useRef({
+    get form () {
+      return (form
+        ? document.getElementById(form)
+        : rootRef.current?.closest('form')) as HTMLFormElement | null;
+    },
   });
+  const resettingRef = useFormResetGuard();
+  const [moving, setMoving] = useState(false);
+  const field = useFieldState<SliderValue>({
+    defaultValue: defaultValue ?? min,
+    disabled,
+    id,
+    invalid,
+    required,
+    value: valueProp,
+    onValidate,
+    onValueChange,
+  }, formRef);
+  const isRange = Array.isArray(field.value);
+  const precision = getFloatPrecision(step);
 
-  useEffect(() => {
-    state.precision = getFloatPrecision(step);
-    state.value = parseFloat(
-      ensureMinMax(Math.round(value / step) * step, min, max)
-        .toFixed(state.precision)
-    );
-    dispatch({ precision: state.precision, value: state.value });
-  // eslint-disable-next-line react-hooks/exhaustive-deps,@eslint-react/exhaustive-deps
-  }, [value, step]);
+  const normalize = (v: number) => parseFloat(ensureMinMax(
+    Math.round((v - min) / step) * step + min,
+    Math.max(min, minValue),
+    Math.min(max, maxValue),
+  ).toFixed(precision));
 
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    fillRef,
-    slideRef,
-    handleRef,
-    tooltipRef,
-    value: state.value,
-    moving: state.moving,
-    precision: state.precision,
-    reset,
-    isJunipero: true,
-  }));
+  const values = (isRange
+    ? field.value as number[]
+    : [field.value as number ?? min]
+  ).map(normalize);
 
-  useEventListener('mousemove', e => {
-    onMouseMove_(e);
-  }, [], { target: globalEventsTarget, enabled: state.moving && !disabled });
+  const toValue = (next: number[]) => isRange ? next : next[0];
 
-  useEventListener('mouseup', () => {
-    onMouseUp_();
-  }, [], { target: globalEventsTarget, enabled: state.moving && !disabled });
-
-  const onMouseDown_ = (e: MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || disabled) {
+  const onValueChange_ = (next: number[]) => {
+    if (resettingRef.current) {
       return;
     }
 
-    e.preventDefault();
+    const normalized = next.map(normalize);
 
-    handleRef.current?.focus();
-    tooltipRef.current?.open();
-    state.moving = true;
-    dispatch({ moving: true });
-    onMouseMove_(e);
-    onMouseDown?.(e);
-  };
-
-  const onMouseMove_ = (e: MouseEvent<HTMLDivElement>) => {
-    if (!state.moving || !slideRef.current || disabled) {
-      return;
-    }
-
-    const previousValue = state.value;
-    const offset = slideRef.current?.getBoundingClientRect();
-    const width = slideRef.current?.offsetWidth;
-    const position = max * (
-      (e.pageX - (offset.left - document.body.scrollLeft)) / width
-    ) || 0;
-
-    state.value = parseFloat(
-      Math.max(minValue, Math.min(maxValue, Math.round(position / step) * step))
-        .toFixed(state.precision)
-    );
-
-    dispatch({ value: state.value });
-
-    if (state.value !== previousValue) {
-      onMove?.(state.value);
+    if (normalized.join() !== values.join()) {
+      field.setValue(toValue(normalized));
     }
   };
 
-  const onMouseUp_ = () => {
-    if (!state.moving) {
-      return;
+  const onPointerDown_ = (e: PointerEvent<HTMLSpanElement>) => {
+    if (e.button === 0 && !field.disabled) {
+      setMoving(true);
     }
 
-    tooltipRef.current?.close();
-    dispatch({ moving: false });
+    onPointerDown?.(e);
   };
 
-  const onKeyDown_ = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      state.value = ensureMinMax(state.value - step, minValue, maxValue);
-      dispatch({ value: state.value });
-    } else if (e.key === 'ArrowRight') {
-      state.value = ensureMinMax(state.value + step, minValue, maxValue);
-      dispatch({ value: state.value });
-    } else if (e.key === 'ArrowUp') {
-      dispatch({ value: min });
-    } else if (e.key === 'ArrowDown') {
-      dispatch({ value: max });
+  const onPointerUp_ = (e: PointerEvent<HTMLSpanElement>) => {
+    setMoving(false);
+    onPointerUp?.(e);
+  };
+
+  const onLostPointerCapture_ = (e: PointerEvent<HTMLSpanElement>) => {
+    setMoving(false);
+    onLostPointerCapture?.(e);
+  };
+
+  const onFocus_ = (e: FocusEvent<HTMLSpanElement>) => {
+    field.setFocused(true);
+    onFocus?.(e);
+  };
+
+  const onBlur_ = (e: FocusEvent<HTMLSpanElement>) => {
+    if (!rootRef.current?.contains(e.relatedTarget as Node)) {
+      field.setFocused(false);
     }
+
+    onBlur?.(e);
   };
-
-  const reset = () => {
-    dispatch({
-      value: ensureMinMax(value, minValue, maxValue),
-      precision: getFloatPrecision(step),
-      moving: false,
-    });
-  };
-
-  const getFillSize = () =>
-    state.value / max;
-
-  const getHandlePosition = () =>
-    slideRef.current?.offsetWidth * getFillSize();
 
   return (
-    <div
+    <RadixSlider.Root
+      data-slot="slider"
+      data-moving={moving ? '' : undefined}
+      data-invalid={field.controlProps['data-invalid']}
+      data-dirty={field.controlProps['data-dirty']}
       { ...rest }
-      ref={innerRef}
+      ref={mergedRef}
+      form={form}
+      min={min}
+      max={max}
+      step={step}
+      disabled={field.disabled}
+      value={values}
       className={classNames(
-        'junipero',
-        'slider',
-        { disabled },
+        'group/slider relative flex h-4 w-full touch-none items-center',
+        'select-none data-[disabled]:opacity-50',
+        'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4',
+        'data-[orientation=vertical]:flex-col',
         className,
       )}
-      onMouseDown={onMouseDown_}
+      onValueChange={onValueChange_}
+      onValueCommit={next => onValueCommit?.(toValue(next.map(normalize)))}
+      onPointerDown={onPointerDown_}
+      onPointerUp={onPointerUp_}
+      onLostPointerCapture={onLostPointerCapture_}
+      onFocus={onFocus_}
+      onBlur={onBlur_}
     >
-      <div
-        className="slide"
-        ref={slideRef}
+      <RadixSlider.Track
+        data-slot="slider-track"
+        className={classNames(
+          'relative h-1 w-full grow overflow-hidden rounded-full bg-muted',
+          'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1',
+        )}
       >
-        <div
-          className="fill"
-          ref={fillRef}
-          style={{ width: `${getFillSize() * 100}%` }}
-        />
-      </div>
-      <Tooltip
-        ref={tooltipRef}
-        text={parseTitle(state.value)}
-        trigger="manual"
-        disabled={!tooltipEnabled || disabled}
-        animate={animateTooltip}
-      >
-        <div
+        <RadixSlider.Range
+          data-slot="slider-range"
           className={classNames(
-            'handle',
-            { moving: state.moving }
+            'absolute h-full rounded-full bg-primary',
+            'data-[orientation=vertical]:w-full',
           )}
-          ref={handleRef}
-          tabIndex={0}
-          style={{
-            transform: `translate3d(${getHandlePosition()}px, 0, 0)`,
-          }}
-          onKeyDown={onKeyDown_}
         />
-      </Tooltip>
-    </div>
+      </RadixSlider.Track>
+      { values.map((v, index) => (
+        <RadixSlider.Thumb
+          key={index}
+          data-slot="slider-thumb"
+          id={index === 0 ? field.controlProps.id : undefined}
+          aria-invalid={field.controlProps['aria-invalid']}
+          aria-describedby={field.controlProps['aria-describedby']}
+          className={classNames(
+            'group/thumb relative block size-4 cursor-grab rounded-full',
+            'border-2 border-primary bg-background outline-none',
+            'transition-colors focus-visible:ring-2 focus-visible:ring-ring',
+            'focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+            'group-data-[invalid]/slider:border-danger',
+            'group-data-[moving]/slider:cursor-grabbing',
+            'data-[disabled]:cursor-not-allowed',
+          )}
+        >
+          { tooltipEnabled && !field.disabled && (
+            <span
+              aria-hidden="true"
+              data-slot="slider-tooltip"
+              className={classNames(
+                'pointer-events-none absolute bottom-full left-1/2 mb-2',
+                '-translate-x-1/2 rounded-md bg-primary px-2.5 py-[5px]',
+                'text-xs whitespace-nowrap text-primary-foreground',
+                'opacity-0 transition-opacity',
+                'group-focus-visible/thumb:opacity-100',
+                'group-data-[moving]/slider:group-focus/thumb:opacity-100',
+              )}
+            >
+              { parseTitle(v) }
+            </span>
+          ) }
+        </RadixSlider.Thumb>
+      )) }
+    </RadixSlider.Root>
   );
 };
 

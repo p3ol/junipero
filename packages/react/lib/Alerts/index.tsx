@@ -1,89 +1,61 @@
-import {
-  type RefObject,
-  type ReactNode,
-  useImperativeHandle,
-  useRef,
-} from 'react';
-import { classNames, omit } from '@junipero/core';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import { classNames } from '@junipero/core';
 
-import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
-import type { TransitionProps } from '../Transition';
-import { useAlerts } from '../hooks';
-import Alert, { type AlertObject } from '../Alert';
+import type { AlertVariant } from '../Alert/context';
+import { useAlerts } from '../AlertsControl/context';
+import * as Alert from '../Alert';
 
-export declare interface AlertsRef extends JuniperoRef {
-  alerts: AlertObject[];
-  innerRef: RefObject<HTMLDivElement>;
+export declare interface AlertsProps extends ComponentPropsWithRef<'div'> {
+  icons?: Partial<Record<AlertVariant, ReactNode>>;
 }
 
-export declare type AlertsTypes =
-  | 'danger'
-  | 'default'
-  | 'primary'
-  | 'success'
-  | 'warning';
-
-export declare interface AlertsProps
-  extends SpecialComponentPropsWithRef<'div', AlertsRef> {
-  animationTimeout?: number;
-  icons?: Partial<Record<AlertsTypes, ReactNode>>;
-  animateAlert?(
-    alert: ReactNode,
-    opts: {
-      opened: boolean;
-      index: string | number;
-    } & Partial<TransitionProps>,
-  ): ReactNode;
-}
-
-const Alerts = ({
-  ref,
-  className,
-  animateAlert,
-  animationTimeout,
-  icons,
-  ...rest
-}: AlertsProps) => {
-  const innerRef = useRef<HTMLDivElement>(null);
+const Alerts = ({ className, icons, ...rest }: AlertsProps) => {
   const { alerts, dismiss } = useAlerts();
-
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    alerts,
-    isJunipero: true,
-  }));
-
-  const onDismiss = (alert: AlertObject, index: number) => {
-    dismiss?.(alert);
-    alert?.onDismiss?.(index);
-  };
 
   return (
     <div
-      {...rest}
-      ref={innerRef}
-      className={classNames('junipero', 'alerts', className)}
+      data-slot="alerts"
+      { ...rest }
+      className={classNames('flex flex-col gap-2', className)}
     >
-      { alerts?.map((alert, index) => (
-        <Alert
-          key={alert.id ?? index}
-          { ...omit(alert, [
-            'id', 'type', 'content', 'duration', 'lifespan', 'icon', 'animate',
-            'animationTimeout', 'onDismiss',
-          ]) }
-          index={alert.id ?? index}
-          animate={alert.animate ?? animateAlert}
-          animationTimeout={alert.animationTimeout ?? animationTimeout}
-          icon={
-            alert.icon ?? icons?.[alert.type as AlertsTypes] ?? icons?.default
-          }
-          lifespan={alert.duration ?? alert.lifespan}
-          onDismiss={onDismiss.bind(null, alert)}
-          className={alert.type}
-        >
-          { alert.content }
-        </Alert>
-      )) }
+      { alerts.map((alert, i) => {
+        const {
+          id = i,
+          content,
+          dismissible = true,
+          duration,
+          icon,
+          lifespan,
+          title,
+          type,
+          variant = type ?? 'default',
+          onDismiss,
+          ...alertProps
+        } = alert;
+
+        return (
+          <Alert.Root
+            key={id}
+            { ...alertProps }
+            index={id}
+            variant={variant}
+            lifespan={duration ?? lifespan}
+            onDismiss={index => {
+              dismiss(alert);
+              onDismiss?.(index);
+            }}
+          >
+            { icon !== false && (
+              <Alert.Icon>
+                { icon ?? icons?.[variant] ?? icons?.default }
+              </Alert.Icon>
+            ) }
+            { title && <Alert.Title>{ title }</Alert.Title> }
+            { content && <Alert.Description>{ content }</Alert.Description> }
+            { dismissible && <Alert.Close /> }
+          </Alert.Root>
+        );
+      }) }
     </div>
   );
 };

@@ -1,23 +1,12 @@
-import Spinner from './index';
+import Spinner from '.';
 
 export default { title: 'react/Spinner' };
 
 export const Basic = () => (
-  <>
-    <Spinner />
-    <Spinner className="primary" />
-    <Spinner className="warning" />
-    <Spinner className="danger" />
-    <Spinner className="success" />
-  </>
-);
-
-export const Small = () => (
-  <>
-    <Spinner className="small" />
-    <Spinner className="primary small" />
-    <Spinner className="warning small" />
-    <Spinner className="danger small" />
-    <Spinner className="success small" />
-  </>
+  <div className="flex items-center gap-6 text-foreground">
+    <Spinner size={16} />
+    <Spinner size={20} />
+    <Spinner size={24} />
+    <Spinner size={32} />
+  </div>
 );

@@ -23,15 +23,21 @@ yarn add @junipero/transitions
 ## Usage
 
 ```javascript
-import { slideInUpMenu } from '@junipero/transitions';
-import { Tooltip } from '@junipero/react';
+import { Transition, slideInUpMenu } from '@junipero/transitions';
+import '@junipero/transitions/transitions.css';
 
-export default () => (
-  <Tooltip animate={slideInUpMenu}>
-    Info
-  </Tooltip>
+export default ({ opened }) => (
+  <>
+    <Transition in={opened} name="jp-slide-in-up" timeout={200}>
+      <div>Hello</div>
+    </Transition>
+
+    { slideInUpMenu(<div>Menu</div>, { opened }) }
+  </>
 );
 ```
+
+`@junipero/transitions` has no dependency on `@junipero/react`. Junipero's own components animate with CSS and Radix `data-state` attributes and don't need this package.
 
 ## [Documentation](https://junipero.design/components/transition)
 

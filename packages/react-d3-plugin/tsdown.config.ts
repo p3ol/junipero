@@ -13,7 +13,6 @@ export default defineConfig([
       neverBundle: [
         'react',
         'react-dom',
-        '@junipero/react',
         'd3',
       ],
     },

@@ -1,0 +1,145 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<RadioGroup.Root /> > should render as many options as provided 1`] = `
+<div>
+  <div
+    aria-required="false"
+    class="group/radio-group flex flex-col gap-3 aria-[orientation=horizontal]:flex-row"
+    data-slot="radio-group"
+    data-variant="default"
+    dir="ltr"
+    role="radiogroup"
+    style="outline: medium;"
+    tabindex="0"
+  >
+    <div
+      class="flex items-start gap-2.5 data-[disabled]:opacity-50"
+      data-slot="radio-group-item-wrapper"
+    >
+      <div
+        class="flex pt-0.5"
+      >
+        <button
+          aria-checked="false"
+          class="peer relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-background bg-clip-padding outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-primary group-data-[invalid]/radio-group:border-danger disabled:cursor-not-allowed"
+          data-radix-collection-item=""
+          data-slot="radio-group-item"
+          data-state="unchecked"
+          id="_r_0_"
+          role="radio"
+          tabindex="-1"
+          type="button"
+          value="1"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-0.5"
+      >
+        <label
+          class="cursor-pointer text-sm text-foreground select-none in-data-[disabled]:cursor-not-allowed"
+          data-slot="radio-group-item-label"
+          for="_r_0_"
+        >
+          1
+        </label>
+      </div>
+    </div>
+    <div
+      class="flex items-start gap-2.5 data-[disabled]:opacity-50"
+      data-slot="radio-group-item-wrapper"
+    >
+      <div
+        class="flex pt-0.5"
+      >
+        <button
+          aria-checked="false"
+          class="peer relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-background bg-clip-padding outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-primary group-data-[invalid]/radio-group:border-danger disabled:cursor-not-allowed"
+          data-radix-collection-item=""
+          data-slot="radio-group-item"
+          data-state="unchecked"
+          id="_r_2_"
+          role="radio"
+          tabindex="-1"
+          type="button"
+          value="2"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-0.5"
+      >
+        <label
+          class="cursor-pointer text-sm text-foreground select-none in-data-[disabled]:cursor-not-allowed"
+          data-slot="radio-group-item-label"
+          for="_r_2_"
+        >
+          2
+        </label>
+      </div>
+    </div>
+    <div
+      class="flex items-start gap-2.5 data-[disabled]:opacity-50"
+      data-slot="radio-group-item-wrapper"
+    >
+      <div
+        class="flex pt-0.5"
+      >
+        <button
+          aria-checked="false"
+          class="peer relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-background bg-clip-padding outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-primary group-data-[invalid]/radio-group:border-danger disabled:cursor-not-allowed"
+          data-radix-collection-item=""
+          data-slot="radio-group-item"
+          data-state="unchecked"
+          id="_r_4_"
+          role="radio"
+          tabindex="-1"
+          type="button"
+          value="3"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-0.5"
+      >
+        <label
+          class="cursor-pointer text-sm text-foreground select-none in-data-[disabled]:cursor-not-allowed"
+          data-slot="radio-group-item-label"
+          for="_r_4_"
+        >
+          3
+        </label>
+      </div>
+    </div>
+    <div
+      class="flex items-start gap-2.5 data-[disabled]:opacity-50"
+      data-slot="radio-group-item-wrapper"
+    >
+      <div
+        class="flex pt-0.5"
+      >
+        <button
+          aria-checked="false"
+          class="peer relative flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full border border-input bg-background bg-clip-padding outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-primary group-data-[invalid]/radio-group:border-danger disabled:cursor-not-allowed"
+          data-radix-collection-item=""
+          data-slot="radio-group-item"
+          data-state="unchecked"
+          id="_r_6_"
+          role="radio"
+          tabindex="-1"
+          type="button"
+          value="5"
+        />
+      </div>
+      <div
+        class="flex flex-col gap-0.5"
+      >
+        <label
+          class="cursor-pointer text-sm text-foreground select-none in-data-[disabled]:cursor-not-allowed"
+          data-slot="radio-group-item-label"
+          for="_r_6_"
+        >
+          5
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+`;

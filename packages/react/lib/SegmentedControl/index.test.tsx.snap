@@ -1,0 +1,77 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<SegmentedControl /> > should render 1`] = `
+<div>
+  <div
+    aria-label="Period"
+    aria-orientation="horizontal"
+    aria-required="false"
+    class="inline-flex w-fit items-center rounded-lg bg-muted p-1 data-[disabled]:opacity-50"
+    data-orientation="horizontal"
+    data-slot="segmented-control"
+    dir="ltr"
+    role="radiogroup"
+    style="outline: medium;"
+    tabindex="0"
+  >
+    <button
+      aria-checked="false"
+      class="inline-flex h-(--control-height) shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-small font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted disabled:pointer-events-none disabled:opacity-50 data-[state=checked]:border-border data-[state=checked]:bg-background data-[state=checked]:text-foreground [&_svg]:size-4"
+      data-orientation="horizontal"
+      data-radix-collection-item=""
+      data-slot="segmented-control-item"
+      data-state="unchecked"
+      role="radio"
+      tabindex="-1"
+      type="button"
+      value="day"
+    >
+      Day
+    </button>
+    <button
+      aria-checked="false"
+      class="inline-flex h-(--control-height) shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-small font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted disabled:pointer-events-none disabled:opacity-50 data-[state=checked]:border-border data-[state=checked]:bg-background data-[state=checked]:text-foreground [&_svg]:size-4"
+      data-orientation="horizontal"
+      data-radix-collection-item=""
+      data-slot="segmented-control-item"
+      data-state="unchecked"
+      role="radio"
+      tabindex="-1"
+      type="button"
+      value="week"
+    >
+      Week
+    </button>
+    <button
+      aria-checked="true"
+      class="inline-flex h-(--control-height) shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-small font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted disabled:pointer-events-none disabled:opacity-50 data-[state=checked]:border-border data-[state=checked]:bg-background data-[state=checked]:text-foreground [&_svg]:size-4"
+      data-orientation="horizontal"
+      data-radix-collection-item=""
+      data-slot="segmented-control-item"
+      data-state="checked"
+      role="radio"
+      tabindex="-1"
+      type="button"
+      value="month"
+    >
+      Month
+    </button>
+    <button
+      aria-checked="false"
+      class="inline-flex h-(--control-height) shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-3 text-small font-medium whitespace-nowrap text-muted-foreground outline-none transition-colors select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-muted disabled:pointer-events-none disabled:opacity-50 data-[state=checked]:border-border data-[state=checked]:bg-background data-[state=checked]:text-foreground [&_svg]:size-4"
+      data-disabled=""
+      data-orientation="horizontal"
+      data-radix-collection-item=""
+      data-slot="segmented-control-item"
+      data-state="unchecked"
+      disabled=""
+      role="radio"
+      tabindex="-1"
+      type="button"
+      value="year"
+    >
+      Year
+    </button>
+  </div>
+</div>
+`;

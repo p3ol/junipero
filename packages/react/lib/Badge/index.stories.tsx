@@ -1,23 +1,14 @@
-import Badge from './index';
+import type { BadgeVariant } from '.';
+import Badge from '.';
 
 export default { title: 'react/Badge' };
 
-export const Basic = () => (
-  <>
-    <Badge>10</Badge>
-    <Badge className="primary">1</Badge>
-    <Badge className="danger">1</Badge>
-    <Badge className="warning">1</Badge>
-    <Badge className="success">1</Badge>
-  </>
-);
+const variants: BadgeVariant[] = [
+  'default', 'outline', 'solid', 'success', 'warning', 'danger', 'info',
+];
 
-export const Smaller = () => (
-  <>
-    <Badge className="info">1</Badge>
-    <Badge className="info primary">1</Badge>
-    <Badge className="info danger">1</Badge>
-    <Badge className="info warning">1</Badge>
-    <Badge className="info success">1</Badge>
-  </>
+export const Basic = () => (
+  <div className="flex gap-2">
+    { variants.map(v => <Badge key={v} variant={v}>Badge</Badge>) }
+  </div>
 );

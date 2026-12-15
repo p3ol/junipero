@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from 'react';
-import { classNames } from '@junipero/core';
 
 import type {
   GraphConnectEndParams,
@@ -15,20 +14,15 @@ import type {
   GraphHandleInfo,
   GraphPoint,
 } from './store';
-import type { GraphEdgeType } from '../GraphEdge/paths';
-import type { GraphEdgeLineStyle } from '../GraphEdge';
-import type { InfiniteCanvasRef } from '../InfiniteCanvas';
-import { useGraphNode } from '../hooks';
-import InfiniteCanvas from '../InfiniteCanvas';
-import InfiniteCanvasZoom from '../InfiniteCanvasZoom';
-import GraphNode from '../GraphNode';
-import GraphHandle from '../GraphHandle';
-import GraphEdge from '../GraphEdge';
+import type { GraphEdgeType } from './paths';
+import type { GraphEdgeLineStyle } from './Edge';
+import type { GraphApi } from './Root';
+import * as InfiniteCanvas from '../InfiniteCanvas';
+import * as TextField from '../TextField';
+import { Plus, X } from '../icons';
 import Button from '../Button';
-import Card from '../Card';
-import TextField from '../TextField';
-import SelectField from '../SelectField';
-import Graph, { type GraphRef } from '.';
+import IconButton from '../IconButton';
+import * as Graph from '.';
 
 export default { title: 'react/Graph/Workflow Editor' };
 
@@ -68,14 +62,14 @@ const KINDS: Record<Kind, {
 }> = {
   trigger: {
     label: 'Trigger',
-    color: 'var(--junipero-velvet)',
+    color: 'var(--color-prism-violet)',
     input: false,
     output: 'single',
     defaults: { title: 'New trigger' },
   },
   condition: {
     label: 'Condition',
-    color: 'var(--junipero-sunglow)',
+    color: 'var(--color-prism-orange)',
     input: true,
     output: 'branches',
     defaults: {
@@ -85,21 +79,21 @@ const KINDS: Record<Kind, {
   },
   action: {
     label: 'Action',
-    color: 'var(--junipero-lime)',
+    color: 'var(--color-prism-green)',
     input: true,
     output: 'single',
     defaults: { title: 'New action', description: '' },
   },
   delay: {
     label: 'Delay',
-    color: 'var(--junipero-slate)',
+    color: 'var(--color-prism-cyan)',
     input: true,
     output: 'single',
     defaults: { title: 'Wait', seconds: 5 },
   },
   end: {
     label: 'End',
-    color: 'var(--junipero-grapefruit)',
+    color: 'var(--color-prism-pink)',
     input: true,
     output: 'none',
     defaults: { title: 'End' },
@@ -307,72 +301,27 @@ const stopPropagation = {
   onMouseDown: (e: SyntheticEvent) => e.stopPropagation(),
 };
 
-const OVERLAY: Record<string, CSSProperties> = {
-  toolbar: {
-    position: 'absolute',
-    top: 12,
-    left: '50%',
-    transform: 'translateX(-50%)',
-    zIndex: 50,
-    display: 'flex',
-    gap: 8,
-  },
-  palette: {
-    position: 'absolute',
-    top: 12,
-    left: 12,
-    bottom: 12,
-    width: 200,
-    zIndex: 50,
-  },
-  inspector: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    bottom: 12,
-    width: 280,
-    zIndex: 50,
-    overflow: 'auto',
-  },
-  column: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 8,
-    height: '100%',
-  },
-  hint: {
-    position: 'absolute',
-    bottom: 24,
-    left: '50%',
-    transform: 'translateX(-50%)',
-    zIndex: 50,
-    pointerEvents: 'none',
-  },
-  dropMenu: {
-    position: 'absolute',
-    zIndex: 50,
-    padding: 8,
-    minWidth: 160,
-  },
-  zoom: {
-    position: 'absolute',
-    bottom: 24,
-    right: 312,
-    zIndex: 50,
-  },
-};
+const panelClassName = 'absolute z-50 flex flex-col rounded-lg border ' +
+  'border-border bg-card p-4 text-card-foreground';
 
 const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 const NodeIdBadge = () => {
-  const graphNode = useGraphNode();
+  const graphNode = Graph.useGraphNode();
 
   return (
-    <span className="ml-auto text-[10px] font-mono opacity-40">
+    <span className="ml-auto font-mono text-[10px] text-muted-foreground">
       #{ graphNode?.id }
     </span>
   );
 };
+
+const KindDot = ({ kind }: { kind: Kind }) => (
+  <span
+    className="inline-block size-2 rounded-full"
+    style={{ background: KINDS[kind].color }}
+  />
+);
 
 interface WorkflowNodeViewProps {
   node: WorkflowNode;
@@ -396,18 +345,18 @@ const WorkflowNodeView = ({
   const kind = KINDS[node.kind];
 
   return (
-    <GraphNode
+    <Graph.Node
       id={node.id}
       x={node.x}
       y={node.y}
       step={10}
       selected={selected}
       dragHandle=".workflow-node-header"
-      className="!p-0 w-[240px] overflow-visible"
+      className="w-[240px] overflow-visible !p-0"
       style={{
         ...status && {
           outline: `2px solid ${status === 'running'
-            ? 'var(--junipero-sunglow)' : 'var(--junipero-lime)'}`,
+            ? 'var(--color-warning)' : 'var(--color-success)'}`,
           outlineOffset: 3,
         },
       }}
@@ -419,40 +368,39 @@ const WorkflowNodeView = ({
     >
       <div
         className={
-          'workflow-node-header flex items-center gap-2 px-[15px] py-2 ' +
-          'cursor-grab border-b border-black/10 dark:border-white/10'
+          'workflow-node-header flex cursor-grab items-center gap-2 ' +
+          'border-b border-border px-4 py-2'
         }
       >
-        <span
-          className="inline-block w-2 h-2 rounded-full"
-          style={{ background: kind.color }}
-        />
-        <span className="text-[11px] uppercase tracking-wide opacity-60">
+        <KindDot kind={node.kind} />
+        <span className="text-overline text-muted-foreground uppercase">
           { kind.label }
           { status === 'running' && ' · running' }
         </span>
         <NodeIdBadge />
       </div>
 
-      <div className="px-[15px] py-2">
-        <div className="font-bold leading-tight">{ node.title }</div>
+      <div className="px-4 py-2">
+        <div className="leading-tight font-medium">{ node.title }</div>
 
         { node.kind === 'action' && (
-          <TextField
-            className="nodrag w-full mt-2"
+          <TextField.Root
+            size="1"
+            className="nodrag mt-2 w-full"
             placeholder="Description"
             value={node.description}
-            onChange={({ value }) => onChange({ description: `${value}` })}
+            onValueChange={value => onChange({ description: `${value}` })}
           />
         ) }
 
         { node.kind === 'delay' && (
-          <div className="nodrag flex items-center gap-2 mt-2 text-sm">
-            <TextField
+          <div className="nodrag mt-2 flex items-center gap-2 text-sm">
+            <TextField.Root
+              size="1"
               type="number"
               className="w-20"
               value={node.seconds}
-              onChange={({ value }) => onChange({ seconds: Number(value) })}
+              onValueChange={value => onChange({ seconds: Number(value) })}
             />
             seconds
           </div>
@@ -462,62 +410,101 @@ const WorkflowNodeView = ({
       { node.branches?.map(branch => (
         <div
           key={branch.id}
-          className={
-            'relative flex items-center gap-2 px-[15px] py-1 ' +
-            'border-t border-black/10 dark:border-white/10'
-          }
+          className="relative flex items-center gap-2 border-t border-border px-4 py-1"
         >
-          <TextField
-            className="nodrag flex-auto min-w-0"
+          <TextField.Root
+            size="1"
+            className="nodrag min-w-0 flex-auto"
             value={branch.label}
-            onChange={({ value }) => onChange({
+            onValueChange={value => onChange({
               branches: node.branches.map(b => b.id === branch.id
                 ? { ...b, label: `${value}` } : b),
             })}
           />
-          <button
-            type="button"
-            className="nodrag opacity-40 hover:opacity-100 px-1"
+          <IconButton
+            variant="ghost"
+            size="1"
+            className="nodrag"
             disabled={node.branches.length <= 1}
+            aria-label="Remove branch"
             title="Remove branch"
             onClick={() => onRemoveBranch(branch.id)}
           >
-            ×
-          </button>
-          <GraphHandle id={branch.id} type="source" title={branch.label} />
+            <X />
+          </IconButton>
+          <Graph.Handle id={branch.id} type="source" title={branch.label} />
         </div>
       )) }
 
       { node.branches && (
-        <div className="px-[15px] py-2 border-t border-black/10 dark:border-white/10">
-          <button
-            type="button"
-            className="nodrag text-sm opacity-60 hover:opacity-100"
+        <div className="border-t border-border px-2 py-1">
+          <Button
+            variant="ghost"
+            size="1"
+            className="nodrag"
             onClick={() => onChange({
               branches: [
                 ...node.branches,
-                { id: uid('branch'), label: `Branch ${node.branches.length + 1}` },
+                {
+                  id: uid('branch'),
+                  label: `Branch ${node.branches.length + 1}`,
+                },
               ],
             })}
           >
-            + Add branch
-          </button>
+            <Plus />
+            Add branch
+          </Button>
         </div>
       ) }
 
-      { kind.input && <GraphHandle id="in" type="target" /> }
-      { kind.output === 'single' && <GraphHandle id="out" type="source" /> }
-    </GraphNode>
+      { kind.input && <Graph.Handle id="in" type="target" /> }
+      { kind.output === 'single' && <Graph.Handle id="out" type="source" /> }
+    </Graph.Node>
   );
 };
 
+interface ChoicesProps<T extends string> {
+  label: string;
+  options: T[];
+  value: T;
+  onChange: (value: T) => void;
+}
+
+const Choices = <T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: ChoicesProps<T>) => (
+  <div className="flex flex-col gap-1.5">
+    <span className="text-xs text-muted-foreground">{ label }</span>
+    <div role="group" aria-label={label} className="flex gap-1">
+      { options.map(option => (
+        <Button
+          key={option}
+          size="1"
+          variant={option === value ? 'secondary' : 'ghost'}
+          aria-pressed={option === value}
+          onClick={() => onChange(option)}
+        >
+          { option }
+        </Button>
+      )) }
+    </div>
+  </div>
+);
+
 export const WorkflowEditor = () => {
-  const canvasRef = useRef<InfiniteCanvasRef>(null);
-  const graphRef = useRef<GraphRef>(null);
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const canvasApi = useRef<InfiniteCanvas.InfiniteCanvasApi>(null);
+  const graphApi = useRef<GraphApi>(null);
   const runId = useRef(0);
   const lastConnectEnd = useRef(0);
 
-  const [nodes, setNodes] = useState(() => layout(INITIAL_NODES, INITIAL_EDGES));
+  const [nodes, setNodes] = useState(() => (
+    layout(INITIAL_NODES, INITIAL_EDGES)
+  ));
   const [edges, setEdges] = useState(INITIAL_EDGES);
   const [selection, setSelection] = useState<Selection>(null);
   const [panning, setPanning] = useState(false);
@@ -536,7 +523,8 @@ export const WorkflowEditor = () => {
     ? edges.find(e => e.id === selection.id) : null;
 
   const branchLabels = useMemo(() => new Map(
-    nodes.flatMap(n => (n.branches || []).map(b => [`${n.id}.${b.id}`, b.label]))
+    nodes.flatMap(n => (n.branches || [])
+      .map(b => [`${n.id}.${b.id}`, b.label]))
   ), [nodes]);
 
   const updateNode = (id: string, changes: Partial<WorkflowNode>) =>
@@ -563,7 +551,11 @@ export const WorkflowEditor = () => {
       !(e.source === nodeId && e.sourceHandle === branchId)));
   };
 
-  const addNode = (kind: Kind, position: GraphPoint, connectTo?: GraphHandleInfo) => {
+  const addNode = (
+    kind: Kind,
+    position: GraphPoint,
+    connectTo?: GraphHandleInfo,
+  ) => {
     const newNode = createNode(kind, position);
     setNodes(ns => [...ns, newNode]);
     setSelection({ type: 'node', id: newNode.id });
@@ -586,10 +578,10 @@ export const WorkflowEditor = () => {
   };
 
   const getViewCenter = () => {
-    const rect = canvasRef.current?.innerRef.current?.getBoundingClientRect();
+    const rect = canvasRef.current?.getBoundingClientRect();
 
     return rect
-      ? graphRef.current.toGraphPoint(
+      ? graphApi.current.toGraphPoint(
         rect.left + rect.width / 2,
         rect.top + rect.height / 2,
       )
@@ -598,7 +590,7 @@ export const WorkflowEditor = () => {
 
   const tidyUp = () => {
     setNodes(ns => layout(ns, edges));
-    setTimeout(() => canvasRef.current?.fitIntoView(400), 50);
+    setTimeout(() => canvasApi.current?.fitIntoView(400), 50);
   };
 
   const isValidConnection = (c: GraphConnection) =>
@@ -622,7 +614,10 @@ export const WorkflowEditor = () => {
 
     if (
       !cancelled && !connection && !to &&
-      !(from.type === 'source' && isOutputUsed(edges, from.nodeId, from.handleId))
+      !(
+        from.type === 'source' &&
+        isOutputUsed(edges, from.nodeId, from.handleId)
+      )
     ) {
       setDropMenu({ from, position });
     }
@@ -646,7 +641,7 @@ export const WorkflowEditor = () => {
     while (current && !isCancelled()) {
       const nodeId = current.id;
       setStatuses(s => ({ ...s, [nodeId]: 'running' }));
-      canvasRef.current?.panTo(
+      canvasApi.current?.panTo(
         current.x + 120,
         current.y + estimateHeight(current) / 2,
         400,
@@ -738,12 +733,12 @@ export const WorkflowEditor = () => {
     }
 
     e.preventDefault();
-    const point = graphRef.current.toGraphPoint(e.clientX, e.clientY);
+    const point = graphApi.current.toGraphPoint(e.clientX, e.clientY);
     addNode(kind, { x: point.x - 120, y: point.y - 20 });
   };
 
   const dropMenuStyle = (): CSSProperties => {
-    const { zoom = 1, offsetX = 0, offsetY = 0 } = canvasRef.current || {};
+    const { zoom = 1, offsetX = 0, offsetY = 0 } = canvasApi.current || {};
 
     return {
       left: dropMenu.position.x * zoom + offsetX,
@@ -758,9 +753,10 @@ export const WorkflowEditor = () => {
   );
 
   return (
-    <InfiniteCanvas
+    <InfiniteCanvas.Root
       ref={canvasRef}
-      className="fixed top-0 left-0 w-screen h-screen"
+      apiRef={canvasApi}
+      className="fixed top-0 left-0 h-screen w-screen bg-background"
       background={{ pattern: 'dot', gap: 20 }}
       cursorMode={panning ? 'pan' : 'default'}
       padding={{ left: 220, right: 300, top: 60 }}
@@ -777,23 +773,38 @@ export const WorkflowEditor = () => {
       }}
       overlay={(
         <>
-          <div { ...stopPropagation } style={OVERLAY.toolbar}>
+          <div
+            { ...stopPropagation }
+            className="absolute top-3 left-1/2 z-50 flex -translate-x-1/2 gap-2"
+          >
             { running ? (
-              <Button className="danger" onClick={stop}>Stop</Button>
+              <Button size="1" variant="destructive" onClick={stop}>
+                Stop
+              </Button>
             ) : (
-              <Button className="primary" onClick={run}>Run</Button>
+              <Button size="1" onClick={run}>Run</Button>
             ) }
-            <Button onClick={tidyUp}>Tidy up</Button>
-            <Button onClick={() => canvasRef.current?.fitIntoView(400)}>
+            <Button size="1" variant="outline" onClick={tidyUp}>
+              Tidy up
+            </Button>
+            <Button
+              size="1"
+              variant="outline"
+              onClick={() => canvasApi.current?.fitIntoView(400)}
+            >
               Fit
             </Button>
             <Button
-              className={classNames({ primary: panning })}
+              size="1"
+              variant={panning ? 'secondary' : 'outline'}
+              aria-pressed={panning}
               onClick={() => setPanning(p => !p)}
             >
               Pan (hold space)
             </Button>
             <Button
+              size="1"
+              variant="outline"
               onClick={() => {
                 stop();
                 setNodes(layout(INITIAL_NODES, INITIAL_EDGES));
@@ -807,199 +818,220 @@ export const WorkflowEditor = () => {
             </Button>
           </div>
 
-          <Card { ...stopPropagation } style={OVERLAY.palette}>
-            <div style={OVERLAY.column}>
-              <div className="font-bold">Blocks</div>
-              <div className="text-xs opacity-60 mb-2">
-                Drag onto the canvas, or click to add at the center.
-              </div>
-              { (Object.keys(KINDS) as Kind[]).map(kind => (
-                <div
-                  key={kind}
-                  draggable
-                  className={
-                    'flex items-center gap-2 px-3 py-2 rounded-lg cursor-grab ' +
-                    'border border-black/10 dark:border-white/10 ' +
-                    'hover:bg-black/5 dark:hover:bg-white/5 select-none'
-                  }
-                  onDragStart={e => {
-                    e.dataTransfer.setData(DRAG_TYPE, kind);
-                    e.dataTransfer.effectAllowed = 'copy';
-                  }}
-                  onClick={() => {
-                    const center = getViewCenter();
-                    addNode(kind, { x: center.x - 120, y: center.y - 40 });
-                  }}
-                >
-                  <span
-                    className="inline-block w-2 h-2 rounded-full"
-                    style={{ background: KINDS[kind].color }}
-                  />
-                  { KINDS[kind].label }
-                </div>
-              )) }
-
-              <div
-                className="text-xs opacity-60 flex flex-col gap-1"
-                style={{ marginTop: 'auto' }}
-              >
-                <div>{ nodes.length } nodes · { edges.length } edges</div>
-                <div>Del: remove selection · Esc: deselect</div>
-              </div>
+          <div
+            { ...stopPropagation }
+            className={panelClassName + ' top-3 bottom-3 left-3 w-[200px] gap-2'}
+          >
+            <div className="font-medium">Blocks</div>
+            <div className="mb-2 text-xs text-muted-foreground">
+              Drag onto the canvas, or click to add at the center.
             </div>
-          </Card>
+            { (Object.keys(KINDS) as Kind[]).map(kind => (
+              <div
+                key={kind}
+                draggable
+                className={
+                  'flex cursor-grab items-center gap-2 rounded-md border ' +
+                  'border-border px-3 py-2 text-sm select-none ' +
+                  'hover:bg-accent'
+                }
+                onDragStart={e => {
+                  e.dataTransfer.setData(DRAG_TYPE, kind);
+                  e.dataTransfer.effectAllowed = 'copy';
+                }}
+                onClick={() => {
+                  const center = getViewCenter();
+                  addNode(kind, { x: center.x - 120, y: center.y - 40 });
+                }}
+              >
+                <KindDot kind={kind} />
+                { KINDS[kind].label }
+              </div>
+            )) }
 
-          <Card { ...stopPropagation } style={OVERLAY.inspector}>
-            <div style={{ ...OVERLAY.column, gap: 12 }}>
-              { selectedNode ? (
-                <>
-                  <div className="font-bold">
-                    { KINDS[selectedNode.kind].label }
-                    <span className="ml-2 text-xs font-mono opacity-50">
-                      #{ selectedNode.id }
-                    </span>
-                  </div>
-                  <TextField
-                    placeholder="Title"
-                    value={selectedNode.title}
-                    onChange={({ value }) =>
-                      updateNode(selectedNode.id, { title: `${value}` })}
-                  />
-                  <div className="text-sm opacity-70">
-                    { edges.filter(e => e.target === selectedNode.id).length } incoming
-                    {' · '}
-                    { edges.filter(e => e.source === selectedNode.id).length } outgoing
-                  </div>
-                  <div className="text-sm opacity-70">
-                    Position: { selectedNode.x }, { selectedNode.y }
-                  </div>
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={() => {
-                        const elmt = canvasRef.current?.innerRef.current
-                          ?.querySelector<HTMLElement>(
-                          `[data-node-id="${selectedNode.id}"]`
-                          );
-                        canvasRef.current?.centerOn(elmt, 400);
-                      }}
-                    >
-                      Center
-                    </Button>
-                    <Button
-                      className="danger"
-                      onClick={() => removeNode(selectedNode.id)}
-                    >
-                      Delete
-                    </Button>
-                  </div>
-                </>
-              ) : selectedEdge ? (
-                <>
-                  <div className="font-bold">Edge</div>
-                  <div className="text-sm font-mono opacity-70">
-                    { selectedEdge.source }.{ selectedEdge.sourceHandle }
-                    <br />
-                    → { selectedEdge.target }.{ selectedEdge.targetHandle }
-                  </div>
-                  <SelectField
-                    placeholder="Type"
-                    options={['bezier', 'step', 'straight']}
-                    value={selectedEdge.type}
-                    onChange={({ value }) => updateEdge(selectedEdge.id, {
-                      type: value as GraphEdgeType,
-                    })}
-                  />
-                  <SelectField
-                    placeholder="Line style"
-                    options={['solid', 'dashed', 'dotted']}
-                    value={selectedEdge.lineStyle}
-                    onChange={({ value }) => updateEdge(selectedEdge.id, {
-                      lineStyle: value as GraphEdgeLineStyle,
-                    })}
-                  />
+            <div
+              className="mt-auto flex flex-col gap-1 text-xs text-muted-foreground"
+            >
+              <div>{ nodes.length } nodes · { edges.length } edges</div>
+              <div>Del: remove selection · Esc: deselect</div>
+            </div>
+          </div>
+
+          <div
+            { ...stopPropagation }
+            className={
+              panelClassName + ' top-3 right-3 bottom-3 w-[280px] gap-3 ' +
+              'overflow-auto'
+            }
+          >
+            { selectedNode ? (
+              <>
+                <div className="font-medium">
+                  { KINDS[selectedNode.kind].label }
+                  <span className="ml-2 font-mono text-xs text-muted-foreground">
+                    #{ selectedNode.id }
+                  </span>
+                </div>
+                <TextField.Root
+                  placeholder="Title"
+                  value={selectedNode.title}
+                  onValueChange={value =>
+                    updateNode(selectedNode.id, { title: `${value}` })}
+                />
+                <div className="text-sm text-muted-foreground">
+                  { edges.filter(e => e.target === selectedNode.id).length }
+                  {' '}incoming ·{' '}
+                  { edges.filter(e => e.source === selectedNode.id).length }
+                  {' '}outgoing
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Position: { selectedNode.x }, { selectedNode.y }
+                </div>
+                <div className="flex gap-2">
                   <Button
-                    className="danger"
-                    onClick={() => removeEdge(selectedEdge.id)}
+                    size="1"
+                    variant="outline"
+                    onClick={() => {
+                      const elmt = canvasRef.current
+                        ?.querySelector<HTMLElement>(
+                          `[data-slot="graph-node"]` +
+                          `[data-node-id="${selectedNode.id}"]`
+                        );
+                      canvasApi.current?.centerOn(elmt, 400);
+                    }}
+                  >
+                    Center
+                  </Button>
+                  <Button
+                    size="1"
+                    variant="destructive"
+                    onClick={() => removeNode(selectedNode.id)}
                   >
                     Delete
                   </Button>
-                </>
-              ) : (
-                <>
-                  <div className="font-bold">Workflow editor</div>
-                  <ul className="text-sm opacity-70 list-disc pl-4 flex flex-col gap-1">
-                    <li>Drag nodes by their header</li>
-                    <li>Drag from a handle to another one to connect them</li>
-                    <li>
-                      Release a connection on empty space to create a new,
-                      already connected, node
-                    </li>
-                    <li>
-                      Outputs accept a single edge, inputs accept many, and
-                      loops are refused
-                    </li>
-                    <li>Click a node or an edge to edit it</li>
-                    <li>Run to simulate a reader going through the flow</li>
-                  </ul>
-                </>
-              ) }
-            </div>
-          </Card>
+                </div>
+              </>
+            ) : selectedEdge ? (
+              <>
+                <div className="font-medium">Edge</div>
+                <div className="font-mono text-sm text-muted-foreground">
+                  { selectedEdge.source }.{ selectedEdge.sourceHandle }
+                  <br />
+                  → { selectedEdge.target }.{ selectedEdge.targetHandle }
+                </div>
+                <Choices<GraphEdgeType>
+                  label="Type"
+                  options={['bezier', 'step', 'straight']}
+                  value={selectedEdge.type}
+                  onChange={type => updateEdge(selectedEdge.id, { type })}
+                />
+                <Choices<GraphEdgeLineStyle>
+                  label="Line style"
+                  options={['solid', 'dashed', 'dotted']}
+                  value={selectedEdge.lineStyle}
+                  onChange={lineStyle => updateEdge(selectedEdge.id, {
+                    lineStyle,
+                  })}
+                />
+                <Button
+                  size="1"
+                  variant="destructive"
+                  onClick={() => removeEdge(selectedEdge.id)}
+                >
+                  Delete
+                </Button>
+              </>
+            ) : (
+              <>
+                <div className="font-medium">Workflow editor</div>
+                <ul
+                  className={
+                    'flex list-disc flex-col gap-1 pl-4 text-sm ' +
+                    'text-muted-foreground'
+                  }
+                >
+                  <li>Drag nodes by their header</li>
+                  <li>Drag from a handle to another one to connect them</li>
+                  <li>
+                    Release a connection on empty space to create a new,
+                    already connected, node
+                  </li>
+                  <li>
+                    Outputs accept a single edge, inputs accept many, and
+                    loops are refused
+                  </li>
+                  <li>Click a node or an edge to edit it</li>
+                  <li>Run to simulate a reader going through the flow</li>
+                </ul>
+              </>
+            ) }
+          </div>
 
           { hint && (
             <div
-              className="px-3 py-1 rounded-full bg-black/80 text-white text-sm"
-              style={OVERLAY.hint}
+              className={
+                'pointer-events-none absolute bottom-6 left-1/2 z-50 ' +
+                '-translate-x-1/2 rounded-full border border-border ' +
+                'bg-popover px-3 py-1 text-sm text-popover-foreground ' +
+                'shadow-popover'
+              }
             >
               { hint }
             </div>
           ) }
 
           { dropMenu && (
-            <Card
+            <div
               { ...stopPropagation }
-              style={{ ...OVERLAY.dropMenu, ...dropMenuStyle() }}
+              role="menu"
+              className={
+                'absolute z-50 flex min-w-40 flex-col rounded-lg border ' +
+                'border-border bg-popover p-1 text-popover-foreground ' +
+                'shadow-popover'
+              }
+              style={dropMenuStyle()}
             >
-              <div style={OVERLAY.column}>
-                <div className="text-xs opacity-60 px-2 py-1">
-                  Add a connected block
-                </div>
-                { dropMenuKinds.map(kind => (
-                  <button
-                    key={kind}
-                    type="button"
-                    className={
-                      'flex items-center gap-2 px-2 py-1 rounded text-left ' +
-                      'hover:bg-black/5 dark:hover:bg-white/5'
-                    }
-                    onClick={() => {
-                      const { from, position } = dropMenu;
-                      addNode(kind, {
-                        x: from.type === 'source' ? position.x + 20 : position.x - 260,
-                        y: position.y - 20,
-                      }, from);
-                      setDropMenu(null);
-                    }}
-                  >
-                    <span
-                      className="inline-block w-2 h-2 rounded-full"
-                      style={{ background: KINDS[kind].color }}
-                    />
-                    { KINDS[kind].label }
-                  </button>
-                )) }
+              <div className="px-2 py-1 text-xs text-muted-foreground">
+                Add a connected block
               </div>
-            </Card>
+              { dropMenuKinds.map(kind => (
+                <button
+                  key={kind}
+                  type="button"
+                  role="menuitem"
+                  className={
+                    'flex h-8 items-center gap-2 rounded-md px-2 text-left ' +
+                    'text-sm outline-none hover:bg-accent focus-visible:bg-accent'
+                  }
+                  onClick={() => {
+                    const { from, position } = dropMenu;
+                    addNode(kind, {
+                      x: from.type === 'source'
+                        ? position.x + 20
+                        : position.x - 260,
+                      y: position.y - 20,
+                    }, from);
+                    setDropMenu(null);
+                  }}
+                >
+                  <KindDot kind={kind} />
+                  { KINDS[kind].label }
+                </button>
+              )) }
+            </div>
           ) }
 
-          <div { ...stopPropagation } style={OVERLAY.zoom}>
-            <InfiniteCanvasZoom />
+          <div
+            { ...stopPropagation }
+            className="absolute right-[312px] bottom-6 z-50"
+          >
+            <InfiniteCanvas.Zoom />
           </div>
         </>
       )}
     >
-      <Graph
-        ref={graphRef}
+      <Graph.Root
+        apiRef={graphApi}
         isValidConnection={isValidConnection}
         onConnect={onConnect}
         onConnectStart={from => {
@@ -1033,7 +1065,7 @@ export const WorkflowEditor = () => {
             .get(`${edge.source}.${edge.sourceHandle}`);
 
           return (
-            <GraphEdge
+            <Graph.Edge
               key={edge.id}
               source={edge.source}
               sourceHandle={edge.sourceHandle}
@@ -1046,7 +1078,7 @@ export const WorkflowEditor = () => {
               arrow
               arrowSize={12}
               style={isTraversed ? {
-                '--stroke-color': 'var(--junipero-lime)',
+                '--stroke-color': 'var(--color-success)',
                 '--stroke-width': 2.5,
               } as CSSProperties : undefined}
               label={(branchLabel || isSelected) && (
@@ -1055,14 +1087,18 @@ export const WorkflowEditor = () => {
                   { isSelected && (
                     <button
                       type="button"
-                      className="opacity-60 hover:opacity-100"
+                      className={
+                        'inline-flex text-muted-foreground ' +
+                        'hover:text-foreground'
+                      }
+                      aria-label="Delete edge"
                       title="Delete edge"
                       onClick={e => {
                         e.stopPropagation();
                         removeEdge(edge.id);
                       }}
                     >
-                      ×
+                      <X size={12} />
                     </button>
                   ) }
                 </span>
@@ -1075,7 +1111,7 @@ export const WorkflowEditor = () => {
             />
           );
         }) }
-      </Graph>
-    </InfiniteCanvas>
+      </Graph.Root>
+    </InfiniteCanvas.Root>
   );
 };

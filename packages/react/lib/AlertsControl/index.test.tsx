@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { renderHook, act } from '@testing-library/react';
 
-import { useAlerts } from '../hooks';
-import AlertsControl from '.';
+import AlertsControl, { useAlerts } from '.';
 
 describe('useAlerts()', () => {
   it('should render hook', () => {
@@ -50,7 +49,7 @@ describe('useAlerts()', () => {
       <AlertsControl
         alerts={[{ content: '1' }, { content: '2' }, { content: '3' }]}
       >
-        {children}
+        { children }
       </AlertsControl>
     );
     const { result } = renderHook(() => useAlerts(), { wrapper });
@@ -59,5 +58,31 @@ describe('useAlerts()', () => {
     expect(result.current.alerts[0].content).toEqual('1');
     expect(result.current.alerts[1].content).toEqual('2');
     expect(result.current.alerts[2].content).toEqual('3');
+  });
+
+  it('should generate ids and dismiss by id', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <AlertsControl generateId={() => 'custom-id'}>
+        { children }
+      </AlertsControl>
+    );
+    const { result } = renderHook(() => useAlerts(), { wrapper });
+    await act(async () => Promise.resolve(
+      result.current.add({ content: 'Content' })
+    ));
+    expect(result.current.alerts[0].id).toBe('custom-id');
+    await act(async () => Promise.resolve(
+      result.current.dismiss({ id: 'custom-id' })
+    ));
+    expect(result.current.alerts).toHaveLength(0);
+  });
+
+  it('should keep an existing id', async () => {
+    const { result } = renderHook(() =>
+      useAlerts(), { wrapper: AlertsControl });
+    await act(async () => Promise.resolve(
+      result.current.add({ id: 42, content: 'Content' })
+    ));
+    expect(result.current.alerts[0].id).toBe(42);
   });
 });

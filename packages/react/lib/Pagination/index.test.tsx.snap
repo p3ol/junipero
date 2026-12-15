@@ -1,0 +1,78 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Pagination /> > should render 1`] = `
+<div>
+  <nav
+    aria-label="Pagination"
+    class="flex min-h-13 items-center justify-between gap-4 px-4 py-2.5"
+    data-slot="pagination"
+  >
+    <p
+      aria-live="polite"
+      class="text-small text-muted-foreground"
+      data-slot="pagination-summary"
+    >
+      1–5 of 48 paywalls
+    </p>
+    <div
+      class="flex items-center gap-2"
+      data-slot="pagination-controls"
+    >
+      <button
+        aria-disabled="true"
+        aria-label="Previous page"
+        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+        data-slot="pagination-previous"
+        data-variant="outline"
+        disabled=""
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m15 18-6-6 6-6"
+          />
+        </svg>
+      </button>
+      <button
+        aria-label="Next page"
+        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+        data-slot="pagination-next"
+        data-variant="outline"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="m9 18 6-6-6-6"
+          />
+        </svg>
+      </button>
+    </div>
+  </nav>
+</div>
+`;

@@ -2,8 +2,28 @@
 
 exports[`<Spinner /> > should render 1`] = `
 <div>
-  <div
-    class="junipero spinner"
-  />
+  <svg
+    aria-label="Loading"
+    class="shrink-0 animate-spin"
+    data-slot="spinner"
+    fill="none"
+    height="16"
+    role="status"
+    stroke-width="2"
+    viewBox="0 0 24 24"
+    width="16"
+  >
+    <circle
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="var(--color-border)"
+    />
+    <path
+      d="M12 2a10 10 0 0 1 10 10"
+      stroke="currentColor"
+      stroke-linecap="round"
+    />
+  </svg>
 </div>
 `;

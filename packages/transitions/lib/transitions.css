@@ -1,0 +1,201 @@
+.jp-slide-in-up-enter, .jp-slide-in-up-appear {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+.jp-slide-in-up-enter-active, .jp-slide-in-up-appear-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+.jp-slide-in-up-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-up-exit-active {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+
+.jp-slide-in-down-enter, .jp-slide-in-down-appear {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+.jp-slide-in-down-enter-active, .jp-slide-in-down-appear-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+.jp-slide-in-down-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-down-exit-active {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+
+.jp-slide-in-up-menu-enter {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+.jp-slide-in-up-menu-enter-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+.jp-slide-in-up-menu-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-up-menu-exit-active {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+
+.jp-slide-in-down-menu-enter, .jp-slide-in-down-menu-appear {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+.jp-slide-in-down-menu-enter-active, .jp-slide-in-down-menu-appear-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+.jp-slide-in-down-menu-exit {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-down-menu-exit-active {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  transition-property: opacity, transform;
+  transition-timing-function: ease-out;
+  transition-duration: 100ms;
+}
+
+.jp-slide-in-left-modal-enter[data-slot=dialog-content] {
+  background: var(--transition-background-exit);
+}
+.jp-slide-in-left-modal-enter[data-slot=dialog-content] .content {
+  transform: translate3d(100%, 0, 0);
+}
+.jp-slide-in-left-modal-enter-active[data-slot=dialog-content] {
+  transition: background 0.3s ease-in-out;
+  background: var(--transition-background-enter);
+}
+.jp-slide-in-left-modal-enter-active[data-slot=dialog-content] .content {
+  transition: transform 0.3s ease-in-out;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-left-modal-exit[data-slot=dialog-content] {
+  background: var(--transition-background-enter);
+}
+.jp-slide-in-left-modal-exit[data-slot=dialog-content] .content {
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-left-modal-exit-active[data-slot=dialog-content] {
+  transition: background 0.3s ease-out;
+  background: var(--transition-background-exit);
+}
+.jp-slide-in-left-modal-exit-active[data-slot=dialog-content] .content {
+  transition: transform 0.3s ease-in-out;
+  transform: translate3d(100%, 0, 0);
+}
+
+.jp-appear-bounce-modal-enter[data-slot=dialog-content], .jp-appear-bounce-modal-appear[data-slot=dialog-content] {
+  background: var(--transition-background-exit);
+}
+.jp-appear-bounce-modal-enter[data-slot=dialog-content] .content, .jp-appear-bounce-modal-appear[data-slot=dialog-content] .content {
+  opacity: 0;
+}
+.jp-appear-bounce-modal-enter-active[data-slot=dialog-content], .jp-appear-bounce-modal-appear-active[data-slot=dialog-content] {
+  transition: background 0.2s ease-out;
+  background: var(--transition-background-enter);
+}
+.jp-appear-bounce-modal-enter-active[data-slot=dialog-content] .content, .jp-appear-bounce-modal-appear-active[data-slot=dialog-content] .content {
+  animation: jp-appear-elastic 0.2s ease-in-out;
+}
+.jp-appear-bounce-modal-exit[data-slot=dialog-content] {
+  background: var(--transition-background-enter);
+}
+.jp-appear-bounce-modal-exit-active[data-slot=dialog-content] {
+  transition: background 0.2s ease-out;
+  background: var(--transition-background-exit);
+}
+.jp-appear-bounce-modal-exit-active[data-slot=dialog-content] .content {
+  animation: jp-disappear-elastic 0.2s ease-in-out;
+}
+
+.jp-slide-in-up-modal-enter[data-slot=dialog-content] {
+  background: var(--transition-background-exit);
+}
+.jp-slide-in-up-modal-enter[data-slot=dialog-content] .content {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+.jp-slide-in-up-modal-enter-active[data-slot=dialog-content] {
+  background: var(--transition-background-enter);
+  transition: background 150ms ease-in-out;
+}
+.jp-slide-in-up-modal-enter-active[data-slot=dialog-content] .content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 200ms ease-in-out 150ms, opacity 200ms ease-in-out 150ms;
+}
+.jp-slide-in-up-modal-exit[data-slot=dialog-content] {
+  background: var(--transition-background-enter);
+}
+.jp-slide-in-up-modal-exit[data-slot=dialog-content] .content {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.jp-slide-in-up-modal-exit-active[data-slot=dialog-content] {
+  background: var(--transition-background-exit);
+  transition: background 150ms ease-in-out 200ms;
+}
+.jp-slide-in-up-modal-exit-active[data-slot=dialog-content] .content {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: transform 200ms ease-in-out, opacity 200ms ease-in-out;
+}
+
+@keyframes jp-appear-elastic {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.98, 0.98, 0.98);
+  }
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes jp-disappear-elastic {
+  0% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(0.95, 0.95, 0.95);
+  }
+}

@@ -1,5 +1,6 @@
 import type { Key, ReactNode } from 'react';
-import { type TransitionProps, Transition } from '@junipero/react';
+
+import Transition, { type TransitionProps } from './Transition';
 
 export declare interface AnimateMenuOptions extends Partial<TransitionProps> {
   time?: number;
@@ -84,3 +85,16 @@ export const appearBounceModal = animateModal('jp-appear-bounce-modal',
 
 export const slideInUp = animate('jp-slide-in-up', { time: 200 });
 export const slideInDown = animate('jp-slide-in-down', { time: 200 });
+
+export {
+  default as Transition,
+  TRANSITION_STATE_UNMOUNTED,
+  TRANSITION_STATE_ENTER,
+  TRANSITION_STATE_EXIT,
+  TRANSITION_STATE_IDLE,
+  TRANSITION_STATE_STARTING,
+  TRANSITION_STATE_ACTIVE,
+  TRANSITION_STATE_DONE,
+  type TransitionProps,
+  type TransitionTimeoutObject,
+} from './Transition';

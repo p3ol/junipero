@@ -1,43 +1,52 @@
 import { action } from 'storybook/actions';
 
-import Label from '../Label';
-import Abstract from '../Abstract';
-import FieldControl from '../FieldControl';
-import CodeField from './index';
+import * as Field from '../Field';
+import CodeField from '.';
 
 export default { title: 'react/CodeField' };
 
 export const Basic = () => (
-  <CodeField onChange={action('change')} />
+  <CodeField onValueChange={action('change')} />
+);
+
+export const WithSeparator = () => (
+  <CodeField separator defaultValue="4821" onValueChange={action('change')} />
 );
 
 export const AutoFocused = () => (
-  <CodeField autoFocus onChange={action('change')} />
+  <CodeField autoFocus onValueChange={action('change')} />
 );
 
 export const WithValue = () => (
-  <CodeField value="253453" onChange={action('change')} />
+  <CodeField defaultValue="253453" onValueChange={action('change')} />
+);
+
+export const CustomLength = () => (
+  <CodeField length={4} onValueChange={action('change')} />
+);
+
+export const Invalid = () => (
+  <CodeField invalid defaultValue="253" />
 );
 
 export const Disabled = () => (
-  <CodeField disabled value="253453" />
+  <CodeField disabled defaultValue="253453" />
 );
 
 export const WithValidation = () => (
   <CodeField onValidate={val => /^[0-9]+$/g.test(val)} />
 );
 
-export const WithLabelAndAbstract = () => (
-  <FieldControl>
-    <Label className="info" htmlFor="code">One-time code</Label>
+export const WithField = () => (
+  <Field.Root required>
+    <Field.Label>One-time code</Field.Label>
     <CodeField
-      id="code"
+      separator
       name="code"
-      onChange={action('change')}
-      required
+      onValidate={(val, { required }) => val.length === 6 || !required}
+      onValueChange={action('change')}
     />
-    <Abstract className="info">
-      Here is a little help writing your name
-    </Abstract>
-  </FieldControl>
+    <Field.Description>We sent it to your email address.</Field.Description>
+    <Field.Message>The code must have 6 digits.</Field.Message>
+  </Field.Root>
 );

@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { createEvent, fireEvent, render } from '@testing-library/react';
 import { vi } from 'vitest';
 
@@ -6,23 +7,46 @@ import Draggable from './index';
 
 describe('<Draggable />', () => {
   it('should render', async () => {
-    const { container, unmount } = render(<Draggable><p>hello</p></Draggable>);
-    expect(container).toMatchSnapshot('default');
-    fireEvent.dragStart(container.querySelector('p'));
-    expect(container).toMatchSnapshot('dragging');
+    const { container, unmount } = render(
+      <Draggable asChild><p>hello</p></Draggable>
+    );
+    const p = container.querySelector('p');
+
+    expect(container).toMatchSnapshot();
+    expect(p.getAttribute('draggable')).toBe('true');
+    expect(p.dataset.slot).toBe('draggable');
+    fireEvent.dragStart(p);
+    expect(p.dataset.dragging).toBe('true');
+    expect(p.dataset.dragged).toBeUndefined();
     await sleep(1);
-    expect(container).toMatchSnapshot('dragged');
-    fireEvent.dragEnd(container.querySelector('p'));
-    expect(container).toMatchSnapshot('default again');
+    expect(p.dataset.dragging).toBeUndefined();
+    expect(p.dataset.dragged).toBe('true');
+    fireEvent.dragEnd(p);
+    expect(p.dataset.dragging).toBeUndefined();
+    expect(p.dataset.dragged).toBeUndefined();
+    unmount();
+  });
+
+  it('should render a div by default and forward its ref', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container, unmount } = render(
+      <Draggable ref={ref} className="item">hello</Draggable>
+    );
+
+    expect(ref.current).toBe(container.querySelector('div.item'));
+    expect(ref.current.getAttribute('draggable')).toBe('true');
     unmount();
   });
 
   it('should trigger onDragStart props when drag start', () => {
+    const onBeforeDragStart = vi.fn();
     const onDragStart = vi.fn();
     const onDrag = vi.fn();
     const onDragEnd = vi.fn();
     const { container, unmount } = render(
       <Draggable
+        asChild
+        onBeforeDragStart={onBeforeDragStart}
         onDrag={onDrag}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
@@ -32,11 +56,28 @@ describe('<Draggable />', () => {
     );
 
     fireEvent.dragStart(container.querySelector('p'));
-    expect(onDragStart).toHaveBeenCalled();
+    expect(onBeforeDragStart).toHaveBeenCalled();
+    expect(onDragStart).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ width: 0, height: 0 }),
+    );
     fireEvent.drag(container.querySelector('p'));
     expect(onDrag).toHaveBeenCalled();
     fireEvent.dragEnd(container.querySelector('p'));
     expect(onDragEnd).toHaveBeenCalled();
+    unmount();
+  });
+
+  it('should serialize data into the data transfer', () => {
+    const setData = vi.fn();
+    const { container, unmount } = render(
+      <Draggable asChild data={{ name: 'foo' }}><p>hello</p></Draggable>
+    );
+
+    fireEvent.dragStart(container.querySelector('p'), {
+      dataTransfer: { setData },
+    });
+    expect(setData).toHaveBeenCalledWith('text', '{"name":"foo"}');
     unmount();
   });
 
@@ -46,6 +87,7 @@ describe('<Draggable />', () => {
     const onDragEnd = vi.fn();
     const { container, unmount } = render(
       <Draggable
+        asChild
         disabled={true}
         onDrag={onDrag}
         onDragStart={onDragStart}
@@ -54,64 +96,75 @@ describe('<Draggable />', () => {
         <p>hello</p>
       </Draggable>
     );
+    const p = container.querySelector('p');
 
-    fireEvent.dragStart(container.querySelector('p'));
+    expect(p.getAttribute('draggable')).toBe('false');
+    expect(p.dataset.disabled).toBe('true');
+    fireEvent.dragStart(p);
     expect(onDragStart).not.toHaveBeenCalled();
-    expect(container).toMatchSnapshot('dragging');
-    fireEvent.drag(container.querySelector('p'));
+    expect(p.dataset.dragging).toBeUndefined();
+    fireEvent.drag(p);
     expect(onDrag).not.toHaveBeenCalled();
-    fireEvent.dragEnd(container.querySelector('p'));
+    fireEvent.dragEnd(p);
     expect(onDragEnd).not.toHaveBeenCalled();
     unmount();
   });
 
-  it('should not add dragging & dragged classes if event is prevented', async () => {
-    const { container, rerender, unmount } = render(<Draggable><p>hello</p></Draggable>);
+  it('should not set dragging & dragged states if event is ' +
+    'prevented', async () => {
+    const { container, rerender, unmount } = render(
+      <Draggable asChild><p>hello</p></Draggable>
+    );
     let p = container.querySelector('p');
 
-    // Natively prevented
     fireEvent(p, createEvent('dragStart', p, { defaultPrevented: true }));
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(false);
+    expect(p.dataset.dragging).toBeUndefined();
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(false);
+    expect(p.dataset.dragged).toBeUndefined();
     fireEvent.dragEnd(p);
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(false);
+    expect(p.dataset.dragging).toBeUndefined();
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(false);
+    expect(p.dataset.dragged).toBeUndefined();
 
     fireEvent.dragStart(p);
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(true);
+    expect(p.dataset.dragging).toBe('true');
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(true);
+    expect(p.dataset.dragged).toBe('true');
     fireEvent.dragEnd(p);
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(false);
+    expect(p.dataset.dragging).toBeUndefined();
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(false);
+    expect(p.dataset.dragged).toBeUndefined();
 
     fireEvent.dragStart(p);
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(true);
+    expect(p.dataset.dragging).toBe('true');
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(true);
+    expect(p.dataset.dragged).toBe('true');
     fireEvent(p, createEvent('dragEnd', p, { defaultPrevented: true }));
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(false);
+    expect(p.dataset.dragging).toBeUndefined();
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(true);
+    expect(p.dataset.dragged).toBe('true');
     fireEvent.dragEnd(p);
 
-    // Prevented on props level
     rerender(
-      <Draggable
-        onDragStart={e => e.preventDefault()}
-      >
+      <Draggable asChild onDragStart={e => e.preventDefault()}>
         <p>hello</p>
       </Draggable>
     );
 
     p = container.querySelector('p');
     fireEvent.dragStart(p);
-    expect(container.querySelector('p')?.classList.contains('dragging')).toBe(false);
+    expect(p.dataset.dragging).toBeUndefined();
     await sleep(1);
-    expect(container.querySelector('p')?.classList.contains('dragged')).toBe(false);
+    expect(p.dataset.dragged).toBeUndefined();
+
+    rerender(
+      <Draggable asChild onBeforeDragStart={e => e.preventDefault()}>
+        <p>hello</p>
+      </Draggable>
+    );
+
+    fireEvent.dragStart(p);
+    expect(p.dataset.dragging).toBeUndefined();
 
     unmount();
   });

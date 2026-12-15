@@ -1,66 +1,58 @@
+import { useCallback, useMemo, useState } from 'react';
+import { type ToastProviderProps, Provider } from '@radix-ui/react-toast';
+
 import {
-  type ComponentPropsWithoutRef,
-  type Ref,
-  useCallback,
-  useImperativeHandle,
-  useState,
-} from 'react';
+  type ToastObject,
+  type ToastsContextType,
+  ToastsContext,
+} from './context';
 
-import type { JuniperoRef } from '../types';
-import type { ToastObject } from '../Toast';
-import { ToastsContext, type ToastsContextType } from '../contexts';
-
-export declare interface ToastsControlRef extends JuniperoRef {
-  toasts: ToastObject[];
-  add(toast: ToastObject): void;
-  dismiss(toast: ToastObject, index: string | number): void;
-}
-
-export declare interface ToastsControlProps extends Omit<
-  ComponentPropsWithoutRef<typeof ToastsContext.Provider>, 'value'
-> {
-  ref?: Ref<ToastsControlRef>;
+export declare interface ToastsControlProps extends ToastProviderProps {
   toasts?: ToastObject[];
   generateId?(toast: ToastObject): string | number;
 }
 
 const ToastsControl = ({
-  ref,
   toasts: toastsProp,
   generateId,
   ...rest
 }: ToastsControlProps) => {
-  const [toasts, setToasts] = useState(toastsProp || []);
-
-  useImperativeHandle(ref, () => ({
-    toasts,
-    add,
-    dismiss,
-    isJunipero: true,
-  }));
+  const [toasts, setToasts] = useState<ToastObject[]>(toastsProp ?? []);
 
   const add = useCallback((toast: ToastObject) => {
-    toast.index = toast.index ||
-      generateId ? generateId(toast) : Math.random().toString(36);
+    toast.index ??= generateId?.(toast) ??
+      Math.random().toString(36).slice(2);
 
     setToasts(t => t.concat(toast));
   }, [generateId]);
 
   const dismiss = useCallback((toast: ToastObject) => {
-    setToasts(t => t.filter(i => i !== toast));
+    setToasts(t => t.filter(item => (
+      item !== toast && (item.index === undefined || item.index !== toast.index)
+    )));
   }, []);
 
-  const getContext = useCallback((): ToastsContextType => ({
+  const context = useMemo<ToastsContextType>(() => ({
     toasts,
     add,
     dismiss,
   }), [toasts, add, dismiss]);
 
   return (
-    <ToastsContext { ...rest } value={getContext()} />
+    <ToastsContext value={context}>
+      <Provider { ...rest } />
+    </ToastsContext>
   );
 };
 
 ToastsControl.displayName = 'ToastsControl';
+
+export {
+  type ToastObject,
+  type ToastObjectAction,
+  type ToastsContextType,
+  ToastsContext,
+  useToasts,
+} from './context';
 
 export default ToastsControl;

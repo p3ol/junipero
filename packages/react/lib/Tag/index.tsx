@@ -1,56 +1,59 @@
-import {
-  type ElementType,
-  type MouseEvent,
-  useImperativeHandle,
-  useRef,
-} from 'react';
+import type { ComponentPropsWithRef, MouseEvent } from 'react';
 import { classNames } from '@junipero/core';
+import { Slot } from '@radix-ui/react-slot';
 
-import type {
-  JuniperoRef,
-  SpecialComponentPropsWithRef,
-} from '../types';
-import { Remove } from '../icons';
+import { X } from '../icons';
 
-export declare interface TagRef extends JuniperoRef {}
-
-export declare interface TagProps
-  extends SpecialComponentPropsWithRef<any, TagRef> {
-  tag?: ElementType;
-  onDelete?: () => void;
+export declare interface TagProps extends ComponentPropsWithRef<'span'> {
+  asChild?: boolean;
+  removeLabel?: string;
+  onRemove?(e: MouseEvent<HTMLButtonElement>): void;
 }
 
 const Tag = ({
-  ref,
-  className,
+  asChild,
   children,
-  onDelete,
-  tag: Comp = 'span',
+  className,
+  removeLabel,
+  onRemove,
   ...rest
 }: TagProps) => {
-  const innerRef = useRef<HTMLElement>(null);
+  const Comp = asChild ? Slot : 'span';
 
-  useImperativeHandle(ref, () => ({
-    isJunipero: true,
-    innerRef,
-  }));
-
-  const onDelete_ = (e: MouseEvent) => {
+  const onRemove_ = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    onDelete?.();
+    onRemove?.(e);
   };
-
-  const content = onDelete ? <span>{ children }</span> : children;
 
   return (
     <Comp
+      data-slot="tag"
+      data-removable={onRemove ? '' : undefined}
       { ...rest }
-      ref={innerRef}
-      className={classNames('junipero', 'tag', className)}
+      className={classNames(
+        'inline-flex h-6 shrink-0 items-center gap-1 rounded-md border',
+        'border-border bg-secondary text-small text-secondary-foreground',
+        'whitespace-nowrap',
+        onRemove ? 'pr-1.5 pl-2.5' : 'px-2.5',
+        className,
+      )}
     >
-      { content }
-      { onDelete && (
-        <Remove onClick={onDelete_} />
+      { onRemove ? <span>{ children }</span> : children }
+      { onRemove && (
+        <button
+          type="button"
+          data-slot="tag-remove"
+          aria-label={removeLabel ??
+            (typeof children === 'string' ? `Remove ${children}` : 'Remove')}
+          className={classNames(
+            'inline-flex size-4 cursor-pointer items-center justify-center',
+            'rounded-sm text-muted-foreground outline-none',
+            'hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',
+          )}
+          onClick={onRemove_}
+        >
+          <X size={12} />
+        </button>
       ) }
     </Comp>
   );

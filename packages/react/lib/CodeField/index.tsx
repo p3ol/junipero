@@ -1,276 +1,223 @@
 import {
-  type RefObject,
-  type ClipboardEvent,
-  type FocusEvent,
   type ChangeEvent,
-  useReducer,
-  useEffect,
-  useMemo,
+  type ClipboardEvent,
+  type ComponentPropsWithRef,
+  type FocusEvent,
+  type KeyboardEvent,
+  Fragment,
   useRef,
-  useImperativeHandle,
+  useState,
 } from 'react';
-import { classNames, mockState } from '@junipero/core';
+import { classNames } from '@junipero/core';
+import { useMergedRefs } from '@junipero/hooks';
 
-import type {
-  FieldContent,
-  JuniperoRef,
-  SpecialComponentPropsWithRef,
-} from '../types';
-import { useFieldControl } from '../hooks';
-
-export declare interface CodeFieldRef extends JuniperoRef {
-  dirty: boolean;
-  valid: boolean;
-  value: string;
-  focus(index: number): void;
-  blur(index: number): void;
-  reset(): void;
-  innerRef: RefObject<HTMLDivElement>;
-  inputsRef: RefObject<HTMLInputElement[]>;
-  inputRef: RefObject<HTMLInputElement>;
-}
+import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
 
 export declare interface CodeFieldProps extends Omit<
-  SpecialComponentPropsWithRef<'div', CodeFieldRef>,
-  'onChange' | 'onFocus' | 'onBlur'
-> {
+  ComponentPropsWithRef<'div'>,
+  'defaultValue' | 'onBlur' | 'onChange' | 'onFocus' | 'onPaste'
+>, FieldStateProps<string> {
   autoFocus?: boolean;
-  disabled?: boolean;
-  id?: string;
+  length?: number;
   name?: string;
-  required?: boolean;
-  size?: number;
-  valid?: boolean;
-  value?: string;
-  onValidate?(
-    value: string,
-    { dirty, required }: { dirty?: boolean; required?: boolean }
-  ): boolean;
-  onChange?(field: FieldContent<string>): void;
-  onPaste?(e: ClipboardEvent): void;
-  onFocus?(e: FocusEvent<HTMLInputElement>): void;
+  separator?: boolean | number;
   onBlur?(e: FocusEvent<HTMLInputElement>): void;
-}
-
-export declare interface CodeFieldState {
-  values: string[];
-  valid: boolean;
-  dirty: boolean;
-  active: number;
+  onFocus?(e: FocusEvent<HTMLInputElement>): void;
+  onPaste?(e: ClipboardEvent<HTMLInputElement>): void;
 }
 
 const CodeField = ({
-  ref,
+  autoFocus,
   className,
+  defaultValue = '',
+  disabled,
   id,
+  invalid,
+  length = 6,
   name,
-  value,
-  valid,
-  autoFocus = false,
-  disabled = false,
-  required = false,
-  size = 6,
-  onChange,
-  onPaste,
-  onFocus,
+  ref,
+  required,
+  separator,
+  value: valueProp,
   onBlur,
-  onValidate = (val, { required } = {}) => !!val || !required,
+  onFocus,
+  onPaste,
+  onValidate,
+  onValueChange,
   ...rest
 }: CodeFieldProps) => {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const inputsRef = useRef<HTMLInputElement[]>([]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRefs(ref, rootRef);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { update: updateControl } = useFieldControl();
-  const [state, dispatch] = useReducer(mockState<CodeFieldState>, {
-    valid: valid ?? false,
-    values: value?.split('').slice(0, size) || [],
-    dirty: false,
-    active: autoFocus ? 0 : -1,
-  });
+  const cellsRef = useRef<HTMLInputElement[]>([]);
+  const field = useFieldState<string>({
+    defaultValue,
+    disabled,
+    id,
+    invalid,
+    required,
+    value: valueProp,
+    onValidate,
+    onValueChange,
+  }, inputRef);
+  const value = field.value ?? '';
+  const [localCells, setLocalCells] = useState<string[]>([]);
+  const cells = localCells.join('') === value
+    ? localCells
+    : value.split('').slice(0, length);
+  const separatorIndex = separator === true
+    ? Math.floor(length / 2)
+    : separator || -1;
 
-  useImperativeHandle(ref, () => ({
-    value: state.values?.join(''),
-    dirty: state.dirty,
-    valid: state.valid,
-    focus,
-    blur,
-    reset,
-    innerRef,
-    inputsRef,
-    inputRef,
-    isJunipero: true,
-  }));
+  const focusCell = (index: number) => {
+    cellsRef.current[Math.max(0, Math.min(length - 1, index))]?.focus();
+  };
 
-  useEffect(() => {
-    if (value) {
-      state.values = value.split('').slice(0, size);
-      state.valid = onValidate(value, { dirty: state.dirty, required });
-      dispatch({ values: state.values, valid: state.valid });
-      updateControl?.({ valid: state.valid, dirty: state.dirty });
+  const fill = (index: number, text: string) => {
+    const next = Array.from({ length }, (_, i) => cells[i] ?? '');
+    const chars = text.split('');
+
+    if (!chars.length) {
+      next[index] = '';
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps,@eslint-react/exhaustive-deps
-  }, [value]);
 
-  useEffect(() => {
-    dispatch({ valid: valid ?? false });
-    updateControl?.({ valid: state.valid });
-  // eslint-disable-next-line react-hooks/exhaustive-deps,@eslint-react/exhaustive-deps
-  }, [valid]);
-
-  const focus = (index: number = 0) => {
-    inputsRef.current[index]?.focus();
-  };
-
-  const blur = (index: number) => {
-    inputsRef.current[index]?.blur();
-  };
-
-  const reset = () => {
-    dispatch({
-      dirty: false,
-      values: value?.split('').slice(0, size) || [],
-      valid: valid ?? false,
+    chars.forEach((char, i) => {
+      if (index + i < length) {
+        next[index + i] = char;
+      }
     });
-    updateControl?.({ dirty: false, valid: valid ?? false });
+
+    setLocalCells(next);
+    field.setValue(next.join(''));
+
+    return chars.length;
   };
 
   const onChange_ = (index: number, e: ChangeEvent<HTMLInputElement>) => {
-    if (disabled) {
+    if (field.disabled) {
       return;
     }
 
-    state.values[index] = e?.target?.value || '';
-    state.valid = onValidate?.(state.values.join(''),
-      { dirty: state.dirty, required }) || false;
-    dispatch({ values: state.values, dirty: true, valid: state.valid });
-    onChange?.({ value: state.values.join(''), valid: state.valid });
-    updateControl?.({ dirty: true, valid: state.valid });
+    const filled = fill(index, e.target.value);
 
-    if (state.values[index]) {
-      focus(index + 1);
+    if (filled) {
+      focusCell(index + filled);
     }
   };
 
-  const onKeyDown_ = (index: number, e: KeyboardEvent) => {
-    if (disabled) {
+  const onKeyDown_ = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
+    if (field.disabled) {
       return;
     }
-
-    const current = inputsRef.current?.[index];
-    const prev = inputsRef.current?.[index - 1];
-    const next = inputsRef.current?.[index + 1];
 
     switch (e.key) {
       case 'Backspace':
-        if (
-          current.selectionStart !== current.selectionEnd ||
-          current.selectionStart === 1 ||
-          index === 0
-        ) {
+        if (cells[index] || index === 0) {
           return;
         }
 
-        onChange_(
-          index - 1,
-          { target: { value: '' } } as ChangeEvent<HTMLInputElement>
-        );
-        prev?.focus();
+        e.preventDefault();
+        fill(index - 1, '');
+        focusCell(index - 1);
         break;
 
       case 'ArrowLeft':
-        if (current.selectionStart !== current.selectionEnd || index === 0) {
-          return;
-        }
-
-        prev.selectionStart = current.selectionStart;
-        prev.selectionEnd = current.selectionStart;
-        prev.focus();
+        e.preventDefault();
+        focusCell(index - 1);
         break;
 
       case 'ArrowRight':
-        if (
-          current.selectionStart !== current.selectionEnd ||
-          index === size - 1
-        ) {
-          return;
-        }
-
-        next.selectionStart = current.selectionStart;
-        next.selectionEnd = current.selectionStart;
-        next.focus();
+        e.preventDefault();
+        focusCell(index + 1);
         break;
     }
   };
 
-  const onPaste_ = (e: ClipboardEvent) => {
+  const onPaste_ = (index: number, e: ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
-    const value = e.clipboardData.getData('text/plain');
 
-    state.values = value.split('').slice(0, size);
-    state.valid = onValidate(value, { dirty: state.dirty, required });
-    dispatch({ values: state.values, valid: state.valid });
-    focus(Math.min(size - 1, state.values.length));
-    onChange?.({ value: state.values.join(''), valid: state.valid });
+    if (field.disabled) {
+      return;
+    }
+
+    const text = e.clipboardData.getData('text/plain').replace(/\s/g, '');
+    const start = text.length >= length ? 0 : index;
+    const filled = fill(start, text.slice(0, length - start));
+
+    focusCell(start + filled);
     onPaste?.(e);
   };
 
-  const onFocus_ = (index: number, e: FocusEvent<HTMLInputElement>) => {
-    dispatch({ active: index });
-    updateControl?.({ focused: true });
+  const onFocus_ = (e: FocusEvent<HTMLInputElement>) => {
+    e.target.select();
+    field.setFocused(true);
     onFocus?.(e);
   };
 
-  const onBlur_ = (_: number, e: FocusEvent<HTMLInputElement>) => {
-    dispatch({ active: -1 });
-    updateControl?.({ focused: false });
+  const onBlur_ = (e: FocusEvent<HTMLInputElement>) => {
+    if (!rootRef.current?.contains(e.relatedTarget as Node)) {
+      field.setFocused(false);
+    }
+
     onBlur?.(e);
   };
 
-  const isEmpty = () =>
-    state.values?.length > 0;
-
-  const inputs = useMemo(() => (
-    Array.from({ length: size })
-  ), [size]);
-
   return (
     <div
+      role="group"
+      data-slot="code-field"
+      data-invalid={field.controlProps['data-invalid']}
+      data-disabled={field.controlProps['data-disabled']}
       { ...rest }
-      className={classNames(
-        'junipero',
-        'code-field',
-        state.dirty ? 'dirty' : 'pristine',
-        !state.valid && state.dirty ? 'invalid' : 'valid',
-        { empty: isEmpty(), focused: state.active !== -1, disabled },
-        className
-      )}
-      ref={innerRef}
+      ref={mergedRef}
+      className={classNames('flex items-center gap-2', className)}
     >
-      { inputs.map((_, index) => (
-        <input
-          ref={ref => { inputsRef.current[index] = ref; }}
-          disabled={disabled}
-          size={1}
-          maxLength={1}
-          autoFocus={index === 0 && autoFocus}
-          type="tel"
-          className={classNames({ active: index === state.active })}
-          key={index}
-          value={state.values[index] || ''}
-          required={required}
-          onChange={onChange_.bind(null, index)}
-          onKeyDown={onKeyDown_.bind(null, index)}
-          onFocus={onFocus_.bind(null, index)}
-          onBlur={onBlur_.bind(null, index)}
-          onPaste={onPaste_}
-        />
+      { Array.from({ length }).map((_, index) => (
+        <Fragment key={index}>
+          { index === separatorIndex && (
+            <div
+              aria-hidden="true"
+              data-slot="code-field-separator"
+              className="h-0.5 w-2 shrink-0 rounded-full bg-muted-foreground"
+            />
+          ) }
+          <input
+            { ...field.controlProps }
+            id={index === 0 ? field.controlProps.id : undefined}
+            ref={el => { cellsRef.current[index] = el; }}
+            data-slot="code-field-cell"
+            data-filled={cells[index] ? '' : undefined}
+            type="text"
+            inputMode="numeric"
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+            autoFocus={index === 0 && autoFocus}
+            maxLength={1}
+            value={cells[index] ?? ''}
+            className={classNames(
+              'h-11 w-10 shrink-0 rounded-md border border-input',
+              'bg-background bg-clip-padding text-center font-mono text-xl',
+              'tracking-[-0.2px] text-foreground caret-foreground',
+              'outline-none transition-colors',
+              'focus:outline-2 focus:-outline-offset-1 focus:outline-ring',
+              'aria-[invalid=true]:outline-danger',
+              'data-[invalid]:border-danger',
+              'disabled:cursor-not-allowed disabled:border-border',
+              'disabled:bg-muted disabled:opacity-50',
+            )}
+            onChange={onChange_.bind(null, index)}
+            onKeyDown={onKeyDown_.bind(null, index)}
+            onPaste={onPaste_.bind(null, index)}
+            onFocus={onFocus_}
+            onBlur={onBlur_}
+          />
+        </Fragment>
       )) }
       <input
         ref={inputRef}
         type="hidden"
         name={name}
-        id={id}
-        value={state.values?.join?.('') || ''}
+        value={value}
+        disabled={field.disabled}
       />
     </div>
   );

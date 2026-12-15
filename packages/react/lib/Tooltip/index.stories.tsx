@@ -1,69 +1,71 @@
-import { type MouseEvent, useRef, useState } from 'react';
 import { action } from 'storybook/actions';
 
-import { slideInDownMenu } from '../../../transitions/lib';
-import Tooltip, { type TooltipRef } from './index';
+import { Info } from '../icons';
+import Button from '../Button';
+import IconButton from '../IconButton';
+import * as Tooltip from '.';
 
 export default { title: 'react/Tooltip' };
 
 export const Basic = () => (
-  <Tooltip text="Text" onToggle={action('toggle')}>
-    Hover me
-  </Tooltip>
+  <Tooltip.Provider>
+    <div className="flex gap-4 p-16">
+      <Tooltip.Root onOpenChange={action('openChange')}>
+        <Tooltip.Trigger asChild>
+          <Button variant="outline">Top</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content>Copy link</Tooltip.Content>
+      </Tooltip.Root>
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <Button variant="outline">Bottom</Button>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="bottom">Copy link</Tooltip.Content>
+      </Tooltip.Root>
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <IconButton variant="ghost" aria-label="Info">
+            <Info />
+          </IconButton>
+        </Tooltip.Trigger>
+        <Tooltip.Content side="right">More info</Tooltip.Content>
+      </Tooltip.Root>
+    </div>
+  </Tooltip.Provider>
+);
+
+export const Simple = () => (
+  <div className="p-16">
+    <Tooltip.Simple text="Text" onOpenChange={action('openChange')}>
+      Hover me
+    </Tooltip.Simple>
+  </div>
 );
 
 export const Click = () => (
-  <Tooltip text="Text" onToggle={action('toggle')} trigger="click">
-    Click me
-  </Tooltip>
-);
-
-export const Animated = () => (
-  <Tooltip text="Text" animate={slideInDownMenu} onToggle={action('toggle')}>
-    Hover me
-  </Tooltip>
-);
-
-export const AnimatedButStillInDom = () => (
-  <Tooltip
-    text="Text"
-    animate={slideInDownMenu}
-    onToggle={action('toggle')}
-    apparition="css"
-  >
-    Hover me
-  </Tooltip>
-);
-
-export const ManuallyUpdate = () => {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const tooltipRef = useRef<TooltipRef>(null);
-
-  const handleMouseMove = (e: MouseEvent) => {
-    setPos({ x: e.pageX, y: e.pageY });
-    tooltipRef.current.update();
-  };
-
-  return (
-    <div
-      style={{ width: 800, height: 800 }}
-      onMouseMove={handleMouseMove}
+  <div className="p-16">
+    <Tooltip.Simple
+      text="Text"
+      trigger="click"
+      onOpenChange={action('openChange')}
     >
-      <Tooltip
-        ref={tooltipRef}
-        text="Text"
-        opened={true}
-      >
-        <svg
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: '100%',
-            background: 'red',
-          }}
-          transform={`translate(${pos.x}, ${pos.y})`}
-        />
-      </Tooltip>
-    </div>
-  );
-};
+      Click me
+    </Tooltip.Simple>
+  </div>
+);
+
+export const AlwaysOpen = () => (
+  <div className="p-16">
+    <Tooltip.Simple text="Text" trigger="manual" open>
+      <Button variant="outline">Anchor</Button>
+    </Tooltip.Simple>
+  </div>
+);
+
+export const Disabled = () => (
+  <div className="p-16">
+    <Tooltip.Simple text="Never visible" disabled>
+      <Button variant="outline">Hover me</Button>
+    </Tooltip.Simple>
+  </div>
+);

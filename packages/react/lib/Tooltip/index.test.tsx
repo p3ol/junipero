@@ -1,57 +1,183 @@
-import { render, fireEvent, act } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 
-import { slideInDownMenu } from '../../../transitions/lib';
-import Tooltip from '.';
+import * as Tooltip from '.';
 
 describe('<Tooltip />', () => {
-  it('should render', () => {
-    const { container, unmount } = render(
-      <Tooltip text="Bar"><span>Foo</span></Tooltip>
+  it('should render', async () => {
+    const user = userEvent.setup();
+    const { baseElement, unmount } = render(
+      <Tooltip.Provider delayDuration={0}>
+        <Tooltip.Root>
+          <Tooltip.Trigger>Foo</Tooltip.Trigger>
+          <Tooltip.Content>Bar</Tooltip.Content>
+        </Tooltip.Root>
+      </Tooltip.Provider>
     );
-
-    expect(container).toMatchSnapshot();
-    fireEvent.mouseEnter(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
-    fireEvent.mouseLeave(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
-
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.hover(screen.getByText('Foo'));
+    expect((await screen.findByRole('tooltip')).textContent).toBe('Bar');
+    expect(baseElement).toMatchSnapshot();
+    await user.unhover(screen.getByText('Foo'));
+    await user.pointer({
+      target: document.body,
+      coords: { clientX: 100, clientY: 100 },
+    });
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
     unmount();
   });
 
-  it('should also render tooltip when using click as trigger', () => {
-    const { container, unmount } = render(
-      <Tooltip text="Bar" trigger="click">Foo</Tooltip>
+  it('should work without an explicit provider', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Tooltip.Root delayDuration={0}>
+        <Tooltip.Trigger>Foo</Tooltip.Trigger>
+        <Tooltip.Content>Bar</Tooltip.Content>
+      </Tooltip.Root>
     );
+    await user.hover(screen.getByText('Foo'));
+    expect(await screen.findByRole('tooltip')).toBeTruthy();
+    expect(screen.getByText('Foo').getAttribute('aria-describedby'))
+      .toBe(screen.getByRole('tooltip').id);
+    unmount();
+  });
 
-    expect(container).toMatchSnapshot();
-    fireEvent.click(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
-    fireEvent.click(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
+  it('should open on focus and close on escape', async () => {
+    const user = userEvent.setup();
+    const onOpenChange = vi.fn();
+    const { unmount } = render(
+      <Tooltip.Root onOpenChange={onOpenChange}>
+        <Tooltip.Trigger>Foo</Tooltip.Trigger>
+        <Tooltip.Content>Bar</Tooltip.Content>
+      </Tooltip.Root>
+    );
+    await user.tab();
+    expect(screen.getByRole('tooltip')).toBeTruthy();
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    unmount();
+  });
 
+  it('should render an arrow by default', () => {
+    const { rerender, unmount } = render(
+      <Tooltip.Root open={true}>
+        <Tooltip.Trigger>Foo</Tooltip.Trigger>
+        <Tooltip.Content>Bar</Tooltip.Content>
+      </Tooltip.Root>
+    );
+    expect(document.querySelector('[data-slot="tooltip-arrow"]'))
+      .toBeTruthy();
+    rerender(
+      <Tooltip.Root open={true}>
+        <Tooltip.Trigger>Foo</Tooltip.Trigger>
+        <Tooltip.Content arrow={false}>Bar</Tooltip.Content>
+      </Tooltip.Root>
+    );
+    expect(document.querySelector('[data-slot="tooltip-arrow"]')).toBeNull();
+    unmount();
+  });
+});
+
+describe('<Tooltip.Simple />', () => {
+  it('should render', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Tooltip.Simple text="Bar" delayDuration={0}>
+        <span>Foo</span>
+      </Tooltip.Simple>
+    );
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.hover(screen.getByText('Foo'));
+    expect((await screen.findByRole('tooltip')).textContent).toBe('Bar');
+    await user.unhover(screen.getByText('Foo'));
+    await user.pointer({
+      target: document.body,
+      coords: { clientX: 100, clientY: 100 },
+    });
+    await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
+    unmount();
+  });
+
+  it('should wrap text children inside a span', () => {
+    const { container, unmount } = render(
+      <Tooltip.Simple text="Bar">Foo</Tooltip.Simple>
+    );
+    expect(container.querySelector('span[data-slot="tooltip-trigger"]')
+      ?.textContent).toBe('Foo');
+    unmount();
+  });
+
+  it('should also render tooltip when using click as trigger', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Tooltip.Simple text="Bar" trigger="click" delayDuration={0}>
+        Foo
+      </Tooltip.Simple>
+    );
+    await user.hover(screen.getByText('Foo'));
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.click(screen.getByText('Foo'));
+    expect(screen.getByRole('tooltip')).toBeTruthy();
+    await user.hover(document.body);
+    expect(screen.getByRole('tooltip')).toBeTruthy();
+    await user.click(screen.getByText('Foo'));
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.click(screen.getByText('Foo'));
+    expect(screen.getByRole('tooltip')).toBeTruthy();
+    await user.click(document.body);
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    unmount();
+  });
+
+  it('should only open when controlled if trigger is manual', async () => {
+    const user = userEvent.setup();
+    const { rerender, unmount } = render(
+      <Tooltip.Simple text="Bar" trigger="manual" delayDuration={0}>
+        <button>Foo</button>
+      </Tooltip.Simple>
+    );
+    await user.hover(screen.getByText('Foo'));
+    await user.click(screen.getByText('Foo'));
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    rerender(
+      <Tooltip.Simple text="Bar" trigger="manual" open={true}>
+        <button>Foo</button>
+      </Tooltip.Simple>
+    );
+    expect(screen.getByRole('tooltip')).toBeTruthy();
     unmount();
   });
 
   it('should automatically close tooltip when disabled prop changes', () => {
-    const { container, rerender, unmount } = render(
-      <Tooltip text="Bar">Foo</Tooltip>
+    const { rerender, unmount } = render(
+      <Tooltip.Simple text="Bar" defaultOpen={true}>Foo</Tooltip.Simple>
     );
-    fireEvent.mouseEnter(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
-    rerender(<Tooltip disabled text="Bar">Foo</Tooltip>);
-    expect(container).toMatchSnapshot();
+    expect(screen.getByRole('tooltip')).toBeTruthy();
+    rerender(
+      <Tooltip.Simple text="Bar" defaultOpen={true} disabled>
+        Foo
+      </Tooltip.Simple>
+    );
+    expect(screen.queryByRole('tooltip')).toBeNull();
     unmount();
   });
 
-  it('shouldn\'t open tooltip if disabled', () => {
-    const { container, unmount } = render(
-      <Tooltip text="Bar" disabled>
-        Foo
-      </Tooltip>
+  it('shouldn\'t open tooltip if disabled', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Tooltip.Simple text="Bar" disabled delayDuration={0}>
+        <button>Foo</button>
+      </Tooltip.Simple>
     );
-    fireEvent.mouseEnter(container.querySelector('span'));
-    expect(container).toMatchSnapshot();
+    await user.hover(screen.getByText('Foo'));
+    await user.tab();
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(screen.queryByRole('tooltip')).toBeNull();
     unmount();
   });
 
@@ -59,56 +185,36 @@ describe('<Tooltip />', () => {
     const { container: target, unmount: unmountContainer } = render(
       <div className="test-container" />
     );
-
-    const { container, unmount } = render(
-      <Tooltip text="Bar" container=".test-container">Foo</Tooltip>
+    const { unmount } = render(
+      <Tooltip.Simple text="Bar" container=".test-container" open={true}>
+        Foo
+      </Tooltip.Simple>
     );
-    fireEvent.mouseEnter(container.querySelector('span'));
-    expect(target).toMatchSnapshot();
+    expect(target.querySelector('.test-container [role="tooltip"]'))
+      .toBeTruthy();
+    unmount();
     unmountContainer();
+  });
+
+  it('should keep tooltip in dom with forceMount', () => {
+    const { unmount } = render(
+      <Tooltip.Simple text="Bar" forceMount>Foo</Tooltip.Simple>
+    );
+    expect(document.querySelector('[data-slot="tooltip-content"]')
+      ?.getAttribute('data-state')).toBe('closed');
     unmount();
   });
 
-  it('should allow to animate tooltip', () => {
-    vi.useFakeTimers();
-    const { container, unmount } = render(
-      <Tooltip text="Bar" animate={slideInDownMenu}>
-        Foo
-      </Tooltip>
+  it('should open without delay by default', async () => {
+    const user = userEvent.setup();
+    const { getByText, unmount } = render(
+      <Tooltip.Simple text="Copy link">
+        <button>Copy</button>
+      </Tooltip.Simple>
     );
-
-    expect(container).toMatchSnapshot('Enter: Tooltip not in dom');
-    fireEvent.mouseEnter(container.querySelector('span'));
-    act(() => { vi.advanceTimersByTime(100); });
-    expect(container).toMatchSnapshot('Enter: Tooltip in dom');
-
-    fireEvent.mouseLeave(container.querySelector('span'));
-    expect(container).toMatchSnapshot('Exit: Tooltip in dom');
-    act(() => { vi.advanceTimersByTime(100); });
-    expect(container).toMatchSnapshot('Exit: Tooltip not in dom');
-
-    vi.useRealTimers();
-    unmount();
-  });
-
-  it('should keep animated tooltip in dom if apparition is css', () => {
-    vi.useFakeTimers();
-    const { container, unmount } = render(
-      <Tooltip text="Bar" animate={slideInDownMenu} apparition="css">
-        Foo
-      </Tooltip>
-    );
-
-    expect(container).toMatchSnapshot('Enter: Tooltip already in dom');
-    fireEvent.mouseEnter(container.querySelector('span'));
-    act(() => { vi.advanceTimersByTime(100); });
-    expect(container).toMatchSnapshot('Enter: Tooltip still in dom');
-
-    fireEvent.mouseLeave(container.querySelector('span'));
-    act(() => { vi.advanceTimersByTime(100); });
-    expect(container).toMatchSnapshot('Exit: Tooltip still in dom');
-
-    vi.useRealTimers();
+    await user.hover(getByText('Copy'));
+    expect(document.querySelector('[data-slot=tooltip-content]'))
+      .not.toBeNull();
     unmount();
   });
 });

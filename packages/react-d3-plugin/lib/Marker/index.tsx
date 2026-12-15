@@ -1,35 +1,17 @@
 import {
-  type RefObject,
+  type ComponentPropsWithRef,
   type ReactNode,
-  useEffect,
   useImperativeHandle,
   useMemo,
   useRef,
 } from 'react';
-import {
-  type TooltipProps,
-  type TooltipRef,
-  type JuniperoRef,
-  type SpecialComponentPropsWithRef,
-  Tooltip,
-  classNames,
-  startOfDay,
-} from '@junipero/react';
+import { classNames, startOfDay } from '@junipero/core';
 import * as d3 from 'd3';
 
 import { useChart } from '../hooks';
+import ChartTooltip, { type ChartTooltipProps } from '../Tooltip';
 
-export declare interface MarkerRef extends JuniperoRef {
-  position: number | Date;
-  xIndex: number;
-  x: number;
-  y: number;
-  innerRef: RefObject<SVGGElement>;
-  tooltipRef: RefObject<TooltipRef>;
-}
-
-export declare interface MarkerProps
-  extends SpecialComponentPropsWithRef<'g', MarkerRef> {
+export declare interface MarkerProps extends ComponentPropsWithRef<'g'> {
   series?: (number | Date)[][] | (number | Date)[];
   xAxisIndex?: number;
   yAxisIndexes?: number[];
@@ -37,12 +19,13 @@ export declare interface MarkerProps
     position: number | Date;
     xIndex: number;
   }): ReactNode;
-  tooltipProps?: TooltipProps;
+  tooltipProps?: Omit<ChartTooltipProps, 'anchor'>;
   lineCapShift?: number;
 }
 
 const Marker = ({
   ref,
+  className,
   series,
   yAxisIndexes,
   tooltip,
@@ -52,7 +35,6 @@ const Marker = ({
   ...rest
 }: MarkerProps) => {
   const innerRef = useRef<SVGGElement>(null);
-  const tooltipRef = useRef<TooltipRef>(null);
   const {
     axis,
     cursor,
@@ -61,6 +43,8 @@ const Marker = ({
     paddingTop,
     paddingLeft,
   } = useChart();
+
+  useImperativeHandle(ref, () => innerRef.current);
 
   const {
     position,
@@ -91,7 +75,7 @@ const Marker = ({
         axis[i]?.domain?.((s as (number | Date)[])[xIndex]) as number
       )).flat()
       : (yAxisIndexes || [1]).map(i =>
-        axis[i]?.domain?.(axis[i]?.data?.[xIndex] as number))as number[]
+        axis[i]?.domain?.(axis[i]?.data?.[xIndex] as number)) as number[]
     ));
 
     return {
@@ -102,52 +86,37 @@ const Marker = ({
     };
   }, [yAxisIndexes, xAxisIndex, series, cursor, axis]);
 
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    tooltipRef,
-    position,
-    xIndex,
-    x,
-    y,
-    isJunipero: true,
-  }));
-
-  useEffect(() => {
-    tooltipRef.current?.update?.();
-  }, [x]);
-
   if (!cursor) {
     return null;
   }
 
-  const markerContent = (
-    <g
-      { ...rest }
-      ref={innerRef}
-      className="junipero marker"
-      transform={`translate(${x - paddingLeft - lineCapShift}, ${y})`}
-    >
-      <line
-        x={0}
-        y={0}
-        x1={0}
-        y1={height - y - paddingBottom - paddingTop}
-      />
-    </g>
+  return (
+    <>
+      <g
+        data-slot="chart-marker"
+        { ...rest }
+        ref={innerRef}
+        className={classNames('pointer-events-none', className)}
+        transform={`translate(${x - paddingLeft - lineCapShift}, ${y})`}
+      >
+        <line
+          data-slot="chart-marker-line"
+          x1={0}
+          y1={0}
+          x2={0}
+          y2={height - y - paddingBottom - paddingTop}
+          stroke="currentColor"
+          strokeWidth={1}
+          strokeDasharray="4 4"
+        />
+      </g>
+      { tooltip && (
+        <ChartTooltip { ...tooltipProps } anchor={innerRef}>
+          { tooltip({ position, xIndex }) }
+        </ChartTooltip>
+      ) }
+    </>
   );
-
-  return tooltip ? (
-    <Tooltip
-      ref={tooltipRef}
-      text={tooltip({ position, xIndex })}
-      container={tooltipProps?.container || 'body'}
-      opened={true}
-      { ...tooltipProps }
-      className={classNames('chart-tooltip', tooltipProps?.className)}
-    >
-      { markerContent }
-    </Tooltip>
-  ) : markerContent;
 };
 
 Marker.displayName = 'Marker';

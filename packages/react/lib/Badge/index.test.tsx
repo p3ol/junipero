@@ -1,15 +1,26 @@
 import { createRef } from 'react';
 import { render } from '@testing-library/react';
 
-import Badge, { BadgeRef } from './index';
+import Badge from './index';
 
 describe('<Badge />', () => {
   it('should render', () => {
-    const ref = createRef<BadgeRef>();
-    const { unmount, container } = render(<Badge ref={ref}>1</Badge>);
+    const ref = createRef<HTMLSpanElement>();
+    const { unmount, container } = render(<Badge ref={ref}>10</Badge>);
     expect(container).toMatchSnapshot();
-    expect(ref.current.isJunipero).toBe(true);
-    expect(ref.current.innerRef.current).toBe(container.firstChild);
+    expect(ref.current).toBe(container.firstChild);
+    unmount();
+  });
+
+  it('should render status variants', () => {
+    const { unmount, getByText } = render(
+      <>
+        <Badge variant="success">Active</Badge>
+        <Badge variant="danger">Ended</Badge>
+      </>
+    );
+    expect(getByText('Active').className).toContain('text-success');
+    expect(getByText('Ended').getAttribute('data-variant')).toBe('danger');
     unmount();
   });
 });

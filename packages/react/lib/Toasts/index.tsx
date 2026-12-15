@@ -1,77 +1,98 @@
-import {
-  type RefObject,
-  type ReactNode,
-  useImperativeHandle,
-  useRef,
-} from 'react';
-import { classNames, omit } from '@junipero/core';
+import { type ReactNode, useCallback, useEffect, useRef } from 'react';
 
-import type { JuniperoRef, SpecialComponentPropsWithRef } from '../types';
-import type { TransitionProps } from '../Transition';
-import { useToasts } from '../hooks';
-import Toast, { type ToastObject } from '../Toast';
+import type { ToastVariant } from '../Toast/context';
+import { type ToastObject, useToasts } from '../ToastsControl/context';
+import * as Toast from '../Toast';
 
-export declare interface ToastsRef extends JuniperoRef {
-  toasts: ToastObject[];
-  innerRef: RefObject<HTMLDivElement>;
+export declare interface ToastsProps extends Toast.ToastViewportProps {
+  icons?: Partial<Record<ToastVariant, ReactNode>>;
 }
 
-export declare interface ToastsProps
-  extends SpecialComponentPropsWithRef<'div', ToastsRef> {
-  animationTimeout?: number;
-  animateToast?(
-    toast: ReactNode,
-    opts: {
-      opened: boolean;
-      index: string | number
-    } & Partial<TransitionProps>,
-  ): ReactNode;
-}
+const ToastExit = ({ onExit }: { onExit: () => void }): null => {
+  useEffect(() => () => onExit(), [onExit]);
 
-const Toasts = ({
-  ref,
-  className,
-  animationTimeout,
-  animateToast,
-  ...rest
-}: ToastsProps) => {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const { toasts, dismiss } = useToasts();
+  return null;
+};
 
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    toasts,
-    isJunipero: true,
-  }));
+const ToastsItem = ({
+  icons,
+  index,
+  toast,
+}: {
+  icons?: ToastsProps['icons'];
+  index: string | number;
+  toast: ToastObject;
+}) => {
+  const { dismiss } = useToasts();
+  const closedRef = useRef(false);
+  const {
+    index: _index,
+    action,
+    content,
+    dismissible = true,
+    duration,
+    icon,
+    lifespan,
+    title,
+    variant = 'default',
+    onDismiss,
+    onOpenChange,
+    ...rest
+  } = toast;
+  const lifetime = duration ?? lifespan;
 
-  const onDismiss = (toast: ToastObject, index: number) => {
-    dismiss?.(toast);
-    toast?.onDismiss?.(index);
+  const onOpenChange_ = (open: boolean) => {
+    closedRef.current = !open;
+    onOpenChange?.(open);
   };
 
+  const onExit = useCallback(() => {
+    if (!closedRef.current) {
+      return;
+    }
+
+    dismiss(toast);
+    onDismiss?.(index);
+  }, [dismiss, toast, onDismiss, index]);
+
   return (
-    <div
+    <Toast.Root
       { ...rest }
-      ref={innerRef}
-      className={classNames('junipero', 'toasts', className)}
+      variant={variant}
+      duration={lifetime === 0 ? Infinity : lifetime}
+      onOpenChange={onOpenChange_}
     >
-      { toasts?.map((toast, index) => (
-        <Toast
-          key={toast.index ?? index}
-          { ...omit(toast, [
-            'content', 'lifespan', 'animate', 'animationTimeout',
-            'onDismiss',
-          ]) }
-          index={toast.index ?? index}
-          animate={toast.animate ?? animateToast}
-          animationTimeout={toast.animationTimeout ?? animationTimeout}
-          lifespan={toast.duration ?? toast.lifespan}
-          onDismiss={onDismiss.bind(null, toast, index)}
-        >
-          { toast.content }
-        </Toast>
+      { icon !== false && (
+        <Toast.Icon>{ icon ?? icons?.[variant] ?? icons?.default }</Toast.Icon>
+      ) }
+      { title && <Toast.Title>{ title }</Toast.Title> }
+      { content && <Toast.Description>{ content }</Toast.Description> }
+      { action && (
+        <Toast.Action altText={action.altText} onClick={action.onClick}>
+          { action.label }
+        </Toast.Action>
+      ) }
+      { dismissible && <Toast.Close /> }
+      <ToastExit onExit={onExit} />
+    </Toast.Root>
+  );
+};
+
+const Toasts = ({ icons, ...rest }: ToastsProps) => {
+  const { toasts } = useToasts();
+
+  return (
+    <>
+      { toasts.map((toast, i) => (
+        <ToastsItem
+          key={toast.index ?? i}
+          index={toast.index ?? i}
+          toast={toast}
+          icons={icons}
+        />
       )) }
-    </div>
+      <Toast.Viewport data-slot="toasts" { ...rest } />
+    </>
   );
 };
 

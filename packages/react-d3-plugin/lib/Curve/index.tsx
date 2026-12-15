@@ -1,40 +1,34 @@
-import {
-  type RefObject,
-  useImperativeHandle,
-  useRef,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import {
-  type JuniperoRef,
-  type SpecialComponentPropsWithRef,
-  classNames,
-  startOfDay,
-} from '@junipero/react';
+import { type ComponentPropsWithRef, useMemo } from 'react';
+import { classNames, startOfDay } from '@junipero/core';
 import * as d3 from 'd3';
 
 import { useChart } from '../hooks';
+import { FillPattern, hasPattern, usePatternId } from '../patterns';
+import { getSerieColorClassName } from '../utils';
 
-export declare interface CurveRef extends JuniperoRef {
-  innerRef: RefObject<SVGGElement>;
-  defsRef: RefObject<SVGDefsElement>;
-  lineRef: RefObject<SVGPathElement>;
-  areaRef: RefObject<SVGPathElement>;
-}
+export declare type CurveStrokeStyle = 'solid' | 'dashed' | 'dotted';
 
-export declare interface CurveProps
-  extends SpecialComponentPropsWithRef<'g', CurveRef> {
+export declare type CurveFillStyle =
+  | 'gradient'
+  | 'solid'
+  | 'hatched'
+  | 'dotted'
+  | 'none';
+
+export declare interface CurveProps extends ComponentPropsWithRef<'g'> {
   serie?: (number | Date)[];
   type?: 'line' | 'area';
   curve?: d3.CurveFactory;
   xAxisIndex: number;
   yAxisIndex: number;
   lineCapShift?: number;
+  strokeStyle?: CurveStrokeStyle;
+  strokeWidth?: number;
+  fillStyle?: CurveFillStyle;
+  serieIndex?: number;
 }
 
 const Curve = ({
-  ref,
   serie,
   className,
   type = 'line',
@@ -42,44 +36,30 @@ const Curve = ({
   xAxisIndex,
   yAxisIndex,
   lineCapShift = 0,
+  strokeStyle = 'solid',
+  strokeWidth = 2,
+  fillStyle = 'gradient',
+  serieIndex = 0,
   ...rest
 }: CurveProps) => {
-  const innerRef = useRef<SVGGElement>(null);
-  const defsRef = useRef<SVGDefsElement>(null);
-  const lineRef = useRef<SVGPathElement>(null);
-  const areaRef = useRef<SVGPathElement>(null);
-  const [selected, setSelected] = useState(null);
+  const patternId = usePatternId();
   const {
     axis,
     width,
     height,
     paddingLeft,
     paddingRight,
+    paddingTop,
     paddingBottom,
     cursor,
   } = useChart();
+  const xAxis = axis?.[xAxisIndex];
+  const yAxis = axis?.[yAxisIndex];
+  const hasArea = type === 'area' && fillStyle !== 'none';
 
-  const xAxis = useMemo(() => (
-    axis[xAxisIndex]
-  ), [axis, xAxisIndex]);
-
-  const yAxis = useMemo(() => (
-    axis[yAxisIndex]
-  ), [axis, yAxisIndex]);
-
-  useImperativeHandle(ref, () => ({
-    innerRef,
-    defsRef,
-    lineRef,
-    areaRef,
-    isJunipero: true,
-  }));
-
-  useEffect(() => {
+  const selected = useMemo(() => {
     if (!xAxis?.range || !xAxis?.findSelectionIndex || !cursor) {
-      setSelected(null);
-
-      return;
+      return null;
     }
 
     const position = (
@@ -89,92 +69,55 @@ const Curve = ({
       position, (xAxis.data as (number | Date)[])
     );
 
-    setSelected([
-      xAxis?.data[selectionIndex],
+    return [
+      xAxis.data[selectionIndex],
       (serie || yAxis?.data || [])[selectionIndex],
-    ]);
+    ] as [number | Date, number];
   }, [cursor, xAxis, yAxis, serie]);
 
-  useEffect(() => {
+  const { line, area } = useMemo(() => {
     if (!xAxis || !yAxis) {
-      return;
+      return {};
     }
 
     const yData = xAxis.data.map((d, i) => [
       d,
       ((serie as [number, number]) || yAxis.data || [])[i],
-    ]);
-
+    ]) as [number | Date, number][];
     const isMonoData = yData.length === 1;
-    const compute = d3
-      .line()
-      .curve(curve).x((d, i) => isMonoData
-        ? Math
-          .min(width - paddingRight - paddingLeft, i * width) - lineCapShift
-        : xAxis.range(xAxis.scale === 'scaleTime'
-          ? startOfDay(d[0])
-          : d[0]
-        ) - paddingLeft - lineCapShift
-      ).y(d => yAxis.range(d[1]));
-    // Line
-    d3
-      .select(lineRef.current)
-      .datum(isMonoData ? [...yData, ...yData] : yData)
-      .attr('d', compute as any); // TODO: fix this
+    const data = isMonoData ? [...yData, ...yData] : yData;
+    const getX = (d: [number | Date, number], i: number) => isMonoData
+      ? Math.min(width - paddingRight - paddingLeft, i * width) -
+        lineCapShift
+      : (xAxis.range as d3.ScaleLinear<number, number>)(
+        xAxis.scale === 'scaleTime' ? startOfDay(d[0]) : d[0]
+      ) - paddingLeft - lineCapShift;
 
-    if (type === 'area') {
-      // Gradient
-      d3
-        .select(defsRef.current)
-        .append('linearGradient')
-        .attr('id', 'gradient')
-        .attr('x1', '0%')
-        .attr('y1', '0%')
-        .attr('x2', '0%')
-        .attr('y2', '100%')
-        .call(g => g
-          .append('stop')
-          .attr('offset', '0%')
-          .attr('stop-color', 'var(--main-color)')
-          .attr('stop-opacity', 0.4)
-        )
-        .call(g => g
-          .append('stop')
-          .attr('offset', '80%')
-          .attr('stop-color', 'var(--gradient-stop-color)')
-          .attr('stop-opacity', 0)
-        );
-      const compute2 = d3
-        .area()
+    return {
+      line: d3
+        .line<[number | Date, number]>()
         .curve(curve)
-        .x((d, i) => isMonoData
-          ? Math
-            .min(width - paddingRight - paddingLeft, i * width) - lineCapShift
-          : xAxis.range(xAxis.scale === 'scaleTime'
-            ? startOfDay(d[0])
-            : d[0]
-          ) - paddingLeft - lineCapShift
-        )
-        .y0(height - paddingBottom)
-        .y1(d => yAxis.range(d[1] ?? 0));
-      // Area
-      d3
-        .select(areaRef.current)
-        .datum(isMonoData ? [...yData, ...yData] : yData)
-        .attr('d', compute2 as any) // TODO: fix this
-        .style('fill', 'url(#gradient)');
-    }
+        .x(getX)
+        .y(d => yAxis.range(d[1] as any))(data),
+      area: hasArea
+        ? d3
+          .area<[number | Date, number]>()
+          .curve(curve)
+          .x(getX)
+          .y0(height - paddingTop - paddingBottom)
+          .y1(d => yAxis.range(d[1] ?? 0 as any))(data)
+        : null,
+    };
   }, [
     xAxis,
-    xAxis?.data,
     yAxis,
-    yAxis?.data,
     height,
     paddingLeft,
     paddingRight,
+    paddingTop,
     paddingBottom,
     width,
-    type,
+    hasArea,
     lineCapShift,
     serie,
     curve,
@@ -182,35 +125,76 @@ const Curve = ({
 
   return (
     <g
-      ref={innerRef}
-      className={classNames('junipero curve', className)}
+      data-slot="chart-curve"
+      data-type={type}
+      data-stroke-style={strokeStyle}
+      data-fill-style={type === 'area' ? fillStyle : undefined}
+      data-serie-index={serieIndex}
       { ...rest }
+      className={classNames(
+        'pointer-events-none',
+        getSerieColorClassName(serieIndex),
+        className,
+      )}
     >
-      <defs ref={defsRef} />
+      { hasArea && hasPattern(fillStyle) && (
+        <defs>
+          <FillPattern
+            id={patternId}
+            fillStyle={fillStyle}
+            opacity={0.5}
+          />
+        </defs>
+      ) }
       <g>
-        { type === 'area' && (
-          <path ref={areaRef} className="area" />
+        { hasArea && (
+          <path
+            data-slot="chart-curve-area"
+            d={area}
+            stroke="none"
+            fill={fillStyle === 'solid'
+              ? 'currentColor'
+              : `url(#${patternId})`}
+            fillOpacity={fillStyle === 'solid' ? 0.15 : undefined}
+          />
         ) }
 
-        <path ref={lineRef} className="line" />
+        <path
+          data-slot="chart-curve-line"
+          d={line}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeDasharray={{
+            dashed: `${strokeWidth * 3} ${strokeWidth * 2}`,
+            dotted: `0 ${strokeWidth * 2}`,
+          }[strokeStyle as string]}
+        />
       </g>
       { selected && (
         <g
-          className="dot"
+          data-slot="chart-curve-dot"
           transform={
             'translate(' +
               (
                 (xAxis?.range?.(xAxis.scale === 'scaleTime'
                   ? startOfDay(selected[0])
-                  : selected[0]
+                  : selected[0] as any
                 ) || 0) - paddingLeft - lineCapShift
               ) +
               ', ' +
-              (yAxis?.range?.(selected[1]) || 0) +
+              (yAxis?.range?.(selected[1] as any) || 0) +
             ')'
           }
         >
-          <circle r={8} />
+          <circle
+            r={strokeWidth + 3}
+            fill="currentColor"
+            strokeWidth={2}
+            className="stroke-background"
+          />
         </g>
       ) }
     </g>

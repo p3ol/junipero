@@ -4,14 +4,15 @@ import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 
 import { blur, reset } from '../../tests/utils';
-import Label from '../Label';
-import Abstract from '../Abstract';
-import FieldControl from '../FieldControl';
-import TextField, { type TextFieldRef } from '.';
+import { Search } from '../icons';
+import * as Field from '../Field';
+import * as TextField from '.';
 
-describe('<TextField />', () => {
+describe('<TextField.Root />', () => {
   it('should render', () => {
-    const { unmount, container } = render(<TextField placeholder="Name" />);
+    const { unmount, container } = render(
+      <TextField.Root placeholder="Name" />
+    );
     expect(container).toMatchSnapshot();
     unmount();
   });
@@ -19,65 +20,72 @@ describe('<TextField />', () => {
   it('should be invalid if validation fails', async () => {
     const user = userEvent.setup();
     const { unmount, container } = render(
-      <TextField
-        placeholder="Name"
-        onValidate={() => false}
-      />
+      <TextField.Root placeholder="Name" onValidate={() => false} />
     );
 
     const input = container.querySelector('input');
     await user.type(input, 'John');
     await blur(input);
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(container.firstElementChild.hasAttribute('data-invalid'))
+      .toBe(true);
     expect(container).toMatchSnapshot();
 
     unmount();
   });
+
   it('should return number if type is number', async () => {
-    const onChangeMock = vi.fn();
+    const onValueChange = vi.fn();
     const user = userEvent.setup();
     const { unmount, container } = render(
-      <TextField
-        type="number"
-        min={1}
-        onChange={onChangeMock}
-      />
+      <TextField.Root type="number" min={1} onValueChange={onValueChange} />
     );
 
     const input = container.querySelector('input');
     await user.type(input, '3');
     await blur(input);
 
-    expect(onChangeMock).toHaveBeenCalledWith(
-      expect.objectContaining({ value: 3 })
+    expect(onValueChange).toHaveBeenCalledWith(
+      3, expect.objectContaining({ valid: true, dirty: true })
     );
 
     unmount();
   });
 
-  it('should allow to be used with a FieldControl', async () => {
+  it('should allow to be used inside a Field', async () => {
     const user = userEvent.setup();
-    const { unmount, container } = render(
-      <FieldControl>
-        <Label htmlFor="name">Name</Label>
-        <TextField id="name" placeholder="Name" onValidate={() => false} />
-        <Abstract>Enter your name</Abstract>
-      </FieldControl>
+    const { unmount, container, getByText, queryByText } = render(
+      <Field.Root>
+        <Field.Label>Name</Field.Label>
+        <TextField.Root placeholder="Name" onValidate={() => false} />
+        <Field.Description>Enter your name</Field.Description>
+        <Field.Message>Name is invalid</Field.Message>
+      </Field.Root>
     );
 
     const input = container.querySelector('input');
+    expect(getByText('Name').getAttribute('for')).toBe(input.id);
+    expect(input.getAttribute('aria-describedby'))
+      .toContain(getByText('Enter your name').id);
+
     await user.type(input, 'John');
+    expect(queryByText('Name is invalid')).toBeNull();
     await blur(input);
 
+    expect(getByText('Name is invalid')).toBeTruthy();
+    expect(queryByText('Enter your name')).toBeNull();
     expect(container).toMatchSnapshot();
     unmount();
   });
 
-  it('should allow to reset the field', async () => {
+  it('should reset with its parent form', async () => {
     const user = userEvent.setup();
-    const ref = createRef<TextFieldRef>();
-    const onChange = vi.fn();
+    const form = createRef<HTMLFormElement>();
+    const onValueChange = vi.fn();
     const { unmount, container } = render(
-      <TextField ref={ref} value="John" onChange={onChange} />
+      <form ref={form}>
+        <TextField.Root defaultValue="John" onValueChange={onValueChange} />
+      </form>
     );
     const input = container.querySelector('input');
 
@@ -85,49 +93,57 @@ describe('<TextField />', () => {
     await user.type(input, 'Jane');
     await blur(input);
 
-    expect(container).toMatchSnapshot();
-    expect(onChange)
-      .toHaveBeenLastCalledWith(expect.objectContaining({ value: 'Jane' }));
+    expect(input.value).toBe('Jane');
+    expect(onValueChange)
+      .toHaveBeenLastCalledWith('Jane', expect.objectContaining({}));
 
-    await reset(ref.current);
-    expect(container).toMatchSnapshot();
+    await reset(form.current);
+    expect(input.value).toBe('John');
+    expect(input.hasAttribute('data-dirty')).toBe(false);
 
     unmount();
   });
 
   it('should not allow to change value when disabled', async () => {
     const user = userEvent.setup();
-    const onChange = vi.fn();
+    const onValueChange = vi.fn();
     const { unmount, container } = render(
-      <TextField onChange={onChange} disabled />
+      <TextField.Root onValueChange={onValueChange} disabled />
     );
     const input = container.querySelector('input');
     await user.type(input, 'Jane');
     await blur(input);
 
-    expect(onChange).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
     expect(container).toMatchSnapshot();
 
     unmount();
   });
 
-  it('should render a textarea if rows is set to > 1', () => {
-    const { unmount, container } = render(<TextField rows={2} />);
-    expect(container).toMatchSnapshot();
+  it('should be controllable', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    const { unmount, container, rerender } = render(
+      <TextField.Root value="foo" onValueChange={onValueChange} />
+    );
+    const input = container.querySelector('input');
+    await user.type(input, 'd');
+    expect(onValueChange).toHaveBeenCalledWith('food', expect.anything());
+    expect(input.value).toBe('foo');
+    rerender(<TextField.Root value="bar" onValueChange={onValueChange} />);
+    expect(input.value).toBe('bar');
     unmount();
   });
 
   it('should blur on scroll', async () => {
     const user = userEvent.setup();
-    const { unmount, container } = render(<TextField type="number" />);
+    const { unmount, container } = render(<TextField.Root type="number" />);
 
     const input = container.querySelector('input');
     await user.click(input);
-    expect(container).toMatchSnapshot('focused');
-    fireEvent.wheel(container.querySelector('.junipero.text-field input'), {
-      deltaY: 30,
-    });
-    expect(container).toMatchSnapshot('unfocused');
+    expect(document.activeElement).toBe(input);
+    fireEvent.wheel(input, { deltaY: 30 });
+    expect(document.activeElement).not.toBe(input);
     unmount();
   });
 
@@ -135,17 +151,43 @@ describe('<TextField />', () => {
     const user = userEvent.setup();
     const customWheel = vi.fn();
     const { unmount, container } = render(
-      <TextField type="number" onWheel={customWheel} />
+      <TextField.Root type="number" onWheel={customWheel} />
     );
 
     const input = container.querySelector('input');
     await user.click(input);
-    expect(container).toMatchSnapshot('focused');
-    fireEvent.wheel(container.querySelector('.junipero.text-field input'), {
-      deltaY: 30,
-    });
+    fireEvent.wheel(input, { deltaY: 30 });
     expect(customWheel).toHaveBeenCalled();
-    expect(container).toMatchSnapshot('always focused');
+    expect(document.activeElement).toBe(input);
+    unmount();
+  });
+
+  it('should render slots and focus the input when clicking them', () => {
+    const { unmount, container, getByTestId } = render(
+      <TextField.Root>
+        <TextField.Slot data-testid="slot"><Search /></TextField.Slot>
+      </TextField.Root>
+    );
+    fireEvent.pointerDown(getByTestId('slot'));
+    expect(document.activeElement).toBe(container.querySelector('input'));
+    expect(getByTestId('slot').getAttribute('data-side')).toBe('left');
+    unmount();
+  });
+
+  it('should forward its ref to the input', () => {
+    const ref = createRef<HTMLInputElement>();
+    const { unmount } = render(<TextField.Root ref={ref} />);
+    expect(ref.current.tagName).toBe('INPUT');
+    unmount();
+  });
+
+  it('should scale its text with the control size', () => {
+    const { container, unmount } = render(<TextField.Root size="4" />);
+    const root = container.firstElementChild;
+    expect(root.className).toContain('control-4');
+    expect(root.className)
+      .toContain('text-(length:--control-font-size)');
+    expect(root.className).not.toContain('text-sm');
     unmount();
   });
 });

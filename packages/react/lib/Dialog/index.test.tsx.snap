@@ -1,0 +1,129 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Dialog /> > should render 1`] = `
+<body
+  data-scroll-locked="1"
+  style="pointer-events: none;"
+>
+  <span
+    aria-hidden="true"
+    data-aria-hidden="true"
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+  <div
+    aria-hidden="true"
+    data-aria-hidden="true"
+  >
+    <button
+      aria-controls="radix-_r_1_"
+      aria-expanded="true"
+      aria-haspopup="dialog"
+      data-slot="dialog-trigger"
+      data-state="open"
+      type="button"
+    >
+      Open
+    </button>
+  </div>
+  <div
+    aria-hidden="true"
+    class="fixed inset-0 z-50 bg-overlay data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out"
+    data-aria-hidden="true"
+    data-slot="dialog-overlay"
+    data-state="open"
+    style="pointer-events: auto;"
+  />
+  <div
+    aria-describedby="radix-_r_2_"
+    aria-labelledby="radix-_r_0_"
+    class="group/dialog fixed z-50 flex flex-col overflow-hidden bg-popover text-popover-foreground border-border shadow-dialog outline-none top-1/2 left-1/2 w-[440px] max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] rounded-xl border [transform:translate(-50%,-50%)] data-[state=open]:animate-dialog-in data-[state=closed]:animate-dialog-out"
+    data-closable="true"
+    data-slot="dialog-content"
+    data-state="open"
+    data-variant="default"
+    id="radix-_r_1_"
+    role="dialog"
+    style="pointer-events: auto;"
+    tabindex="-1"
+  >
+    <div
+      class="flex flex-col gap-1.5 px-6 pt-6 pb-4 group-data-[closable=true]/dialog:pr-13"
+      data-slot="dialog-header"
+    >
+      <h2
+        class="font-display text-title font-medium text-popover-foreground"
+        data-slot="dialog-title"
+        id="radix-_r_0_"
+      >
+        Title
+      </h2>
+      <p
+        class="text-small text-muted-foreground"
+        data-slot="dialog-description"
+        id="radix-_r_2_"
+      >
+        Description
+      </p>
+    </div>
+    <div
+      class="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pb-6 text-sm"
+      data-slot="dialog-body"
+    >
+      Body
+    </div>
+    <div
+      class="mt-auto flex items-center justify-end gap-2 border-t border-border px-6 py-4"
+      data-slot="dialog-footer"
+    >
+      <button
+        data-slot="dialog-close"
+        type="button"
+      >
+        Cancel
+      </button>
+    </div>
+    <div
+      class="absolute top-4.5 right-4.5 flex"
+    >
+      <button
+        aria-label="Close"
+        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        data-slot="dialog-close"
+        data-variant="ghost"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="shrink-0 text-muted-foreground"
+          data-slot="icon"
+          fill="none"
+          height="16"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="16"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M18 6 6 18"
+          />
+          <path
+            d="m6 6 12 12"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <span
+    aria-hidden="true"
+    data-aria-hidden="true"
+    data-radix-focus-guard=""
+    style="outline: medium; opacity: 0; position: fixed; pointer-events: none;"
+    tabindex="0"
+  />
+</body>
+`;

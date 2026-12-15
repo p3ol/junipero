@@ -1,263 +1,143 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<Stepper /> > should display a different icon per step 1`] = `
-<div>
-  <div>
-    <div
-      class="junipero stepper"
-    >
-      <div
-        class="step active"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 1
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 1
-            </span>
-          </div>
-        </div>
-      </div>
-      <div
-        class="step"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 2
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 2
-            </span>
-          </div>
-        </div>
-      </div>
-      <div
-        class="step"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 3
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 3
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`<Stepper /> > should render step children with each status 1`] = `
-<div>
-  <div>
-    <div
-      class="junipero stepper"
-    >
-      <div
-        class="step completed"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          >
-            <svg
-              class="junipero icon check"
-              height="7"
-              viewBox="0 0 10 7"
-              width="10"
-            >
-              <path
-                d="M1.75259 3.49582L4.25675 6L8.24741 1"
-              />
-            </svg>
-          </div>
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 1
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 1
-            </span>
-          </div>
-        </div>
-      </div>
-      <div
-        class="step active"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 2
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 2
-            </span>
-          </div>
-        </div>
-      </div>
-      <div
-        class="step"
-      >
-        <div
-          class="content"
-        >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 3
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 3
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
 exports[`<Stepper /> > should render steps prop with each status 1`] = `
 <div>
-  <div>
-    <div
-      class="junipero stepper"
+  <ol
+    class="flex items-start"
+    data-slot="stepper"
+  >
+    <li
+      class="flex items-start"
+      data-slot="stepper-step"
+      data-state="done"
     >
       <div
-        class="step completed"
+        class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="content"
+          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium bg-primary text-primary-foreground"
+          data-slot="stepper-indicator"
         >
-          <div
-            class="step-icon"
+          <svg
+            aria-hidden="true"
+            class="shrink-0"
+            data-slot="icon"
+            fill="none"
+            height="14"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="14"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <svg
-              class="junipero icon check"
-              height="7"
-              viewBox="0 0 10 7"
-              width="10"
-            >
-              <path
-                d="M1.75259 3.49582L4.25675 6L8.24741 1"
-              />
-            </svg>
-          </div>
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 1
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 1
-            </span>
-          </div>
+            <path
+              d="M20 6 9 17l-5-5"
+            />
+          </svg>
         </div>
+        <div
+          class="flex flex-col gap-0.5"
+        >
+          <span
+            class="text-small whitespace-nowrap text-foreground"
+            data-slot="stepper-title"
+          >
+            Step 1
+          </span>
+          <span
+            class="text-xs text-muted-foreground"
+            data-slot="stepper-description"
+          >
+            Description 1
+          </span>
+        </div>
+      </div>
+    </li>
+    <li
+      aria-current="step"
+      class="flex items-start"
+      data-slot="stepper-step"
+      data-state="current"
+    >
+      <div
+        aria-hidden="true"
+        class="flex shrink-0 flex-col pt-[11px]"
+        data-slot="stepper-connector"
+      >
+        <div
+          class="h-0.5 w-12 bg-primary"
+        />
       </div>
       <div
-        class="step active"
+        class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="content"
+          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border-2 border-primary bg-background text-foreground"
+          data-slot="stepper-indicator"
         >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
-          >
-            <span>
-              Step 2
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 2
-            </span>
-          </div>
+          2
         </div>
+        <div
+          class="flex flex-col gap-0.5"
+        >
+          <span
+            class="text-small whitespace-nowrap font-medium text-foreground"
+            data-slot="stepper-title"
+          >
+            Step 2
+          </span>
+          <span
+            class="text-xs text-muted-foreground"
+            data-slot="stepper-description"
+          >
+            Description 2
+          </span>
+        </div>
+      </div>
+    </li>
+    <li
+      class="flex items-start"
+      data-slot="stepper-step"
+      data-state="upcoming"
+    >
+      <div
+        aria-hidden="true"
+        class="flex shrink-0 flex-col pt-[11px]"
+        data-slot="stepper-connector"
+      >
+        <div
+          class="h-0.5 w-12 bg-border"
+        />
       </div>
       <div
-        class="step"
+        class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="content"
+          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border border-input bg-background text-muted-foreground"
+          data-slot="stepper-indicator"
         >
-          <div
-            class="step-icon"
-          />
-          <div
-            class="junipero extra step-details"
+          3
+        </div>
+        <div
+          class="flex flex-col gap-0.5"
+        >
+          <span
+            class="text-small whitespace-nowrap text-muted-foreground"
+            data-slot="stepper-title"
           >
-            <span>
-              Step 3
-            </span>
-            <span
-              class="junipero secondary name"
-            >
-              Description 3
-            </span>
-          </div>
+            Step 3
+          </span>
+          <span
+            class="text-xs text-muted-foreground"
+            data-slot="stepper-description"
+          >
+            Description 3
+          </span>
         </div>
       </div>
-    </div>
-  </div>
+    </li>
+  </ol>
 </div>
 `;

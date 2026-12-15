@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Checkbox /> > should render 1`] = `
+<div>
+  <div
+    class="flex items-start gap-2.5 data-[disabled]:opacity-50"
+    data-slot="checkbox-wrapper"
+    data-state="unchecked"
+  >
+    <div
+      class="flex pt-0.5"
+    >
+      <button
+        aria-checked="false"
+        aria-required="false"
+        class="peer relative flex size-4 shrink-0 items-center justify-center cursor-pointer rounded-sm border border-input bg-background bg-clip-padding text-primary-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[invalid]:border-danger disabled:cursor-not-allowed"
+        data-slot="checkbox"
+        data-state="unchecked"
+        id="_r_0_"
+        role="checkbox"
+        type="button"
+        value="on"
+      />
+    </div>
+  </div>
+</div>
+`;
