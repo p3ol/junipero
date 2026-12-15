@@ -1,7 +1,7 @@
 {
   "name": "@junipero/tailwind-plugin",
   "version": "3.16.0",
-  "description": "\ud83c\udfd4 Junipero Design System Tailwind Plugin",
+  "description": "🏔 Junipero Design System Tailwind Plugin",
   "type": "module",
   "main": "dist/index.mjs",
   "types": "dist/types/index.d.ts",
