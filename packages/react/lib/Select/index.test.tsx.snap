@@ -6,7 +6,7 @@ exports[`<Select /> > should render 1`] = `
     aria-autocomplete="none"
     aria-expanded="false"
     aria-required="false"
-    class="relative flex w-full items-center gap-2 text-left h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) text-foreground cursor-pointer outline-none transition-colors focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:outline-danger data-[placeholder]:text-muted-foreground data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+    class="relative flex w-full items-center gap-2 text-left h-(--control-height) px-(--control-input-padding-x) rounded-md border border-input bg-background bg-clip-padding text-(length:--control-font-size) leading-(--control-line-height) text-foreground cursor-pointer transition-colors focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:outline-danger data-[placeholder]:text-muted-foreground data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
     data-placeholder=""
     data-slot="select-trigger"
     data-state="closed"

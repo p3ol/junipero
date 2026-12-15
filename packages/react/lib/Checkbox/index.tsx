@@ -14,9 +14,9 @@ import {
   type FieldValidateFlags,
   type FieldValueMeta,
   useFieldState,
-} from '../Field/useFieldState';
+  useFormResetGuard,
+} from '../Field/context';
 import { Check, Minus } from '../icons';
-import { useFormResetGuard } from '../Field/useFormResetGuard';
 
 export declare type CheckboxCheckedState = boolean | 'indeterminate';
 

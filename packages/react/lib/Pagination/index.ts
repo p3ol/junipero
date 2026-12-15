@@ -15,6 +15,8 @@ export {
 export { default as Page, type PaginationPageProps } from './Page';
 export {
   type PaginationContextType,
+  type PaginationStateProps,
   PaginationContext,
   usePagination,
+  usePaginationState,
 } from './context';

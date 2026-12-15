@@ -25,7 +25,7 @@ export const getSelectTriggerClassName = ({
   'rounded-md border border-input bg-background bg-clip-padding',
   controlTextClassName,
   'text-foreground',
-  'cursor-pointer outline-none transition-colors',
+  'cursor-pointer transition-colors',
   'focus-visible:outline-2 focus-visible:-outline-offset-1',
   'focus-visible:outline-ring',
   'data-[state=open]:outline-2 data-[state=open]:-outline-offset-1',

@@ -20,7 +20,7 @@ import {
   controlTextClassName,
   getControlSizeClassName,
 } from '../Button';
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 import { ChevronDown, ChevronUp } from '../icons';
 import * as Popover from '../Popover';
 import * as Tooltip from '../Tooltip';

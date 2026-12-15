@@ -343,8 +343,13 @@ export type {
   PaginationPagesProps,
   PaginationPageProps,
   PaginationContextType,
+  PaginationStateProps,
 } from './Pagination';
-export { getPaginationRange, usePagination } from './Pagination';
+export {
+  getPaginationRange,
+  usePagination,
+  usePaginationState,
+} from './Pagination';
 
 export * as Popover from './Popover';
 export type {
@@ -391,6 +396,7 @@ export type {
   SelectSeparatorProps,
   SelectScrollUpButtonProps,
   SelectScrollDownButtonProps,
+  SelectPaginationProps,
 } from './Select';
 
 export {

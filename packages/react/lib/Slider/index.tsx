@@ -10,8 +10,11 @@ import { classNames, ensureMinMax, getFloatPrecision } from '@junipero/core';
 import { useMergedRefs } from '@junipero/hooks';
 import * as RadixSlider from '@radix-ui/react-slider';
 
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
-import { useFormResetGuard } from '../Field/useFormResetGuard';
+import {
+  type FieldStateProps,
+  useFieldState,
+  useFormResetGuard,
+} from '../Field/context';
 
 export declare type SliderValue = number | number[];
 

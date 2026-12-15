@@ -1,48 +1,33 @@
-import { type ComponentPropsWithRef, useCallback, useMemo } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { classNames } from '@junipero/core';
-import { useControllableState } from '@junipero/hooks';
 
-import { type PaginationContextType, PaginationContext } from './context';
+import {
+  type PaginationStateProps,
+  PaginationContext,
+  usePaginationState,
+} from './context';
 
 export declare interface PaginationRootProps
-  extends ComponentPropsWithRef<'nav'> {
-  defaultPage?: number;
-  disabled?: boolean;
-  page?: number;
-  pageSize?: number;
-  total?: number;
-  onPageChange?(page: number): void;
-}
+  extends ComponentPropsWithRef<'nav'>, PaginationStateProps {}
 
 const PaginationRoot = ({
   className,
-  defaultPage = 1,
+  defaultPage,
   disabled,
-  page: pageProp,
-  pageSize = 10,
-  total = 0,
+  page,
+  pageSize,
+  total,
   onPageChange,
   ...rest
 }: PaginationRootProps) => {
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
-  const [page, setPageState] = useControllableState({
-    value: pageProp,
-    defaultValue: defaultPage,
-    onChange: onPageChange,
-  });
-
-  const setPage = useCallback((next: number) => {
-    setPageState(Math.min(Math.max(1, next), pageCount));
-  }, [setPageState, pageCount]);
-
-  const context = useMemo<PaginationContextType>(() => ({
+  const context = usePaginationState({
+    defaultPage,
+    disabled,
     page,
-    pageCount,
     pageSize,
     total,
-    disabled,
-    setPage,
-  }), [page, pageCount, pageSize, total, disabled, setPage]);
+    onPageChange,
+  });
 
   return (
     <PaginationContext value={context}>

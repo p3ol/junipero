@@ -26,3 +26,7 @@ export {
   default as ScrollDownButton,
   type SelectScrollDownButtonProps,
 } from './ScrollDownButton';
+export {
+  default as Pagination,
+  type SelectPaginationProps,
+} from './Pagination';

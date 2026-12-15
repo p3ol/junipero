@@ -1,6 +1,8 @@
 import {
   type ComponentPropsWithRef,
   type ReactNode,
+  Children,
+  isValidElement,
   useEffect,
   useState,
 } from 'react';
@@ -17,6 +19,7 @@ import Spinner from '../Spinner';
 import { useSelect } from './context';
 import ScrollUpButton from './ScrollUpButton';
 import ScrollDownButton from './ScrollDownButton';
+import Pagination from './Pagination';
 
 export declare interface SelectContentProps
   extends ComponentPropsWithRef<typeof Content> {
@@ -45,6 +48,9 @@ const SelectContent = ({
   const [loadMoreNode, setLoadMoreNode] = useState<HTMLDivElement>(null);
   const [loading, setLoading] = useState(false);
   const page = select?.page ?? 1;
+  const nodes = Children.toArray(children);
+  const pagination = nodes
+    .filter(node => isValidElement(node) && node.type === Pagination);
 
   useEffect(() => {
     if (
@@ -91,7 +97,7 @@ const SelectContent = ({
       >
         <ScrollUpButton />
         <Viewport data-slot="select-viewport" className="p-1">
-          { children }
+          { nodes.filter(node => !pagination.includes(node)) }
           { onLoadMore && (
             <div
               ref={setLoadMoreNode}
@@ -123,6 +129,7 @@ const SelectContent = ({
           ) }
         </Viewport>
         <ScrollDownButton />
+        { pagination }
       </Content>
     </Portal>
   );

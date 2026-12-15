@@ -332,4 +332,114 @@ describe('<Select />', () => {
       unmount();
     });
   });
+
+  describe('page buttons', () => {
+    const Paged = ({
+      onPageChange,
+    }: { onPageChange: (page: number) => Promise<void> | void }) => {
+      const [page, setPage] = useState(1);
+
+      return (
+        <Select.Root>
+          <Select.Trigger data-testid="trigger">
+            <Select.Value placeholder="Choose" />
+          </Select.Trigger>
+          <Select.Content>
+            { [1, 2].map(i => (
+              <Select.Item key={i} value={`${page}.${i}`}>
+                { `Item ${page}.${i}` }
+              </Select.Item>
+            )) }
+            <Select.Pagination
+              total={6}
+              pageSize={2}
+              onPageChange={async next => {
+                await onPageChange(next);
+                setPage(next);
+              }}
+            />
+          </Select.Content>
+        </Select.Root>
+      );
+    };
+
+    it('should render page buttons below the options and change page',
+      async () => {
+        const user = userEvent.setup();
+        const onPageChange = vi.fn();
+        const { getByTestId, getByRole, getByText, unmount } = render(
+          <Paged onPageChange={onPageChange} />
+        );
+
+        await user.click(getByTestId('trigger'));
+        const listbox = getByRole('listbox');
+        const footer = listbox
+          .querySelector('[data-slot="select-pagination"]');
+        const viewport = listbox
+          .querySelector('[data-slot="select-viewport"]');
+        expect(footer).toBeTruthy();
+        expect(viewport.contains(footer)).toBe(false);
+        expect(getByText('Page 1 of 3')).toBeTruthy();
+        expect(getByRole('button', { name: 'Previous page' }))
+          .toHaveProperty('disabled', true);
+
+        await user.click(getByRole('button', { name: 'Next page' }));
+        expect(onPageChange).toHaveBeenLastCalledWith(2);
+        await waitFor(() => (
+          expect(getByRole('option', { name: 'Item 2.1' })).toBeTruthy()
+        ));
+        expect(getByText('Page 2 of 3')).toBeTruthy();
+        expect(getByRole('listbox')).toBeTruthy();
+        unmount();
+      });
+
+    it('should disable the buttons while the page is loading', async () => {
+      const user = userEvent.setup();
+      let resolve: () => void;
+      const { getByTestId, getByRole, unmount } = render(
+        <Paged
+          onPageChange={() => new Promise<void>(r => {
+            resolve = r;
+          })}
+        />
+      );
+
+      await user.click(getByTestId('trigger'));
+      await user.click(getByRole('button', { name: 'Next page' }));
+      expect(getByRole('button', { name: 'Next page' }))
+        .toHaveProperty('disabled', true);
+      expect(getByRole('listbox')
+        .querySelector('[data-slot="select-pagination"]')
+        .hasAttribute('data-loading')).toBe(true);
+
+      await act(async () => resolve());
+      expect(getByRole('button', { name: 'Next page' }))
+        .toHaveProperty('disabled', false);
+      unmount();
+    });
+
+    it('should change page with PageDown and PageUp and keep it across ' +
+      'openings', async () => {
+      const user = userEvent.setup();
+      const onPageChange = vi.fn();
+      const { getByTestId, getByRole, getByText, unmount } = render(
+        <Paged onPageChange={onPageChange} />
+      );
+
+      await user.click(getByTestId('trigger'));
+      await user.keyboard('{PageDown}');
+      await waitFor(() => expect(getByText('Page 2 of 3')).toBeTruthy());
+      await user.keyboard('{PageDown}');
+      await waitFor(() => expect(getByText('Page 3 of 3')).toBeTruthy());
+      await user.keyboard('{PageUp}');
+      await waitFor(() => expect(getByText('Page 2 of 3')).toBeTruthy());
+      expect(onPageChange.mock.calls).toEqual([[2], [3], [2]]);
+
+      await user.keyboard('{Escape}');
+      await user.click(getByTestId('trigger'));
+      expect(getByRole('listbox')).toBeTruthy();
+      expect(getByText('Page 2 of 3')).toBeTruthy();
+      unmount();
+    });
+  });
 });

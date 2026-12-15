@@ -1,6 +1,6 @@
 import { type RefObject, createContext, use } from 'react';
 
-import type { useFieldState } from '../Field/useFieldState';
+import type { useFieldState } from '../Field/context';
 
 export declare interface SelectContextType {
   open: boolean;

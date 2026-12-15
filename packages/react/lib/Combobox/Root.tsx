@@ -20,7 +20,7 @@ import {
   controlTextClassName,
   getControlSizeClassName,
 } from '../Button';
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 import { ChevronDown, ChevronUp, X } from '../icons';
 import Spinner from '../Spinner';
 import Tag from '../Tag';

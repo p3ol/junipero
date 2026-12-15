@@ -14,7 +14,7 @@ import {
   controlTextClassName,
   getControlSizeClassName,
 } from '../Button';
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 
 export declare type TextFieldValue = string | number;
 

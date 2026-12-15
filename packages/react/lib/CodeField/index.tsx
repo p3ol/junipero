@@ -11,7 +11,7 @@ import {
 import { classNames } from '@junipero/core';
 import { useMergedRefs } from '@junipero/hooks';
 
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 
 export declare interface CodeFieldProps extends Omit<
   ComponentPropsWithRef<'div'>,
@@ -197,7 +197,7 @@ const CodeField = ({
               'h-11 w-10 shrink-0 rounded-md border border-input',
               'bg-background bg-clip-padding text-center font-mono text-xl',
               'tracking-[-0.2px] text-foreground caret-foreground',
-              'outline-none transition-colors',
+              'transition-colors',
               'focus:outline-2 focus:-outline-offset-1 focus:outline-ring',
               'aria-[invalid=true]:outline-danger',
               'data-[invalid]:border-danger',

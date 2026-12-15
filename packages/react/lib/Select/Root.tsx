@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { type SelectProps, Root } from '@radix-ui/react-select';
 import { useControllableState } from '@junipero/hooks';
 
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 import { SelectContext } from './context';
 
 export declare interface SelectRootProps extends Omit<

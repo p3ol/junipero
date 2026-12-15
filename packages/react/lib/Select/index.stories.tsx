@@ -160,3 +160,39 @@ export const WithPagination = () => {
     </Select.Root>
   );
 };
+
+const fruits = [
+  'Apple', 'Apricot', 'Banana', 'Blackberry', 'Blueberry', 'Cherry',
+  'Coconut', 'Cranberry', 'Date', 'Dragonfruit', 'Fig', 'Grape',
+  'Grapefruit', 'Guava', 'Kiwi', 'Lemon', 'Lime', 'Lychee', 'Mango',
+  'Melon', 'Nectarine', 'Orange', 'Papaya', 'Passion fruit',
+];
+
+export const WithPageButtons = () => {
+  const [value, setValue] = useState<string>();
+  const [items, setItems] = useState(fruits.slice(0, 8));
+
+  const onPageChange = async (page: number) => {
+    action('onPageChange')(page);
+    await new Promise(resolve => setTimeout(resolve, 600));
+    setItems(fruits.slice((page - 1) * 8, page * 8));
+  };
+
+  return (
+    <Select.Root value={value} onValueChange={setValue}>
+      <Select.Trigger className="w-60">
+        <Select.Value placeholder="Choose a fruit">{ value }</Select.Value>
+      </Select.Trigger>
+      <Select.Content>
+        { items.map(item => (
+          <Select.Item key={item} value={item}>{ item }</Select.Item>
+        )) }
+        <Select.Pagination
+          total={fruits.length}
+          pageSize={8}
+          onPageChange={onPageChange}
+        />
+      </Select.Content>
+    </Select.Root>
+  );
+};

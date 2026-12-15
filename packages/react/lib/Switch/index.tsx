@@ -12,8 +12,8 @@ import {
   type FieldValidateFlags,
   type FieldValueMeta,
   useFieldState,
-} from '../Field/useFieldState';
-import { useFormResetGuard } from '../Field/useFormResetGuard';
+  useFormResetGuard,
+} from '../Field/context';
 
 export declare interface SwitchProps extends Omit<
   ComponentPropsWithRef<typeof RadixSwitch.Root>,

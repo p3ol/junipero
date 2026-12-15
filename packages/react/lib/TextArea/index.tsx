@@ -12,7 +12,7 @@ import {
   controlTextClassName,
   getControlSizeClassName,
 } from '../Button';
-import { type FieldStateProps, useFieldState } from '../Field/useFieldState';
+import { type FieldStateProps, useFieldState } from '../Field/context';
 
 export declare interface TextAreaProps extends Omit<
   ComponentPropsWithRef<'textarea'>,
@@ -79,7 +79,7 @@ const TextArea = ({
         'rounded-md border border-input bg-background bg-clip-padding',
         controlTextClassName,
         'text-foreground placeholder:text-muted-foreground',
-        'outline-none transition-colors',
+        'transition-colors',
         'focus-visible:outline-2 focus-visible:-outline-offset-1',
         'focus-visible:outline-ring aria-[invalid=true]:outline-danger',
         'data-[invalid]:border-danger',

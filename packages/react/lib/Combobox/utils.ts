@@ -1,6 +1,6 @@
 import { exists } from '@junipero/core';
 
-import type { FieldValidateFlags } from '../Field/useFieldState';
+import type { FieldValidateFlags } from '../Field/context';
 
 export declare type ComboboxValue =
   | string | number | boolean | object | null;
