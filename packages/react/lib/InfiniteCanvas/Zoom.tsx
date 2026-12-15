@@ -56,6 +56,7 @@ const InfiniteCanvasZoom = ({
     <div
       role="group"
       data-slot="infinite-canvas-zoom"
+      data-marquee-ignore=""
       { ...rest }
       className={classNames('inline-flex items-center gap-1', className)}
     >

@@ -212,7 +212,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
         >
           <button
             aria-label="Previous month"
-            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
             data-slot="calendar-previous"
             data-variant="ghost"
             type="button"
@@ -248,7 +248,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
           </div>
           <button
             aria-label="Next month"
-            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
             data-slot="calendar-next"
             data-variant="ghost"
             type="button"

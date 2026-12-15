@@ -1,9 +1,11 @@
 import { createRef, useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { vi } from 'vitest';
 
 import {
   type InfiniteCanvasApi,
+  Marquee,
   Root,
   Zoom,
   useInfiniteCanvas,
@@ -504,6 +506,224 @@ describe('<InfiniteCanvas.Zoom />', () => {
     );
 
     expect(screen.getByRole('menuitem', { name: 'Custom' })).toBeTruthy();
+    unmount();
+  });
+});
+
+describe('<InfiniteCanvas.Marquee />', () => {
+  const layout: Record<string, [number, number, number, number]> = {
+    a: [10, 10, 60, 60],
+    b: [100, 10, 150, 60],
+    c: [10, 100, 60, 150],
+  };
+
+  const item = (id: string) => (element: HTMLDivElement | null) => {
+    if (!element) {
+      return;
+    }
+
+    const [left, top, right, bottom] = layout[id];
+    element.getBoundingClientRect = () => ({
+      left, top, right, bottom, x: left, y: top,
+      width: right - left, height: bottom - top,
+    }) as DOMRect;
+    Object.defineProperty(element, 'offsetParent', {
+      configurable: true,
+      get: () => element.parentElement,
+    });
+  };
+
+  const Canvas = ({
+    initial = [],
+    cursorMode,
+    ...props
+  }: Partial<Parameters<typeof Marquee>[0]> & {
+    initial?: string[];
+    cursorMode?: 'default' | 'pan';
+  }) => {
+    const [value, setValue] = useState<string[]>(initial);
+
+    return (
+      <Root
+        data-testid="canvas"
+        initialZoom={1}
+        initialOffsetX={0}
+        initialOffsetY={0}
+        cursorMode={cursorMode}
+        overlay={(
+          <>
+            <button data-marquee-ignore="">Toolbar</button>
+            <Marquee
+              value={value}
+              onValueChange={ids => {
+                setValue(ids);
+                props.onValueChange?.(ids);
+              }}
+              { ...props }
+            />
+          </>
+        )}
+      >
+        <span data-testid="value">{ value.join(',') }</span>
+        { Object.keys(layout).map(id => (
+          <div key={id} ref={item(id)} data-marquee-id={id}>{ id }</div>
+        )) }
+      </Root>
+    );
+  };
+
+  const drag = (from: [number, number], to: [number, number], init = {}) => {
+    fireEvent.mouseDown(screen.getByTestId('canvas'), {
+      button: 0, clientX: from[0], clientY: from[1], ...init,
+    });
+    fireEvent.mouseMove(window, { clientX: to[0], clientY: to[1] });
+  };
+
+  beforeEach(() => {
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+      cb(0);
+
+      return 1;
+    });
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('should draw a box and select the items it touches', () => {
+    const onMarqueeStart = vi.fn();
+    const onMarqueeEnd = vi.fn();
+    const { container, unmount } = render(
+      <Canvas onMarqueeStart={onMarqueeStart} onMarqueeEnd={onMarqueeEnd} />
+    );
+
+    drag([0, 0], [120, 40]);
+
+    const box = container
+      .querySelector<HTMLElement>('[data-slot="infinite-canvas-marquee"]');
+    expect(box.style.left).toBe('0px');
+    expect(box.style.width).toBe('120px');
+    expect(box.style.height).toBe('40px');
+    expect(screen.getByTestId('value').textContent).toBe('a,b');
+    expect(onMarqueeStart).toHaveBeenCalledTimes(1);
+
+    fireEvent.mouseUp(window);
+    expect(container.querySelector('[data-slot="infinite-canvas-marquee"]'))
+      .toBeNull();
+    expect(onMarqueeEnd).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('value').textContent).toBe('a,b');
+    unmount();
+  });
+
+  it('should apply the last move when released before the next frame', () => {
+    vi.stubGlobal('requestAnimationFrame', () => 1);
+    const { unmount } = render(<Canvas />);
+
+    drag([0, 0], [120, 40]);
+    expect(screen.getByTestId('value').textContent).toBe('');
+    fireEvent.mouseUp(window);
+    expect(screen.getByTestId('value').textContent).toBe('a,b');
+    unmount();
+  });
+
+  it('should clear the selection on a simple click on an empty area', () => {
+    const { container, unmount } = render(<Canvas initial={['a']} />);
+
+    drag([200, 200], [202, 201]);
+    expect(container.querySelector('[data-slot="infinite-canvas-marquee"]'))
+      .toBeNull();
+    fireEvent.mouseUp(window);
+    expect(screen.getByTestId('value').textContent).toBe('');
+    unmount();
+  });
+
+  it('should add to the current selection with shift, meta or ctrl', () => {
+    const { unmount } = render(<Canvas initial={['c']} />);
+
+    drag([0, 0], [70, 40], { shiftKey: true });
+    expect(screen.getByTestId('value').textContent).toBe('c,a');
+    fireEvent.mouseUp(window);
+    unmount();
+  });
+
+  it('should not start on an item or an ignored element', () => {
+    const onValueChange = vi.fn();
+    const { unmount } = render(<Canvas onValueChange={onValueChange} />);
+
+    fireEvent.mouseDown(screen.getByText('a'), { button: 0 });
+    fireEvent.mouseMove(window, { clientX: 200, clientY: 200 });
+    fireEvent.mouseUp(window);
+    fireEvent.mouseDown(screen.getByText('Toolbar'), { button: 0 });
+    fireEvent.mouseMove(window, { clientX: 200, clientY: 200 });
+    fireEvent.mouseUp(window);
+
+    expect(onValueChange).not.toHaveBeenCalled();
+    unmount();
+  });
+
+  it('should restore the initial selection on escape', () => {
+    const { container, unmount } = render(<Canvas initial={['c']} />);
+
+    drag([0, 0], [120, 40]);
+    expect(screen.getByTestId('value').textContent).toBe('a,b');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByTestId('value').textContent).toBe('c');
+    expect(container.querySelector('[data-slot="infinite-canvas-marquee"]'))
+      .toBeNull();
+    unmount();
+  });
+
+  it('should filter the selection', () => {
+    const { unmount } = render(
+      <Canvas filter={ids => ids.filter(id => id !== 'b')} />
+    );
+
+    drag([0, 0], [120, 40]);
+    expect(screen.getByTestId('value').textContent).toBe('a');
+    fireEvent.mouseUp(window);
+    unmount();
+  });
+
+  it('should keep the box anchored to the canvas when it moves', () => {
+    const apiRef = createRef<InfiniteCanvasApi>();
+    const Panned = () => (
+      <Root
+        data-testid="canvas"
+        apiRef={apiRef}
+        initialZoom={1}
+        initialOffsetX={0}
+        initialOffsetY={0}
+        overlay={<Marquee />}
+      />
+    );
+    const { container, unmount } = render(<Panned />);
+
+    drag([10, 10], [100, 100]);
+    act(() => { apiRef.current.panTo(50, 0); });
+    fireEvent.mouseMove(window, { clientX: 100, clientY: 100 });
+
+    const box = container
+      .querySelector<HTMLElement>('[data-slot="infinite-canvas-marquee"]');
+    expect(box.style.left).not.toBe('10px');
+    fireEvent.mouseUp(window);
+    unmount();
+  });
+
+  it('should not start when disabled or panning', () => {
+    const onValueChange = vi.fn();
+    const { unmount, rerender } = render(
+      <Canvas disabled onValueChange={onValueChange} />
+    );
+
+    drag([0, 0], [120, 40]);
+    fireEvent.mouseUp(window);
+    rerender(<Canvas cursorMode="pan" onValueChange={onValueChange} />);
+    drag([0, 0], [120, 40]);
+    fireEvent.mouseUp(window);
+
+    expect(onValueChange).not.toHaveBeenCalled();
     unmount();
   });
 });

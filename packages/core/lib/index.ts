@@ -21,7 +21,11 @@ export {
 } from './core';
 
 export {
+  type MarqueeRect,
+  type MarqueeSelectionOptions,
   ensureNode,
+  getMarqueeRect,
+  getMarqueeSelection,
 } from './dom';
 
 export {

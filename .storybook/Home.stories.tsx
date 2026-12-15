@@ -3,8 +3,10 @@ import { useState } from 'react';
 import { classNames } from '@junipero/core';
 
 import type { BadgeVariant } from '../packages/react/lib';
+import LogoGrain from '../packages/react/lib/Logo/Grain';
 import {
   Alert,
+  Avatar,
   Badge,
   Breadcrumb,
   Button,
@@ -339,6 +341,23 @@ const Notifications = () => (
   </Tile>
 );
 
+const portrait = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+  '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0" stop-color="#8f1aff"/>' +
+  '<stop offset="1" stop-color="#00b4e0"/></linearGradient></defs>' +
+  '<rect width="64" height="64" fill="url(#g)"/>' +
+  '<circle cx="32" cy="26" r="12" fill="#fff" fill-opacity=".85"/>' +
+  '<ellipse cx="32" cy="60" rx="22" ry="16" fill="#fff" fill-opacity=".85"/>' +
+  '</svg>'
+);
+
+const editors = [
+  { name: 'Ada Lovelace', initials: 'AL', src: portrait },
+  { name: 'Grace Hopper', initials: 'GH' },
+  { name: 'Alan Turing', initials: 'AT' },
+];
+
 const Onboarding = () => (
   <Card.Root>
     <Card.Content
@@ -362,10 +381,26 @@ const Onboarding = () => (
       </Stepper.Root>
     </Card.Content>
     <Card.Footer className="justify-between">
-      <span className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Spinner size={16} />
-        Saving…
-      </span>
+      <div className="flex items-center gap-3">
+        <div className="flex -space-x-2">
+          { editors.map(editor => (
+            <Avatar.Root
+              key={editor.initials}
+              size="1"
+              className="ring-2 ring-card"
+            >
+              { editor.src && (
+                <Avatar.Image src={editor.src} alt={editor.name} />
+              ) }
+              <Avatar.Fallback>{ editor.initials }</Avatar.Fallback>
+            </Avatar.Root>
+          )) }
+        </div>
+        <span className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Spinner size={16} />
+          Saving…
+        </span>
+      </div>
       <Button variant="outline">Continue</Button>
     </Card.Footer>
   </Card.Root>
@@ -443,7 +478,7 @@ const Actions = () => (
   </Tile>
 );
 
-const products: Logo.LogoLockupProps[] = [
+const lockups: Logo.LogoLockupProps[] = [
   { product: 'poool' },
   { product: 'access' },
   { product: 'engage' },
@@ -456,39 +491,153 @@ const products: Logo.LogoLockupProps[] = [
   { product: 'darwin', cx: true },
 ];
 
-const Brand = () => (
-  <Card.Root>
+const Logos = () => (
+  <Tile>
     <Card.Header>
-      <Card.Title>Company & products</Card.Title>
-      <Card.Description>Logos, lockups and fold tiles.</Card.Description>
+      <Card.Title>Logos</Card.Title>
+      <Card.Description>
+        Company wordmarks and product lockups.
+      </Card.Description>
     </Card.Header>
-    <Card.Content className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-end gap-x-12 gap-y-6">
-        <Logo.Wordmark size={40} />
-        <Logo.Wordmark product="darwin" size={40} />
-        <Logo.Wordmark product="darwin" cx size={40} />
+    <Card.Content className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <Logo.Wordmark size={28} />
+        <Logo.Wordmark product="darwin" size={28} />
+        <Logo.Wordmark product="darwin" cx size={28} />
       </div>
-      <div
-        className={classNames(
-          'grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3',
-          'xl:grid-cols-5',
-        )}
-      >
-        { products.map(props => (
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+        { lockups.map(props => (
           <Logo.Lockup
             key={props.product + (props.cx ? '-cx' : '')}
-            size={32}
+            size={24}
             { ...props }
           />
         )) }
       </div>
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        { (['poool', 'access', 'junipero'] as const).map(product => (
-          <Logo.Fold key={product} product={product} />
-        )) }
-      </div>
     </Card.Content>
-  </Card.Root>
+  </Tile>
+);
+
+const folds: Logo.LogoProduct[] = ['poool', 'access', 'engage', 'junipero'];
+
+const Folds = () => (
+  <Tile>
+    <Card.Header>
+      <Card.Title>Logo folds</Card.Title>
+      <Card.Description>
+        Product tiles, for covers and visuals.
+      </Card.Description>
+    </Card.Header>
+    <Card.Content className="flex flex-col gap-4">
+      { folds.map(product => (
+        <div key={product} className="flex flex-col gap-2">
+          <Logo.Fold product={product} />
+          <span
+            className={classNames(
+              'font-mono text-overline text-muted-foreground',
+              'uppercase',
+            )}
+          >
+            { product }
+          </span>
+        </div>
+      )) }
+    </Card.Content>
+  </Tile>
+);
+
+const posts: {
+  product: Logo.LogoProduct;
+  name: string;
+  date: string;
+  title: string;
+  prism: string;
+  rotation: string;
+}[] = [{
+  product: 'access',
+  name: 'Poool Access',
+  date: 'Webinar · 12 March',
+  title: 'Turn your most loyal readers into subscribers',
+  prism: 'top-[-76.4%] left-[28.3%] w-[93.3%]',
+  rotation: 'rotate(35deg)',
+}, {
+  product: 'engage',
+  name: 'Poool Engage',
+  date: 'Webinar · 26 March',
+  title: 'Newsletters your readers actually open',
+  prism: 'top-[25.5%] left-[-25%] w-[80%]',
+  rotation: 'rotate(160deg)',
+}];
+
+const SocialPosts = () => (
+  <Tile>
+    <Card.Header>
+      <Card.Title>Social posts</Card.Title>
+      <Card.Description>LinkedIn format (1200 × 627).</Card.Description>
+    </Card.Header>
+    <Card.Content className="flex flex-col gap-4">
+      { posts.map(post => (
+        <div
+          key={post.product}
+          role="img"
+          aria-label={`${post.name} LinkedIn post`}
+          className={classNames(
+            'dark @container relative isolate aspect-[1200/627] w-full',
+            'overflow-hidden rounded-xl bg-background',
+          )}
+        >
+          <PrismBackground
+            className={classNames(post.prism, 'aspect-square')}
+            style={{
+              opacity: 0.9,
+              filter: 'blur(13.3cqw)',
+              transform: post.rotation,
+            }}
+          />
+          <LogoGrain frequency={0.8} radius={12} />
+          <div
+            className={classNames(
+              'absolute inset-0 flex flex-col justify-between',
+              'p-[5.33cqw]',
+            )}
+          >
+            <span className="flex items-center gap-[1.67cqw]">
+              <Logo.Mark
+                product={post.product}
+                style={{ width: '4.67cqw', height: '4.67cqw' }}
+              />
+              <span
+                className={classNames(
+                  'font-display text-[3cqw] leading-[4cqw]',
+                  'tracking-[-0.02em] text-foreground',
+                )}
+              >
+                { post.name }
+              </span>
+            </span>
+            <div className="flex max-w-[53.3cqw] flex-col gap-[1.67cqw]">
+              <span
+                className={classNames(
+                  'font-mono text-[2cqw] leading-[2.67cqw] font-medium',
+                  'tracking-[0.08em] text-muted-foreground uppercase',
+                )}
+              >
+                { post.date }
+              </span>
+              <span
+                className={classNames(
+                  'font-display text-[5cqw] leading-[5.67cqw] font-medium',
+                  'tracking-[-0.025em] text-foreground',
+                )}
+              >
+                { post.title }
+              </span>
+            </div>
+          </div>
+        </div>
+      )) }
+    </Card.Content>
+  </Tile>
 );
 
 export const Home = () => (
@@ -501,10 +650,8 @@ export const Home = () => (
     >
       <PrismBackground
         blur={140}
-        seed={Math.random()}
-        className={classNames(
-          '-top-72 -right-1/2 h-[720px] w-[min(1080px,100%)]',
-        )}
+        random
+        className="-top-72 -right-1/2 h-[720px] w-[min(1080px,100%)]"
       />
       <header className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
@@ -527,8 +674,10 @@ export const Home = () => (
         <Paywalls />
         <Verification />
         <Actions />
+        <SocialPosts />
+        <Logos />
+        <Folds />
       </div>
-      <Brand />
     </div>
   </div>
 );

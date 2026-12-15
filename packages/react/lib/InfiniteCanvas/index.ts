@@ -10,6 +10,10 @@ export {
 } from './Root';
 export { default as Zoom, type InfiniteCanvasZoomProps } from './Zoom';
 export {
+  default as Marquee,
+  type InfiniteCanvasMarqueeProps,
+} from './Marquee';
+export {
   type InfiniteCanvasContextType,
   InfiniteCanvasContext,
   useInfiniteCanvas,

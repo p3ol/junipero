@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<Avatar /> > should render the fallback while the image loads 1`] = `
+<div>
+  <span
+    class="relative inline-flex size-(--control-height) shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted align-middle select-none text-(length:--control-font-size) leading-(--control-line-height)"
+    data-slot="avatar"
+  >
+    <span
+      class="flex size-full items-center justify-center font-medium text-muted-foreground uppercase"
+      data-slot="avatar-fallback"
+    >
+      AL
+    </span>
+  </span>
+</div>
+`;

@@ -100,6 +100,13 @@ export {
   default as Badge,
 } from './Badge';
 
+export * as Avatar from './Avatar';
+export type {
+  AvatarRootProps,
+  AvatarImageProps,
+  AvatarFallbackProps,
+} from './Avatar';
+
 export * as Breadcrumb from './Breadcrumb';
 export type {
   BreadcrumbRootProps,
@@ -280,6 +287,7 @@ export type {
   InfiniteCanvasCursorMode,
   InfiniteCanvasBackgroundPattern,
   InfiniteCanvasZoomProps,
+  InfiniteCanvasMarqueeProps,
   InfiniteCanvasContextType,
 } from './InfiniteCanvas';
 export {

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { classNames } from '@junipero/core';
 
 import Button from '../Button';
 import * as InfiniteCanvas from '.';
@@ -213,3 +214,66 @@ export const WithCursorPosition = () => (
     </div>
   </InfiniteCanvas.Root>
 );
+
+const cards = Array.from({ length: 12 }, (_, i) => ({
+  id: `card-${i + 1}`,
+  x: (i % 4) * 220,
+  y: Math.floor(i / 4) * 160,
+}));
+
+export const WithMarquee = () => {
+  const [selection, setSelection] = useState<string[]>([]);
+
+  return (
+    <InfiniteCanvas.Root
+      className="fixed top-0 left-0 h-screen w-screen"
+      overlay={(
+        <>
+          <div
+            data-marquee-ignore=""
+            className={classNames(
+              'absolute top-4 left-4 z-50 rounded-md border border-border',
+              'bg-popover px-3 py-2 text-sm text-muted-foreground',
+            )}
+          >
+            { selection.length
+              ? `${selection.length} selected`
+              : 'Drag on an empty area to select cards' }
+          </div>
+          <InfiniteCanvas.Zoom className="absolute right-8 bottom-8 z-50" />
+          <InfiniteCanvas.Marquee
+            value={selection}
+            onValueChange={setSelection}
+          />
+        </>
+      )}
+    >
+      <div className="relative h-[480px] w-[860px]">
+        { cards.map(card => (
+          <div
+            key={card.id}
+            data-marquee-id={card.id}
+            data-selected={selection.includes(card.id) || undefined}
+            className={classNames(
+              'absolute flex h-32 w-48 items-center justify-center',
+              'rounded-xl border border-border bg-card text-sm',
+              'data-selected:border-ring data-selected:ring-2',
+              'data-selected:ring-ring/30',
+            )}
+            style={{ left: card.x, top: card.y }}
+            onMouseDown={e => {
+              e.preventDefault();
+              setSelection(current => e.shiftKey
+                ? current.includes(card.id)
+                  ? current.filter(id => id !== card.id)
+                  : [...current, card.id]
+                : [card.id]);
+            }}
+          >
+            { card.id }
+          </div>
+        )) }
+      </div>
+    </InfiniteCanvas.Root>
+  );
+};

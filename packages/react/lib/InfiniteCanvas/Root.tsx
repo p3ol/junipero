@@ -584,12 +584,21 @@ const InfiniteCanvasRoot = ({
     panAndZoomTo, centerOn,
   ]);
 
+  const getRoot = useCallback(() => innerRef.current, []);
+  const getContent = useCallback(() => contentRef.current, []);
+  const getView = useCallback(() => ({ ...view.current }), []);
+
   const context = useMemo((): InfiniteCanvasContextType => ({
+    cursorMode,
+    globalEventsTarget,
     zoom: state.zoom,
     offsetX: state.offsetX,
     offsetY: state.offsetY,
     subscribeCursor,
     getCursor,
+    getRoot,
+    getContent,
+    getView,
     fitIntoView,
     panTo,
     panAndZoomTo,
@@ -598,8 +607,9 @@ const InfiniteCanvasRoot = ({
     zoomIn,
     zoomOut,
   }), [
-    state.zoom, state.offsetX, state.offsetY, subscribeCursor, getCursor,
-    fitIntoView, setZoom, zoomIn, zoomOut, panTo, panAndZoomTo, centerOn,
+    cursorMode, globalEventsTarget, state.zoom, state.offsetX, state.offsetY,
+    subscribeCursor, getCursor, getRoot, getContent, getView, fitIntoView,
+    setZoom, zoomIn, zoomOut, panTo, panAndZoomTo, centerOn,
   ]);
 
   const onMouseDown_ = (e: ReactMouseEvent<HTMLDivElement>) => {

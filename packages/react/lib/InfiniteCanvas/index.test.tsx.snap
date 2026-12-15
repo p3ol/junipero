@@ -83,12 +83,13 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
       </div>
       <div
         class="inline-flex items-center gap-1"
+        data-marquee-ignore=""
         data-slot="infinite-canvas-zoom"
         role="group"
       >
         <button
           aria-label="Zoom Out"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
           data-slot="infinite-canvas-zoom-out"
           data-variant="outline"
           title="Zoom Out"
@@ -125,7 +126,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
           aria-controls="radix-_r_i_"
           aria-expanded="true"
           aria-haspopup="menu"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent min-w-16 tabular-nums"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent min-w-16 tabular-nums"
           data-radix-popper-align="end"
           data-radix-popper-side="top"
           data-slot="infinite-canvas-zoom-trigger"
@@ -139,7 +140,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         </button>
         <button
           aria-label="Zoom In"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
           data-slot="infinite-canvas-zoom-in"
           data-variant="outline"
           title="Zoom In"
@@ -177,7 +178,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         </button>
         <button
           aria-label="Fit into View"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
           data-slot="infinite-canvas-zoom-fit"
           data-variant="outline"
           title="Fit into View"

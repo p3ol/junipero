@@ -3,7 +3,7 @@
 exports[`<Button /> > should render 1`] = `
 <div>
   <button
-    class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary"
+    class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary"
     data-slot="button"
     data-variant="primary"
     type="button"
@@ -16,7 +16,7 @@ exports[`<Button /> > should render 1`] = `
 exports[`<Button /> > should render with custom role 1`] = `
 <div>
   <button
-    class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md text-sm font-medium whitespace-nowrap select-none cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary"
+    class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary"
     data-slot="button"
     data-variant="primary"
     role="link"

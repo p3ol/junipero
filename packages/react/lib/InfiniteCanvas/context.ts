@@ -1,11 +1,18 @@
 import { createContext, use, useSyncExternalStore } from 'react';
 
+import type { InfiniteCanvasCursorMode, InfiniteCanvasView } from './Root';
+
 export declare interface InfiniteCanvasContextType {
+  cursorMode: InfiniteCanvasCursorMode;
+  globalEventsTarget: EventTarget;
   zoom: number;
   offsetX: number;
   offsetY: number;
   subscribeCursor: (listener: () => void) => () => void;
   getCursor: () => { x: number; y: number };
+  getRoot: () => HTMLDivElement | null;
+  getContent: () => HTMLDivElement | null;
+  getView: () => InfiniteCanvasView;
   fitIntoView: (transitionDuration?: number) => Promise<void>;
   setZoom: (newZoom: number, transitionDuration?: number) => Promise<void>;
   panTo: (x: number, y: number, transitionDuration?: number) => Promise<void>;
@@ -24,11 +31,16 @@ export declare interface InfiniteCanvasContextType {
 }
 
 export const InfiniteCanvasContext = createContext<InfiniteCanvasContextType>({
+  cursorMode: 'default',
+  globalEventsTarget: globalThis,
   zoom: 1,
   offsetX: 0,
   offsetY: 0,
   subscribeCursor: () => () => {},
   getCursor: () => ({ x: 0, y: 0 }),
+  getRoot: () => null,
+  getContent: () => null,
+  getView: () => ({ zoom: 1, offsetX: 0, offsetY: 0 }),
   fitIntoView: async () => {},
   setZoom: async () => {},
   panTo: async () => {},
