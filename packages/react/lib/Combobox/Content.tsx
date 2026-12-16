@@ -1,6 +1,10 @@
 import type { ReactNode, Ref, RefObject } from 'react';
 import { classNames } from '@junipero/core';
-import { Content, Portal } from '@radix-ui/react-popover';
+import {
+  type PopoverPortalProps,
+  Content,
+  Portal,
+} from '@radix-ui/react-popover';
 
 import { Check } from '../icons';
 import { getPopoverContentClassName } from '../Popover';
@@ -16,6 +20,7 @@ import {
 
 export declare interface ComboboxContentProps {
   anchorRef: RefObject<HTMLDivElement | null>;
+  container?: PopoverPortalProps['container'];
   entries: ComboboxEntry[];
   hasMore: boolean;
   highlighted: number;
@@ -35,6 +40,7 @@ export declare interface ComboboxContentProps {
 
 const ComboboxContent = ({
   anchorRef,
+  container,
   entries,
   hasMore,
   highlighted,
@@ -86,7 +92,7 @@ const ComboboxContent = ({
   };
 
   return (
-    <Portal>
+    <Portal container={container}>
       <Content
         role="presentation"
         data-slot="combobox-content"

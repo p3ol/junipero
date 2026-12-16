@@ -13,7 +13,11 @@ import {
 } from 'react';
 import { classNames, exists } from '@junipero/core';
 import { useControllableState, useMergedRefs } from '@junipero/hooks';
-import { Anchor, Root as PopoverRoot } from '@radix-ui/react-popover';
+import {
+  type PopoverPortalProps,
+  Anchor,
+  Root as PopoverRoot,
+} from '@radix-ui/react-popover';
 
 import {
   type ControlSize,
@@ -45,6 +49,7 @@ export declare interface ComboboxRootProps extends Omit<
   allowArbitraryItems?: boolean;
   clearable?: boolean;
   clearLabel?: string;
+  container?: PopoverPortalProps['container'];
   defaultOpen?: boolean;
   hasMore?: boolean;
   loadingMoreLabel?: ReactNode;
@@ -80,6 +85,7 @@ const ComboboxRoot = ({
   className,
   clearable = true,
   clearLabel = 'Clear',
+  container,
   defaultOpen,
   defaultValue,
   disabled,
@@ -626,6 +632,7 @@ const ComboboxRoot = ({
       </Anchor>
       <Content
         anchorRef={anchorRef}
+        container={container}
         entries={entries}
         hasMore={hasMore}
         highlighted={highlighted}

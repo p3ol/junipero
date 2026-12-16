@@ -261,6 +261,26 @@ describe('<Combobox.Root />', () => {
     unmount();
   });
 
+  it('should allow to render the options inside a container', async () => {
+    const user = userEvent.setup();
+    const portal = document.createElement('div');
+    document.body.appendChild(portal);
+    const { unmount, container } = render(
+      <Combobox.Root
+        placeholder="Name"
+        options={OPTIONS}
+        container={portal}
+      />
+    );
+
+    await user.click(getInput(container));
+    expect(portal.querySelector('[data-slot=combobox-content]')).toBeTruthy();
+    expect(portal.querySelectorAll('[role=option]').length).toBe(3);
+
+    unmount();
+    portal.remove();
+  });
+
   it('should allow to search for an existing value', async () => {
     const user = userEvent.setup();
     const { unmount, container } = render(
