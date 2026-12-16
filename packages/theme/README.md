@@ -28,11 +28,22 @@ yarn add @junipero/theme
 import '@junipero/theme/dist/junipero.min.css';
 ```
 
+To load only some components, import the base styles (design tokens, themes and reset) first, then the components you use:
+
+```css
+@import "@junipero/theme/dist/css/base.min.css";
+@import "@junipero/theme/dist/css/TextField.min.css";
+@import "@junipero/theme/dist/css/Dialog.min.css";
+/* ...and so on */
+```
+
+The full list is available inside the `dist/css` folder.
+
 Apps that already use Tailwind should import `@junipero/react/theme.css` from their own stylesheet instead, so the components share the app's utilities.
 
 ### Themes
 
-Dark is the default. Add the `light` class or `data-theme="light"` to any element (usually `<html>`) to switch its subtree to the light theme, and `dark` / `data-theme="dark"` to switch back.
+Light is the default. Add the `dark` class or `data-theme="dark"` to any element (usually `<html>`) to switch its subtree to the dark theme, and `light` / `data-theme="light"` to switch back.
 
 ### Reset
 

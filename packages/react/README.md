@@ -59,7 +59,7 @@ export default () => (
 
 ### Themes
 
-Junipero is dark by default. Add the `light` class (or `data-theme="light"`) on any element to switch it and its children to the light theme, and `dark` / `data-theme="dark"` to switch back.
+Junipero is light by default. Add the `dark` class (or `data-theme="dark"`) on any element, usually `<html>`, to switch it and its children to the dark theme, and `light` / `data-theme="light"` to switch back.
 
 ### Sizes
 

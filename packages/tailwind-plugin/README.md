@@ -45,7 +45,7 @@ module.exports = {
 The plugin adds the Junipero colors, all defined in `@junipero/core` (`COLORS` and `THEME_COLORS`):
 
 - the palette: `neutral-*`, `green-*`, `amber-*`, `red-*`, `blue-*`, `prism-*`, `tile-*` and `alpha-*` (e.g. `bg-neutral-800`, `text-prism-pink`);
-- the theme colors, backed by CSS variables: `background`, `foreground`, `primary`, `muted-foreground`, `border`, `input`, `ring`, `danger`… (e.g. `bg-background`, `border-input`). They follow the dark theme by default and switch with the `light` / `dark` classes or `data-theme` attribute.
+- the theme colors, backed by CSS variables: `background`, `foreground`, `primary`, `muted-foreground`, `border`, `input`, `ring`, `danger`… (e.g. `bg-background`, `border-input`). They follow the light theme by default and switch with the `dark` / `light` classes or `data-theme` attribute.
 
 If you use `@junipero/react`, importing `@junipero/react/theme.css` already gives you the same colors.
 
