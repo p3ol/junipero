@@ -1,0 +1,35 @@
+import * as DropdownMenu from '../DropdownMenu';
+import { useInfiniteCanvas } from './context';
+
+export declare interface InfiniteCanvasZoomMenuSetZoomProps
+  extends DropdownMenu.DropdownMenuItemProps {
+  transitionDuration?: number;
+  zoom: number;
+}
+
+const InfiniteCanvasZoomMenuSetZoom = ({
+  children,
+  transitionDuration = 200,
+  zoom,
+  onSelect,
+  ...rest
+}: InfiniteCanvasZoomMenuSetZoomProps) => {
+  const { setZoom } = useInfiniteCanvas();
+
+  return (
+    <DropdownMenu.Item
+      data-slot="infinite-canvas-zoom-menu-set-zoom"
+      { ...rest }
+      onSelect={e => {
+        onSelect?.(e);
+        setZoom(zoom, transitionDuration);
+      }}
+    >
+      { children ?? `${Math.round(zoom * 100)}%` }
+    </DropdownMenu.Item>
+  );
+};
+
+InfiniteCanvasZoomMenuSetZoom.displayName = 'InfiniteCanvas.ZoomMenuSetZoom';
+
+export default InfiniteCanvasZoomMenuSetZoom;

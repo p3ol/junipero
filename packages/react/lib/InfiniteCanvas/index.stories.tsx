@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
 import { classNames } from '@junipero/core';
+import { action } from 'storybook/actions';
 
 import Button from '../Button';
+import * as DropdownMenu from '../DropdownMenu';
 import * as InfiniteCanvas from '.';
 
 export default { title: 'react/InfiniteCanvas' };
@@ -277,3 +279,62 @@ export const WithMarquee = () => {
     </InfiniteCanvas.Root>
   );
 };
+
+export const ZoomControls = () => {
+  const [dark, setDark] = useState(true);
+
+  return (
+    <InfiniteCanvas.Root
+      className={classNames(
+        'fixed top-0 left-0 h-screen w-screen bg-background',
+        dark ? 'dark' : 'light',
+      )}
+      overlay={(
+        <>
+          <InfiniteCanvas.Zoom
+            className="absolute bottom-4 left-4 z-50"
+            menu={(
+              <>
+                <InfiniteCanvas.ZoomMenuFitIntoView />
+                <DropdownMenu.Item onSelect={action('fit page width')}>
+                  Fit page width
+                </DropdownMenu.Item>
+                <DropdownMenu.Separator />
+                <InfiniteCanvas.ZoomMenuSetZoom zoom={2} />
+                <InfiniteCanvas.ZoomMenuSetZoom zoom={1} />
+                <InfiniteCanvas.ZoomMenuSetZoom zoom={0.5} />
+                <DropdownMenu.Separator />
+                <InfiniteCanvas.ZoomMenuZoomIn />
+                <InfiniteCanvas.ZoomMenuZoomOut />
+              </>
+            )}
+          >
+            <Button variant="ghost" onClick={() => setDark(d => !d)}>
+              { dark ? 'Dark' : 'Light' }
+            </Button>
+          </InfiniteCanvas.Zoom>
+          <InfiniteCanvas.Controls
+            size="2"
+            className="absolute right-4 bottom-4 z-50"
+          >
+            <InfiniteCanvas.ZoomOut />
+            <InfiniteCanvas.ZoomIn />
+            <InfiniteCanvas.ControlsSeparator />
+            <InfiniteCanvas.FitIntoView />
+          </InfiniteCanvas.Controls>
+        </>
+      )}
+    >
+      <div
+        className={classNames(
+          'flex h-64 w-96 items-center justify-center rounded-xl border',
+          'border-border bg-card text-sm text-muted-foreground',
+        )}
+      >
+        Content
+      </div>
+    </InfiniteCanvas.Root>
+  );
+};
+
+ZoomControls.parameters = { layout: 'fullscreen' };

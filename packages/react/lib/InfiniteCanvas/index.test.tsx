@@ -5,9 +5,19 @@ import { vi } from 'vitest';
 
 import {
   type InfiniteCanvasApi,
+  Controls,
+  ControlsSeparator,
+  FitIntoView,
   Marquee,
   Root,
   Zoom,
+  ZoomIn,
+  ZoomMenu,
+  ZoomMenuFitIntoView,
+  ZoomMenuSetZoom,
+  ZoomMenuZoomIn,
+  ZoomMenuZoomOut,
+  ZoomOut,
   useInfiniteCanvas,
   useInfiniteCanvasCursor,
 } from '.';
@@ -451,7 +461,7 @@ describe('<InfiniteCanvas.Zoom />', () => {
     );
 
     expect(baseElement).toMatchSnapshot();
-    expect(screen.getByRole('group', { hidden: true })).toBeTruthy();
+    expect(screen.getByRole('toolbar', { hidden: true })).toBeTruthy();
     expect(screen.getAllByRole('menuitem').map(i => i.textContent)).toEqual([
       'Fit into View', '200%', '100%', '50%', 'Zoom In', 'Zoom Out',
     ]);
@@ -468,7 +478,12 @@ describe('<InfiniteCanvas.Zoom />', () => {
         apiRef={api}
         center={false}
         overlay={(
-          <Zoom zoomInText="Plus" zoomOutText="Moins" />
+          <Controls>
+            <ZoomOut aria-label="Moins" />
+            <ZoomMenu />
+            <ZoomIn aria-label="Plus" />
+            <FitIntoView />
+          </Controls>
         )}
       >
         Content
@@ -495,17 +510,126 @@ describe('<InfiniteCanvas.Zoom />', () => {
     unmount();
   });
 
-  it('should render custom menu items', () => {
+  it('should render custom menu items and toolbar children', () => {
     const { unmount } = render(
       <Root overlay={(
-        <Zoom open>
-          <div role="menuitem">Custom</div>
+        <Zoom
+          open
+          menu={(
+            <>
+              <ZoomMenuFitIntoView>Ajuster</ZoomMenuFitIntoView>
+              <ZoomMenuSetZoom zoom={0.25} />
+              <ZoomMenuZoomIn>Zoomer</ZoomMenuZoomIn>
+              <ZoomMenuZoomOut>Dézoomer</ZoomMenuZoomOut>
+              <div role="menuitem">Fit page width</div>
+            </>
+          )}
+        >
+          <button>Dark mode</button>
         </Zoom>
       )}
       />
     );
 
-    expect(screen.getByRole('menuitem', { name: 'Custom' })).toBeTruthy();
+    expect(screen.getAllByRole('menuitem').map(i => i.textContent)).toEqual([
+      'Ajuster', '25%', 'Zoomer', 'Dézoomer', 'Fit page width',
+    ]);
+    const toolbar = screen.getByRole('toolbar', { hidden: true });
+    expect(toolbar.querySelector('[role="separator"]')).toBeTruthy();
+    expect(toolbar.lastElementChild.textContent).toBe('Dark mode');
+    unmount();
+  });
+
+  it('should not render a separator without children', () => {
+    const { unmount } = render(<Root overlay={<Zoom />} />);
+
+    expect(screen.getByRole('toolbar').querySelector('[role="separator"]'))
+      .toBeNull();
+    unmount();
+  });
+
+  it('should change the zoom from custom menu items', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLDivElement>();
+    const api = createRef<InfiniteCanvasApi>();
+    const onSelect = vi.fn();
+    const { unmount } = render(
+      <Root
+        ref={ref}
+        apiRef={api}
+        center={false}
+        overlay={(
+          <Controls>
+            <ZoomMenu>
+              <ZoomMenuSetZoom zoom={3} onSelect={onSelect}>
+                Triple
+              </ZoomMenuSetZoom>
+            </ZoomMenu>
+          </Controls>
+        )}
+      >
+        Content
+      </Root>
+    );
+
+    mockRect(ref.current);
+
+    await user.click(screen.getByRole('button', { name: '100%' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Triple' }));
+    expect(onSelect).toHaveBeenCalled();
+    expect(api.current.zoom).toBe(3);
+    unmount();
+  });
+
+  it('should compose controls from parts', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<HTMLDivElement>();
+    const api = createRef<InfiniteCanvasApi>();
+    const onClick = vi.fn();
+    const { unmount } = render(
+      <Root
+        ref={ref}
+        apiRef={api}
+        center={false}
+        overlay={(
+          <Controls size="2">
+            <ZoomIn aria-label="Plus" transitionDuration={0} />
+            <ControlsSeparator />
+            <FitIntoView onClick={e => {
+              onClick();
+              e.preventDefault();
+            }}
+            />
+          </Controls>
+        )}
+      >
+        Content
+      </Root>
+    );
+
+    mockRect(ref.current);
+
+    const toolbar = screen.getByRole('toolbar');
+    expect(toolbar.className).toContain('control-2');
+    expect(toolbar.getAttribute('data-marquee-ignore')).toBe('');
+
+    await user.click(screen.getByRole('button', { name: 'Plus' }));
+    expect(api.current.zoom).toBeCloseTo(1.2, 5);
+
+    await user.click(screen.getByRole('button', { name: 'Fit into View' }));
+    expect(onClick).toHaveBeenCalled();
+    expect(api.current.zoom).toBeCloseTo(1.2, 5);
+    unmount();
+  });
+
+  it('should not start panning when clicking the controls', () => {
+    const { unmount } = render(
+      <Root data-testid="canvas" cursorMode="pan" overlay={<Zoom />} />
+    );
+
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Zoom In' }));
+    expect(screen.getByTestId('canvas').getAttribute('data-panning'))
+      .toBeNull();
     unmount();
   });
 });
