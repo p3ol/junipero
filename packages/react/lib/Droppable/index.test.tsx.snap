@@ -3,6 +3,7 @@
 exports[`<Droppable /> > should render 1`] = `
 <div>
   <p
+    class="j-droppable"
     data-slot="droppable"
   >
     hello

@@ -14,6 +14,7 @@ const CardRoot = ({ asChild, className, ...rest }: CardRootProps) => {
       data-slot="card"
       { ...rest }
       className={classNames(
+        'j-card',
         'flex flex-col rounded-xl border border-border bg-card',
         'text-card-foreground',
         className,

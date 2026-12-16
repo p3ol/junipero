@@ -3,14 +3,14 @@
 exports[`<DatePicker /> > should render > default 1`] = `
 <div>
   <div
-    class="relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+    class="j-date-picker relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
     data-slot="date-picker"
     data-state="closed"
   >
     <button
       aria-expanded="false"
       aria-haspopup="dialog"
-      class="flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
+      class="j-popover-trigger j-date-picker-trigger flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
       data-slot="date-picker-trigger"
       data-state="closed"
       title="01/02/2019"
@@ -18,7 +18,7 @@ exports[`<DatePicker /> > should render > default 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="shrink-0 text-muted-foreground"
+        class="j-icon shrink-0 text-muted-foreground"
         data-slot="icon"
         fill="none"
         height="16"
@@ -48,7 +48,7 @@ exports[`<DatePicker /> > should render > default 1`] = `
         />
       </svg>
       <span
-        class="min-w-0 flex-1 truncate text-foreground"
+        class="j-date-picker-value min-w-0 flex-1 truncate text-foreground"
         data-slot="date-picker-value"
       >
         01/02/2019
@@ -56,13 +56,13 @@ exports[`<DatePicker /> > should render > default 1`] = `
     </button>
     <button
       aria-label="Clear"
-      class="flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
+      class="j-date-picker-clear flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
       data-slot="date-picker-clear"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="shrink-0"
+        class="j-icon shrink-0"
         data-slot="icon"
         fill="none"
         height="16"
@@ -99,7 +99,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
   />
   <div>
     <div
-      class="relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
+      class="j-date-picker relative flex items-center gap-2 pr-(--control-input-padding-x) h-(--control-height) rounded-md border border-input bg-background bg-clip-padding transition-colors text-(length:--control-font-size) leading-(--control-line-height) focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-ring data-[invalid]:outline-danger data-[state=open]:outline-2 data-[state=open]:-outline-offset-1 data-[state=open]:outline-ring data-[invalid]:border-danger data-[disabled]:cursor-not-allowed data-[disabled]:border-border data-[disabled]:bg-muted data-[disabled]:opacity-50"
       data-radix-popper-align="start"
       data-radix-popper-side="bottom"
       data-slot="date-picker"
@@ -109,7 +109,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
         aria-controls="radix-_r_0_"
         aria-expanded="true"
         aria-haspopup="dialog"
-        class="flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
+        class="j-popover-trigger j-date-picker-trigger flex h-full min-w-0 flex-1 items-center gap-2 cursor-pointer bg-transparent pl-(--control-input-padding-x) text-left outline-none disabled:cursor-not-allowed"
         data-slot="date-picker-trigger"
         data-state="open"
         title="01/02/2019"
@@ -117,7 +117,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="shrink-0 text-muted-foreground"
+          class="j-icon shrink-0 text-muted-foreground"
           data-slot="icon"
           fill="none"
           height="16"
@@ -147,7 +147,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
           />
         </svg>
         <span
-          class="min-w-0 flex-1 truncate text-foreground"
+          class="j-date-picker-value min-w-0 flex-1 truncate text-foreground"
           data-slot="date-picker-value"
         >
           01/02/2019
@@ -155,13 +155,13 @@ exports[`<DatePicker /> > should render > opened 1`] = `
       </button>
       <button
         aria-label="Clear"
-        class="flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
+        class="j-date-picker-clear flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
         data-slot="date-picker-clear"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -192,7 +192,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
     style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 8px); min-width: max-content; --radix-popper-transform-origin: 0% 0px; z-index: auto; --radix-popper-available-width: 0px; --radix-popper-available-height: -8px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px;"
   >
     <div
-      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out p-3 flex flex-col gap-3"
+      class="j-popover-content z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out p-3 j-date-picker-content flex flex-col gap-3"
       data-align="start"
       data-side="bottom"
       data-slot="date-picker-content"
@@ -203,23 +203,23 @@ exports[`<DatePicker /> > should render > opened 1`] = `
       tabindex="-1"
     >
       <div
-        class="flex w-fit flex-col gap-2"
+        class="j-calendar flex w-fit flex-col gap-2"
         data-slot="calendar"
       >
         <div
-          class="flex w-full items-center justify-between"
+          class="j-calendar-header flex w-full items-center justify-between"
           data-slot="calendar-header"
         >
           <button
             aria-label="Previous month"
-            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent j-icon-button j-calendar-previous"
             data-slot="calendar-previous"
             data-variant="ghost"
             type="button"
           >
             <svg
               aria-hidden="true"
-              class="shrink-0"
+              class="j-icon shrink-0"
               data-slot="icon"
               fill="none"
               height="16"
@@ -238,7 +238,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
           </button>
           <div
             aria-live="polite"
-            class="text-sm font-medium text-foreground"
+            class="j-calendar-title text-sm font-medium text-foreground"
             data-slot="calendar-title"
             id="_r_3_"
           >
@@ -248,14 +248,14 @@ exports[`<DatePicker /> > should render > opened 1`] = `
           </div>
           <button
             aria-label="Next month"
-            class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+            class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent j-icon-button j-calendar-next"
             data-slot="calendar-next"
             data-variant="ghost"
             type="button"
           >
             <svg
               aria-hidden="true"
-              class="shrink-0"
+              class="j-icon shrink-0"
               data-slot="icon"
               fill="none"
               height="16"
@@ -275,7 +275,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
         </div>
         <div
           aria-labelledby="_r_3_"
-          class="flex flex-col gap-2"
+          class="j-calendar-grid flex flex-col gap-2"
           data-slot="calendar-grid"
           role="grid"
         >
@@ -284,49 +284,49 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             role="row"
           >
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Mon
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Tue
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Wed
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Thu
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Fri
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
               Sat
             </div>
             <div
-              class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+              class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
               data-slot="calendar-week-day"
               role="columnheader"
             >
@@ -334,7 +334,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             </div>
           </div>
           <div
-            class="flex"
+            class="j-calendar-week flex"
             data-slot="calendar-week"
             role="row"
           >
@@ -345,7 +345,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="28 January 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -361,7 +361,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="29 January 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -377,7 +377,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="30 January 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -393,7 +393,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="31 January 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -409,7 +409,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="1 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
                 data-selected="true"
                 data-slot="calendar-day"
                 tabindex="0"
@@ -425,7 +425,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="2 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -440,7 +440,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="3 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -450,7 +450,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             </div>
           </div>
           <div
-            class="flex"
+            class="j-calendar-week flex"
             data-slot="calendar-week"
             role="row"
           >
@@ -461,7 +461,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="4 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -476,7 +476,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="5 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -491,7 +491,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="6 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -506,7 +506,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="7 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -521,7 +521,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="8 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -536,7 +536,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="9 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -551,7 +551,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="10 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -561,7 +561,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             </div>
           </div>
           <div
-            class="flex"
+            class="j-calendar-week flex"
             data-slot="calendar-week"
             role="row"
           >
@@ -572,7 +572,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="11 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -587,7 +587,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="12 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -602,7 +602,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="13 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -617,7 +617,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="14 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -632,7 +632,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="15 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -647,7 +647,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="16 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -662,7 +662,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="17 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -672,7 +672,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             </div>
           </div>
           <div
-            class="flex"
+            class="j-calendar-week flex"
             data-slot="calendar-week"
             role="row"
           >
@@ -683,7 +683,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="18 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -698,7 +698,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="19 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -713,7 +713,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="20 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -728,7 +728,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="21 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -743,7 +743,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="22 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -758,7 +758,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="23 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -773,7 +773,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="24 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -783,7 +783,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             </div>
           </div>
           <div
-            class="flex"
+            class="j-calendar-week flex"
             data-slot="calendar-week"
             role="row"
           >
@@ -794,7 +794,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="25 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -809,7 +809,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="26 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -824,7 +824,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="27 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -839,7 +839,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="28 February 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
                 data-slot="calendar-day"
                 tabindex="-1"
                 type="button"
@@ -854,7 +854,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="1 March 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -870,7 +870,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="2 March 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"
@@ -886,7 +886,7 @@ exports[`<DatePicker /> > should render > opened 1`] = `
             >
               <button
                 aria-label="3 March 2019"
-                class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+                class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
                 data-outside="true"
                 data-slot="calendar-day"
                 tabindex="-1"

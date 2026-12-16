@@ -9,6 +9,7 @@ const CardFooter = ({ className, ...rest }: CardFooterProps) => (
     data-slot="card-footer"
     { ...rest }
     className={classNames(
+      'j-card-footer',
       'flex items-center gap-2 border-t border-border p-3',
       className,
     )}

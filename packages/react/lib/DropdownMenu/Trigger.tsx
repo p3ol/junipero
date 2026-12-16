@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef } from 'react';
+import { classNames } from '@junipero/core';
 import { Trigger } from '@radix-ui/react-dropdown-menu';
 
 import { useDropdownMenu } from './context';
@@ -12,6 +13,7 @@ const DropdownMenuTrigger = ({
   onPointerDown,
   onPointerEnter,
   onPointerLeave,
+  className,
   ...rest
 }: DropdownMenuTriggerProps) => {
   const menu = useDropdownMenu();
@@ -21,6 +23,7 @@ const DropdownMenuTrigger = ({
       data-slot="dropdown-menu-trigger"
       data-trigger={menu?.trigger}
       { ...rest }
+      className={classNames('j-dropdown-menu-trigger', className)}
       disabled={disabled || menu?.disabled}
       onPointerDown={e => {
         onPointerDown?.(e);

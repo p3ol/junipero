@@ -4,7 +4,7 @@ exports[`<Spinner /> > should render 1`] = `
 <div>
   <svg
     aria-label="Loading"
-    class="shrink-0 animate-spin"
+    class="j-spinner shrink-0 animate-spin"
     data-slot="spinner"
     fill="none"
     height="16"

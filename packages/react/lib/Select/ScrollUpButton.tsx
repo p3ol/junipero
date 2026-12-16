@@ -16,6 +16,7 @@ const SelectScrollUpButton = ({
     data-slot="select-scroll-up-button"
     { ...rest }
     className={classNames(
+      'j-select-scroll-up-button',
       'flex h-6 cursor-default items-center justify-center',
       'text-muted-foreground',
       className,

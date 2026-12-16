@@ -233,6 +233,7 @@ const DatePicker = ({
           data-disabled={controlProps['data-disabled']}
           style={style}
           className={classNames(
+            'j-date-picker',
             'relative flex items-center gap-2 pr-(--control-input-padding-x)',
             'h-(--control-height) rounded-md border border-input',
             'bg-background bg-clip-padding transition-colors',
@@ -257,6 +258,7 @@ const DatePicker = ({
               { ...controlProps }
               data-slot="date-picker-trigger"
               className={classNames(
+                'j-date-picker-trigger',
                 'flex h-full min-w-0 flex-1 items-center gap-2',
                 'cursor-pointer bg-transparent pl-(--control-input-padding-x)',
                 'text-left outline-none disabled:cursor-not-allowed',
@@ -269,6 +271,7 @@ const DatePicker = ({
                 data-slot="date-picker-value"
                 data-placeholder={!formatted || undefined}
                 className={classNames(
+                  'j-date-picker-value',
                   'min-w-0 flex-1 truncate',
                   formatted ? 'text-foreground' : 'text-muted-foreground',
                 )}
@@ -283,6 +286,7 @@ const DatePicker = ({
               aria-label={clearLabel}
               data-slot="date-picker-clear"
               className={classNames(
+                'j-date-picker-clear',
                 'flex shrink-0 cursor-pointer items-center justify-center',
                 'rounded-sm text-muted-foreground outline-none',
                 'transition-colors hover:text-foreground',
@@ -305,7 +309,7 @@ const DatePicker = ({
         sideOffset={8}
         container={container}
         data-slot="date-picker-content"
-        className="flex flex-col gap-3"
+        className="j-date-picker-content flex flex-col gap-3"
         onOpenAutoFocus={e => e.preventDefault()}
         onInteractOutside={e => {
           if (anchorRef.current?.contains(e.target as Node)) {
@@ -332,6 +336,7 @@ const DatePicker = ({
           <div
             data-slot="date-picker-time"
             className={classNames(
+              'j-date-picker-time',
               'flex h-8 items-center gap-2 rounded-md border border-input',
               'bg-background bg-clip-padding px-3 text-sm',
               'transition-colors focus-within:outline-2',

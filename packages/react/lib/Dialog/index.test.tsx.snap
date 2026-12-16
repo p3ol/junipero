@@ -20,6 +20,7 @@ exports[`<Dialog /> > should render 1`] = `
       aria-controls="radix-_r_1_"
       aria-expanded="true"
       aria-haspopup="dialog"
+      class="j-dialog-trigger"
       data-slot="dialog-trigger"
       data-state="open"
       type="button"
@@ -29,7 +30,7 @@ exports[`<Dialog /> > should render 1`] = `
   </div>
   <div
     aria-hidden="true"
-    class="fixed inset-0 z-50 bg-overlay data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out"
+    class="j-dialog-overlay fixed inset-0 z-50 bg-overlay data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out"
     data-aria-hidden="true"
     data-slot="dialog-overlay"
     data-state="open"
@@ -38,7 +39,7 @@ exports[`<Dialog /> > should render 1`] = `
   <div
     aria-describedby="radix-_r_2_"
     aria-labelledby="radix-_r_0_"
-    class="group/dialog fixed z-50 flex flex-col overflow-hidden bg-popover text-popover-foreground border-border shadow-dialog outline-none top-1/2 left-1/2 w-[440px] max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] rounded-xl border [transform:translate(-50%,-50%)] data-[state=open]:animate-dialog-in data-[state=closed]:animate-dialog-out"
+    class="j-dialog-content group/dialog fixed z-50 flex flex-col overflow-hidden bg-popover text-popover-foreground border-border shadow-dialog outline-none top-1/2 left-1/2 w-[440px] max-w-[calc(100%-2rem)] max-h-[calc(100%-2rem)] rounded-xl border [transform:translate(-50%,-50%)] data-[state=open]:animate-dialog-in data-[state=closed]:animate-dialog-out"
     data-closable="true"
     data-slot="dialog-content"
     data-state="open"
@@ -49,18 +50,18 @@ exports[`<Dialog /> > should render 1`] = `
     tabindex="-1"
   >
     <div
-      class="flex flex-col gap-1.5 px-6 pt-6 pb-3 group-data-[closable=true]/dialog:pr-13"
+      class="j-dialog-header flex flex-col gap-1.5 px-6 pt-6 pb-3 group-data-[closable=true]/dialog:pr-13"
       data-slot="dialog-header"
     >
       <h2
-        class="font-display text-title font-medium text-popover-foreground"
+        class="j-dialog-title font-display text-title font-medium text-popover-foreground"
         data-slot="dialog-title"
         id="radix-_r_0_"
       >
         Title
       </h2>
       <p
-        class="text-small text-muted-foreground"
+        class="j-dialog-description text-small text-muted-foreground"
         data-slot="dialog-description"
         id="radix-_r_2_"
       >
@@ -68,16 +69,17 @@ exports[`<Dialog /> > should render 1`] = `
       </p>
     </div>
     <div
-      class="flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-1 pb-6 text-sm"
+      class="j-dialog-body flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-1 pb-6 text-sm"
       data-slot="dialog-body"
     >
       Body
     </div>
     <div
-      class="mt-auto flex items-center justify-end gap-2 border-t border-border px-6 py-4"
+      class="j-dialog-footer mt-auto flex items-center justify-end gap-2 border-t border-border px-6 py-4"
       data-slot="dialog-footer"
     >
       <button
+        class="j-dialog-close"
         data-slot="dialog-close"
         type="button"
       >
@@ -89,14 +91,14 @@ exports[`<Dialog /> > should render 1`] = `
     >
       <button
         aria-label="Close"
-        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent j-icon-button j-dialog-close"
         data-slot="dialog-close"
         data-variant="ghost"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0 text-muted-foreground"
+          class="j-icon shrink-0 text-muted-foreground"
           data-slot="icon"
           fill="none"
           height="16"

@@ -11,7 +11,7 @@ const TableHeader = ({ className, ...rest }: TableHeaderProps) => (
     <thead
       data-slot="table-header"
       { ...rest }
-      className={classNames('bg-muted', className)}
+      className={classNames('j-table-header', 'bg-muted', className)}
     />
   </TableSectionContext>
 );

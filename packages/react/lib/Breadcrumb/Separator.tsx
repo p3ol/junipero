@@ -17,6 +17,7 @@ const BreadcrumbSeparator = ({
     data-slot="breadcrumb-separator"
     { ...rest }
     className={classNames(
+      'j-breadcrumb-separator',
       'inline-flex items-center text-muted-foreground',
       className,
     )}

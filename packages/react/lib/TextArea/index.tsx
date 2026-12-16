@@ -74,6 +74,7 @@ const TextArea = ({
       ref={mergedRef}
       value={field.value ?? ''}
       className={classNames(
+        'j-text-area',
         'flex min-h-16 w-full resize-y',
         'px-(--control-input-padding-x) py-2',
         'rounded-md border border-input bg-background bg-clip-padding',

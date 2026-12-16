@@ -30,6 +30,7 @@ const Badge = ({
       data-variant={variant}
       { ...rest }
       className={classNames(
+        'j-badge',
         'inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2',
         'text-xs font-medium whitespace-nowrap [&_svg]:size-3',
         {

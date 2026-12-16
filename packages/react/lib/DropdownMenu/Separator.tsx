@@ -12,7 +12,7 @@ const DropdownMenuSeparator = ({
   <Separator
     data-slot="dropdown-menu-separator"
     { ...rest }
-    className={classNames('my-1 h-px shrink-0 bg-border', className)}
+    className={classNames('j-dropdown-menu-separator', 'my-1 h-px shrink-0 bg-border', className)}
   />
 );
 

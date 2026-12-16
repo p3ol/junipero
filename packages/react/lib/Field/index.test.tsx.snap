@@ -3,11 +3,11 @@
 exports[`<Field.Root /> > should render 1`] = `
 <div>
   <div
-    class="group/field flex flex-col gap-1.5"
+    class="j-field group/field flex flex-col gap-1.5"
     data-slot="field"
   >
     <label
-      class="inline-flex items-center gap-1.5 text-small font-medium text-foreground select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled]/field:opacity-50"
+      class="j-label inline-flex items-center gap-1.5 text-small font-medium text-foreground select-none peer-disabled:cursor-not-allowed peer-disabled:opacity-50 group-data-[disabled]/field:opacity-50"
       data-slot="label"
       for="_r_3_"
       id="_r_3_-label"
@@ -15,7 +15,7 @@ exports[`<Field.Root /> > should render 1`] = `
       Offer name
     </label>
     <p
-      class="text-xs text-muted-foreground group-data-[disabled]/field:opacity-50"
+      class="j-field-description text-xs text-muted-foreground group-data-[disabled]/field:opacity-50"
       data-slot="field-description"
       id="_r_3_-description"
     >

@@ -98,7 +98,7 @@ const Button = ({
       aria-disabled={disabled || undefined}
       { ...rest }
       disabled={asChild ? undefined : disabled}
-      className={getButtonClassName({ variant, size, icon, className })}
+      className={classNames('j-button', getButtonClassName({ variant, size, icon, className }))}
       onClick={onClick_}
     >
       { loading && <Spinner /> }

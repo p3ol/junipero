@@ -31,6 +31,7 @@ const Tag = ({
       data-removable={onRemove ? '' : undefined}
       { ...rest }
       className={classNames(
+        'j-tag',
         'inline-flex h-6 shrink-0 items-center gap-1 rounded-md border',
         'border-border bg-secondary text-small text-secondary-foreground',
         'whitespace-nowrap',
@@ -46,6 +47,7 @@ const Tag = ({
           aria-label={removeLabel ??
             (typeof children === 'string' ? `Remove ${children}` : 'Remove')}
           className={classNames(
+            'j-tag-remove',
             'inline-flex size-4 cursor-pointer items-center justify-center',
             'rounded-sm text-muted-foreground outline-none',
             'hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring',

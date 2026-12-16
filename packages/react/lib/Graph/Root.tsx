@@ -211,17 +211,19 @@ const GraphRoot = ({
         data-auto-size={autoSize || undefined}
         { ...rest }
         ref={mergedRef}
-        className={classNames('isolate', className)}
+        className={classNames('j-graph', 'isolate', className)}
         style={rootStyle}
       >
         <div
           ref={contentRef}
           data-slot="graph-content"
+          className="j-graph-content"
           style={{ position: 'absolute' }}
         >
           <div
             ref={probeRef}
             data-slot="graph-probe"
+            className="j-graph-probe"
             aria-hidden="true"
             style={probeStyle}
           />

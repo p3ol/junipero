@@ -20,6 +20,7 @@ const ToastRoot = ({
       data-variant={variant}
       { ...rest }
       className={classNames(
+        'j-toast',
         'pointer-events-auto relative grid w-full items-center',
         'grid-cols-[auto_minmax(0,1fr)_auto_auto]',
         'rounded-lg border border-border bg-popover px-4 py-3',

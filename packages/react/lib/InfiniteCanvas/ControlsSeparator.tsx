@@ -13,7 +13,11 @@ const InfiniteCanvasControlsSeparator = ({
     aria-orientation="vertical"
     data-slot="infinite-canvas-controls-separator"
     { ...rest }
-    className={classNames('mx-0.5 h-4 w-px shrink-0 bg-border', className)}
+    className={classNames(
+      'j-infinite-canvas-controls-separator',
+      'mx-0.5 h-4 w-px shrink-0 bg-border',
+      className,
+    )}
   />
 );
 

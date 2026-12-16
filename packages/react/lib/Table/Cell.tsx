@@ -11,6 +11,7 @@ const TableCell = ({ className, numeric, ...rest }: TableCellProps) => (
     data-numeric={numeric || undefined}
     { ...rest }
     className={classNames(
+      'j-table-cell',
       'h-12 px-4 align-middle whitespace-nowrap',
       numeric ? 'text-right font-mono text-code tabular-nums' : 'text-sm',
       className,

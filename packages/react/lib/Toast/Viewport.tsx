@@ -25,6 +25,7 @@ const ToastViewport = ({
     data-position={position}
     { ...rest }
     className={classNames(
+      'j-toast-viewport',
       'fixed z-100 m-0 flex max-h-screen w-full max-w-[432px] list-none',
       'gap-2 p-4 outline-none',
       {

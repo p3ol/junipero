@@ -55,7 +55,7 @@ const FieldRoot = ({
         data-invalid={isInvalid || undefined}
         data-disabled={disabled || undefined}
         { ...rest }
-        className={classNames('group/field flex flex-col gap-1.5', className)}
+        className={classNames('j-field', 'group/field flex flex-col gap-1.5', className)}
       />
     </FieldContext>
   );

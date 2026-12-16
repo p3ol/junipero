@@ -3,23 +3,23 @@
 exports[`<Alert /> > should be auto dismissable 1`] = `
 <div>
   <div
-    class="flex flex-col gap-2"
+    class="j-alerts flex flex-col gap-2"
     data-slot="alerts"
   >
     <div
-      class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-xl border p-4 text-foreground data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out bg-card border-border"
+      class="j-alert grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-xl border p-4 text-foreground data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out bg-card border-border"
       data-slot="alert"
       data-state="open"
       data-variant="default"
       role="status"
     >
       <span
-        class="col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 pt-0.5 [&_svg]:size-4 text-foreground"
+        class="j-alert-icon col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 pt-0.5 [&_svg]:size-4 text-foreground"
         data-slot="alert-icon"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -45,26 +45,26 @@ exports[`<Alert /> > should be auto dismissable 1`] = `
         </svg>
       </span>
       <div
-        class="col-start-2 row-start-1 text-sm font-medium text-foreground"
+        class="j-alert-title col-start-2 row-start-1 text-sm font-medium text-foreground"
         data-slot="alert-title"
       >
         Title
       </div>
       <div
-        class="col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=alert-title]~&]:mt-0.5"
+        class="j-alert-description col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=alert-title]~&]:mt-0.5"
         data-slot="alert-description"
       >
         Content
       </div>
       <button
         aria-label="Close"
-        class="col-start-3 row-span-2 row-start-1 -my-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        class="j-alert-close col-start-3 row-span-2 row-start-1 -my-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         data-slot="alert-close"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -92,19 +92,19 @@ exports[`<Alert /> > should be auto dismissable 1`] = `
 exports[`<Alert /> > should render 1`] = `
 <div>
   <div
-    class="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-xl border p-4 text-foreground data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out bg-card border-border"
+    class="j-alert grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start rounded-xl border p-4 text-foreground data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out bg-card border-border"
     data-slot="alert"
     data-state="open"
     data-variant="default"
     role="status"
   >
     <span
-      class="col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 pt-0.5 [&_svg]:size-4 text-foreground"
+      class="j-alert-icon col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 pt-0.5 [&_svg]:size-4 text-foreground"
       data-slot="alert-icon"
     >
       <svg
         aria-hidden="true"
-        class="shrink-0"
+        class="j-icon shrink-0"
         data-slot="icon"
         fill="none"
         height="16"
@@ -130,26 +130,26 @@ exports[`<Alert /> > should render 1`] = `
       </svg>
     </span>
     <div
-      class="col-start-2 row-start-1 text-sm font-medium text-foreground"
+      class="j-alert-title col-start-2 row-start-1 text-sm font-medium text-foreground"
       data-slot="alert-title"
     >
       Title
     </div>
     <div
-      class="col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=alert-title]~&]:mt-0.5"
+      class="j-alert-description col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=alert-title]~&]:mt-0.5"
       data-slot="alert-description"
     >
       Content
     </div>
     <button
       aria-label="Close"
-      class="col-start-3 row-span-2 row-start-1 -my-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      class="j-alert-close col-start-3 row-span-2 row-start-1 -my-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       data-slot="alert-close"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="shrink-0"
+        class="j-icon shrink-0"
         data-slot="icon"
         fill="none"
         height="16"

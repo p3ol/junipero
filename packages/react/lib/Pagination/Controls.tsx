@@ -11,7 +11,7 @@ const PaginationControls = ({
   <div
     data-slot="pagination-controls"
     { ...rest }
-    className={classNames('flex items-center gap-2', className)}
+    className={classNames('j-pagination-controls', 'flex items-center gap-2', className)}
   />
 );
 

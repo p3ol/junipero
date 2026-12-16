@@ -222,7 +222,12 @@ describe('<Logo.Lockup />', () => {
       Array.from(
         container.querySelectorAll('[data-slot="logo-lockup-name"]')
       ).map(el => el.className)
-    ).toEqual(['font-medium', 'font-medium', 'font-normal', 'font-normal']);
+    ).toEqual([
+      'j-logo-lockup-name font-medium',
+      'j-logo-lockup-name font-medium',
+      'j-logo-lockup-name font-normal',
+      'j-logo-lockup-name font-normal',
+    ]);
     unmount();
   });
 
@@ -233,7 +238,8 @@ describe('<Logo.Lockup />', () => {
     const lockup = getByRole('img', { name: 'Darwin CX' });
     expect(lockup.textContent).toBe('Darwin CX');
     expect(getByText('CX').className).toBe('font-normal');
-    expect(getByText('CX').parentElement?.className).toBe('font-medium');
+    expect(getByText('CX').parentElement?.className)
+      .toBe('j-logo-lockup-name font-medium');
     unmount();
   });
 });

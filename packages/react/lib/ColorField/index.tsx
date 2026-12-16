@@ -330,6 +330,7 @@ const ColorField = ({
           data-disabled={field.controlProps['data-disabled']}
           style={style}
           className={classNames(
+            'j-color-field',
             'relative flex items-center gap-2 cursor-text pl-2',
             'pr-(--control-input-padding-x)',
             'h-(--control-height) rounded-md border border-input',
@@ -349,6 +350,7 @@ const ColorField = ({
           <span
             data-slot="color-field-swatch"
             className={classNames(
+              'j-color-field-swatch',
               'size-4 shrink-0 cursor-pointer rounded-sm',
               'inset-ring inset-ring-foreground/25',
             )}
@@ -387,6 +389,7 @@ const ColorField = ({
               disabled={field.disabled}
               data-slot="color-field-trigger"
               className={classNames(
+                'j-color-field-trigger',
                 'flex shrink-0 cursor-pointer items-center justify-center',
                 'rounded-sm text-muted-foreground outline-none',
                 'disabled:cursor-not-allowed',
@@ -402,7 +405,7 @@ const ColorField = ({
         sideOffset={8}
         container={container}
         data-slot="color-field-content"
-        className="flex w-64 flex-col gap-3"
+        className="j-color-field-content flex w-64 flex-col gap-3"
         onOpenAutoFocus={e => {
           if (document.activeElement === inputRef.current) {
             e.preventDefault();
@@ -428,6 +431,7 @@ const ColorField = ({
           data-slot="color-field-area"
           data-dragging={dragging || undefined}
           className={classNames(
+            'j-color-field-area',
             'relative h-36 w-full cursor-crosshair touch-none rounded-md',
             'outline-none focus-visible:ring-2 focus-visible:ring-ring',
             'focus-visible:ring-offset-2 focus-visible:ring-offset-popover',
@@ -447,6 +451,7 @@ const ColorField = ({
           <span
             data-slot="color-field-area-thumb"
             className={classNames(
+              'j-color-field-area-thumb',
               'pointer-events-none absolute size-3 -translate-x-1/2',
               '-translate-y-1/2 rounded-full border-2 border-ring shadow-sm',
             )}
@@ -466,6 +471,7 @@ const ColorField = ({
               value={[Math.round(hsva.h * 360)]}
               disabled={field.disabled}
               className={classNames(
+                'j-color-field-hue',
                 'relative flex h-3 w-full touch-none select-none',
                 'items-center',
               )}
@@ -498,6 +504,7 @@ const ColorField = ({
               value={[Math.round(hsva.a * 100)]}
               disabled={field.disabled}
               className={classNames(
+                'j-color-field-alpha',
                 'relative flex h-3 w-full touch-none select-none',
                 'items-center',
               )}
@@ -528,6 +535,7 @@ const ColorField = ({
           <div
             data-slot="color-field-preview"
             className={classNames(
+              'j-color-field-preview',
               'size-8 shrink-0 rounded-md',
               'inset-ring inset-ring-foreground/25',
             )}
@@ -543,12 +551,12 @@ const ColorField = ({
               <div
                 key={g}
                 data-slot="color-field-presets"
-                className="flex flex-col gap-1.5"
+                className="j-color-field-presets flex flex-col gap-1.5"
               >
                 { group.label && (
                   <div
                     data-slot="color-field-presets-label"
-                    className="text-xs text-muted-foreground"
+                    className="j-color-field-presets-label text-xs text-muted-foreground"
                   >
                     { group.label }
                   </div>
@@ -566,6 +574,7 @@ const ColorField = ({
                         data-slot="color-field-preset"
                         data-state={selected ? 'on' : 'off'}
                         className={classNames(
+                          'j-color-field-preset',
                           'size-5 cursor-pointer rounded-sm outline-none',
                           'inset-ring inset-ring-foreground/25',
                           'disabled:pointer-events-none',
@@ -590,6 +599,7 @@ const ColorField = ({
                           side="top"
                           container={container}
                           data-slot="color-field-preset-tooltip"
+                          className="j-color-field-preset-tooltip"
                         >
                           { preset.title }
                         </Tooltip.Content>
@@ -604,7 +614,7 @@ const ColorField = ({
           </Tooltip.Provider>
         ) }
         { renderMenuContent && (
-          <div data-slot="color-field-content-extra">
+          <div data-slot="color-field-content-extra" className="j-color-field-content-extra">
             { renderMenuContent({
               value: field.value,
               setValue: field.setValue,

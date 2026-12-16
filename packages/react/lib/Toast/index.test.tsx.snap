@@ -2,13 +2,13 @@
 
 exports[`<Toast /> > should render 1`] = `
 <ol
-  class="fixed z-100 m-0 flex max-h-screen w-full max-w-[432px] list-none gap-2 p-4 outline-none bottom-0 right-0 flex-col"
+  class="j-toast-viewport fixed z-100 m-0 flex max-h-screen w-full max-w-[432px] list-none gap-2 p-4 outline-none bottom-0 right-0 flex-col"
   data-position="bottom-right"
   data-slot="toast-viewport"
   tabindex="-1"
 >
   <li
-    class="pointer-events-auto relative grid w-full items-center grid-cols-[auto_minmax(0,1fr)_auto_auto] rounded-lg border border-border bg-popover px-4 py-3 text-popover-foreground shadow-popover outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:animate-toast-in data-[state=closed]:animate-toast-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:translate-y-(--radix-toast-swipe-move-y) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:translate-y-0 data-[swipe=cancel]:transition-[translate] data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:translate-y-(--radix-toast-swipe-end-y)"
+    class="j-toast pointer-events-auto relative grid w-full items-center grid-cols-[auto_minmax(0,1fr)_auto_auto] rounded-lg border border-border bg-popover px-4 py-3 text-popover-foreground shadow-popover outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:animate-toast-in data-[state=closed]:animate-toast-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:translate-y-(--radix-toast-swipe-move-y) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:translate-y-0 data-[swipe=cancel]:transition-[translate] data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:translate-y-(--radix-toast-swipe-end-y)"
     data-radix-collection-item=""
     data-slot="toast"
     data-state="open"
@@ -18,12 +18,12 @@ exports[`<Toast /> > should render 1`] = `
     tabindex="0"
   >
     <span
-      class="col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 [&_svg]:size-4 text-foreground"
+      class="j-toast-icon col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 [&_svg]:size-4 text-foreground"
       data-slot="toast-icon"
     >
       <svg
         aria-hidden="true"
-        class="shrink-0"
+        class="j-icon shrink-0"
         data-slot="icon"
         fill="none"
         height="16"
@@ -49,19 +49,19 @@ exports[`<Toast /> > should render 1`] = `
       </svg>
     </span>
     <div
-      class="col-start-2 row-start-1 text-sm font-medium text-popover-foreground"
+      class="j-toast-title col-start-2 row-start-1 text-sm font-medium text-popover-foreground"
       data-slot="toast-title"
     >
       Title
     </div>
     <div
-      class="col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=toast-title]~&]:mt-0.5"
+      class="j-toast-description col-start-2 row-start-2 text-small text-muted-foreground [[data-slot=toast-title]~&]:mt-0.5"
       data-slot="toast-description"
     >
       Content
     </div>
     <button
-      class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent col-start-3 row-span-2 row-start-1 ml-3"
+      class="j-toast-action relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent col-start-3 row-span-2 row-start-1 ml-3"
       data-radix-toast-announce-alt="Undo the change"
       data-radix-toast-announce-exclude=""
       data-slot="toast-action"
@@ -72,14 +72,14 @@ exports[`<Toast /> > should render 1`] = `
     </button>
     <button
       aria-label="Close"
-      class="col-start-4 row-span-2 row-start-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      class="j-toast-close col-start-4 row-span-2 row-start-1 -mr-1 ml-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       data-radix-toast-announce-exclude=""
       data-slot="toast-close"
       type="button"
     >
       <svg
         aria-hidden="true"
-        class="shrink-0"
+        class="j-icon shrink-0"
         data-slot="icon"
         fill="none"
         height="14"

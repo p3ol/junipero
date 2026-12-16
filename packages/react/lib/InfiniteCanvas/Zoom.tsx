@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { classNames } from '@junipero/core';
 
 import Controls, { type InfiniteCanvasControlsProps } from './Controls';
 import ControlsSeparator from './ControlsSeparator';
@@ -24,9 +25,14 @@ const InfiniteCanvasZoom = ({
   open,
   transitionDuration = 200,
   onOpenChange,
+  className,
   ...rest
 }: InfiniteCanvasZoomProps) => (
-  <Controls data-slot="infinite-canvas-zoom" { ...rest }>
+  <Controls
+    data-slot="infinite-canvas-zoom"
+    { ...rest }
+    className={classNames('j-infinite-canvas-zoom', className)}
+  >
     <ZoomOut transitionDuration={transitionDuration} />
     <ZoomMenu
       container={container}

@@ -15,7 +15,7 @@ const DialogOverlay = ({ className, ...rest }: DialogOverlayProps) => (
   <Overlay
     data-slot="dialog-overlay"
     { ...rest }
-    className={getDialogOverlayClassName(className)}
+    className={classNames('j-dialog-overlay', getDialogOverlayClassName(className))}
   />
 );
 

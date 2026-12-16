@@ -24,7 +24,7 @@ const BreadcrumbItem = ({
   return (
     <li
       data-slot="breadcrumb-item"
-      className="inline-flex items-center gap-1.5"
+      className="j-breadcrumb-item inline-flex items-center gap-1.5"
     >
       <Comp
         data-slot="breadcrumb-link"
@@ -32,6 +32,7 @@ const BreadcrumbItem = ({
         href={href}
         { ...rest }
         className={classNames(
+          'j-breadcrumb-link',
           'rounded-sm text-sm outline-none transition-colors',
           'focus-visible:ring-2 focus-visible:ring-ring',
           'focus-visible:ring-offset-2 focus-visible:ring-offset-background',

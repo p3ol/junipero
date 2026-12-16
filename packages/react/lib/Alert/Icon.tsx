@@ -23,6 +23,7 @@ const AlertIcon = ({
       data-slot="alert-icon"
       { ...rest }
       className={classNames(
+        'j-alert-icon',
         'col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0 pt-0.5',
         '[&_svg]:size-4',
         {

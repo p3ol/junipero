@@ -20,6 +20,7 @@ const TouchableZone = ({
       data-slot="touchable-zone"
       { ...rest }
       className={classNames(
+        'j-touchable-zone',
         'inline-flex items-center justify-center gap-2 p-6',
         'rounded-lg border border-dashed border-border bg-muted',
         'text-sm text-muted-foreground cursor-pointer select-none',

@@ -15,6 +15,7 @@ const LogoGrain = ({ className, frequency, radius }: LogoGrainProps) => {
       aria-hidden="true"
       data-slot="logo-grain"
       className={classNames(
+        'j-logo-grain',
         'pointer-events-none absolute inset-0 size-full mix-blend-overlay',
         className,
       )}

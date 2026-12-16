@@ -4,24 +4,24 @@ exports[`<Pagination /> > should render 1`] = `
 <div>
   <nav
     aria-label="Pagination"
-    class="flex min-h-13 items-center justify-between gap-4 px-4 py-2.5"
+    class="j-pagination flex min-h-13 items-center justify-between gap-4 px-4 py-2.5"
     data-slot="pagination"
   >
     <p
       aria-live="polite"
-      class="text-small text-muted-foreground"
+      class="j-pagination-summary text-small text-muted-foreground"
       data-slot="pagination-summary"
     >
       1–5 of 48 paywalls
     </p>
     <div
-      class="flex items-center gap-2"
+      class="j-pagination-controls flex items-center gap-2"
       data-slot="pagination-controls"
     >
       <button
         aria-disabled="true"
         aria-label="Previous page"
-        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+        class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent j-icon-button j-pagination-previous"
         data-slot="pagination-previous"
         data-variant="outline"
         disabled=""
@@ -29,7 +29,7 @@ exports[`<Pagination /> > should render 1`] = `
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -48,14 +48,14 @@ exports[`<Pagination /> > should render 1`] = `
       </button>
       <button
         aria-label="Next page"
-        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent"
+        class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 border border-border text-foreground hover:bg-accent j-icon-button j-pagination-next"
         data-slot="pagination-next"
         data-variant="outline"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"

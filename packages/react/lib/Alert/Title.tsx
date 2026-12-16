@@ -14,6 +14,7 @@ const AlertTitle = ({ asChild, className, ...rest }: AlertTitleProps) => {
       data-slot="alert-title"
       { ...rest }
       className={classNames(
+        'j-alert-title',
         'col-start-2 row-start-1 text-sm font-medium text-foreground',
         className,
       )}

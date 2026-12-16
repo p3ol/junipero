@@ -139,6 +139,7 @@ const RadioGroupRoot = ({
           options ? parseValue(field.value) : field.value
         )}
         className={classNames(
+          'j-radio-group',
           'group/radio-group flex flex-col gap-3',
           'aria-[orientation=horizontal]:flex-row',
           className,

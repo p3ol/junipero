@@ -11,7 +11,7 @@ const TableFooter = ({ className, ...rest }: TableFooterProps) => (
     <tfoot
       data-slot="table-footer"
       { ...rest }
-      className={classNames('bg-muted font-medium', className)}
+      className={classNames('j-table-footer', 'bg-muted font-medium', className)}
     />
   </TableSectionContext>
 );

@@ -10,6 +10,7 @@ const DialogTitle = ({ className, ...rest }: DialogTitleProps) => (
     data-slot="dialog-title"
     { ...rest }
     className={classNames(
+      'j-dialog-title',
       'font-display text-title font-medium text-popover-foreground',
       className,
     )}

@@ -3,7 +3,7 @@
 exports[`<Card /> > should render 1`] = `
 <div>
   <div
-    class="flex flex-col rounded-xl border border-border bg-card text-card-foreground"
+    class="j-card flex flex-col rounded-xl border border-border bg-card text-card-foreground"
     data-slot="card"
   />
 </div>

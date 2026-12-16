@@ -78,6 +78,7 @@ const AlertRoot = ({
         { ...rest }
         ref={mergedRef}
         className={classNames(
+          'j-alert',
           'grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start',
           'rounded-xl border p-4 text-foreground',
           'data-[state=open]:animate-fade-in',

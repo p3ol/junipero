@@ -6,7 +6,7 @@ import {
   useReducer,
 } from 'react';
 import { Slot } from '@radix-ui/react-slot';
-import { mockState } from '@junipero/core';
+import { mockState, classNames } from '@junipero/core';
 
 export declare interface MoveableState {
   moving: boolean;
@@ -46,6 +46,7 @@ const Moveable = ({
   onMoveStart,
   onMove,
   onMoveEnd,
+  className,
   ...rest
 }: MoveableProps) => {
   const Comp = asChild ? Slot : 'div';
@@ -145,6 +146,7 @@ const Moveable = ({
       data-moving={state.moving || undefined}
       data-disabled={disabled || undefined}
       { ...rest }
+      className={classNames('j-moveable', className)}
       style={{
         ...style,
         ...strategy === 'position' ? {

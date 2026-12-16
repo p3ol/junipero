@@ -24,6 +24,7 @@ const LogoFold = ({
     data-product={product}
     { ...rest }
     className={classNames(
+      'j-logo-fold',
       'relative isolate w-full rounded-2xl text-tile-light',
       className,
     )}

@@ -83,12 +83,12 @@ The v3 global classes no longer exist:
 
 ## Overriding styles
 
-v3 styles were plain, high-specificity CSS (`.junipero.button.primary`). v4 styles are in cascade layers, so any CSS of yours outside a layer wins over them. Target parts with their `data-slot` attribute instead of v3's class names:
+v3 styles were plain, high-specificity CSS (`.junipero.button.primary`). v4 styles are in cascade layers, so any CSS of yours outside a layer wins over them. Every part has a `j-<part>` class (and a matching `data-slot` attribute) to target it. They replace v3's `junipero <component>` classes, so v3 and v4 styles can't collide while you migrate:
 
 ```css
 /* v3 */
 .junipero.button { border-radius: 999px; }
 
 /* v4 */
-[data-slot="button"] { border-radius: 999px; }
+.j-button { border-radius: 999px; }
 ```

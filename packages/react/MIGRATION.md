@@ -167,15 +167,19 @@ Controls (buttons, fields, selects…) have a new `size` prop, from `"1"` to `"4
 
 ### Styling
 
-The `junipero` class and the part classes (`junipero dropdown`, `menu-inner`, `opened`, `active`…) are gone. Every part has a `data-slot` attribute instead, and states are `data-*` attributes (`data-state="open"`, `data-disabled`, `data-highlighted`…):
+Every part now has a `j-<part>` class (`j-button`, `j-dialog-content`, `j-dropdown-menu-item`…) and a matching `data-slot` attribute. The v3 `junipero <component>` classes are gone, so v3 and v4 styles can't collide while you migrate. So are the state classes (`opened`, `active`, `dirty`, `invalid`…): states are now `data-*` attributes (`data-state="open"`, `data-disabled`, `data-highlighted`…).
 
 ```css
 /* v3 */
 .junipero.dropdown-menu .menu-inner { … }
+.junipero.dropdown-item.active { … }
 
 /* v4 */
-[data-slot="dropdown-menu-content"] { … }
+.j-dropdown-menu-content { … }
+.j-dropdown-menu-item[data-highlighted] { … }
 ```
+
+The part names are the ones used in the [component reference](#forms), in kebab case: `TextField.Root` is `j-text-field`, `Dialog.Content` is `j-dialog-content`. A component built on another one also gets its classes: an `IconButton` has both `j-button` and `j-icon-button`.
 
 - `className` is appended after the component's own classes. Junipero doesn't merge conflicting Tailwind classes, so use Tailwind's important modifier (e.g. `h-10!`) to override one of the component's utilities.
 - To style portalled parts from one place, use the variants of [`@junipero/tailwind-plugin`](../tailwind-plugin/MIGRATION.md) (`floating:`, `dropdown-menu-item:`, `dialog-close:`…).
@@ -1078,7 +1082,7 @@ const graphRef = useRef<GraphApi>(null);
 
 - `Graph` `ref` (`GraphRef`) → `apiRef` (`GraphApi`: `store`, `getBounds` and `toGraphPoint`). `ref` now gives the root `<div>`.
 - `GraphNode`, `GraphEdge` and `GraphHandle` refs now give their DOM element. Read a node's position from the store (`useGraphSelector` or `apiRef.current.store.nodes`), and whether it moves from `onMoveStart` / `onMoveEnd`.
-- `noDragSelector` now matches `[data-slot="graph-handle"]` instead of `.junipero.graph-handle`. A `data-nodrag` attribute works like the `nodrag` class.
+- `noDragSelector` now matches `[data-slot="graph-handle"]` instead of `.junipero.graph-handle`. In a custom selector, use `.j-graph-handle` or `[data-slot="graph-handle"]`. A `data-nodrag` attribute works like the `nodrag` class.
 - Edge color is set with the `--stroke-color` CSS variable, and handle size with `--handle-size`.
 - State classes are now attributes: `data-moving`, `data-selected`, `data-draggable` on nodes; `data-type`, `data-position` and `data-state="connecting" | "valid" | "invalid"` on handles; `data-type`, `data-line-style`, `data-animated` and `data-selected` on edges.
 - New: `asChild` on `Graph.Node`.

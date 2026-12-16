@@ -67,7 +67,7 @@ Controls (buttons, fields, selects…) accept a `size` prop from `"1"` to `"4"`,
 
 ### Overriding styles
 
-Every component accepts a `className`, appended after its own classes, and exposes `data-slot` / `data-state` attributes you can target. Junipero does not merge conflicting Tailwind classes: use Tailwind's important modifier (e.g. `h-10!`) when you need to override one of the component's own utilities. To style parts rendered in portals (menus, tooltips, dialogs…) from one place, use the variants of [@junipero/tailwind-plugin](https://github.com/p3ol/junipero/tree/master/packages/tailwind-plugin) (`floating:`, `dropdown-menu-item:`, `dialog-close:`…).
+Every component accepts a `className`, appended after its own classes. Each part has a `j-<part>` class (`j-button`, `j-dialog-content`…) and a matching `data-slot` attribute you can target, and its state is in `data-*` attributes (`data-state`, `data-disabled`…). Junipero does not merge conflicting Tailwind classes: use Tailwind's important modifier (e.g. `h-10!`) when you need to override one of the component's own utilities. To style parts rendered in portals (menus, tooltips, dialogs…) from one place, use the variants of [@junipero/tailwind-plugin](https://github.com/p3ol/junipero/tree/master/packages/tailwind-plugin) (`floating:`, `dropdown-menu-item:`, `dialog-close:`…).
 
 #### Dependencies
 

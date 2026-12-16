@@ -683,6 +683,7 @@ const InfiniteCanvasRoot = ({
         { ...rest }
         ref={mergedRef}
         className={classNames(
+          'j-infinite-canvas',
           'relative isolate overflow-hidden',
           cursorMode === 'pan' &&
             (state.panning ? 'cursor-grabbing' : 'cursor-grab'),
@@ -694,6 +695,7 @@ const InfiniteCanvasRoot = ({
           ref={contentRef}
           data-slot="infinite-canvas-content"
           className={classNames(
+            'j-infinite-canvas-content',
             'relative z-1 h-fit w-fit overflow-visible',
             cursorMode === 'pan' && 'pointer-events-none select-none',
           )}
@@ -714,6 +716,7 @@ const InfiniteCanvasRoot = ({
           data-slot="infinite-canvas-background"
           aria-hidden="true"
           className={classNames(
+            'j-infinite-canvas-background',
             'pointer-events-none absolute inset-0 z-0 size-full',
             'text-border',
           )}

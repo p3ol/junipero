@@ -93,7 +93,7 @@ const Bar = ({
       <g
         data-slot="chart-bar"
         { ...rest }
-        className={classNames('pointer-events-none', className)}
+        className={classNames('j-chart-bar', 'pointer-events-none', className)}
       >
         { barStacks.map((barStack, i) => {
           const serieFillStyle: BarFillStyle = (
@@ -113,7 +113,7 @@ const Bar = ({
               }[serieFillStyle as string] ?? `url(#${seriePatternId})`}
               stroke={serieFillStyle === 'solid' ? 'none' : 'currentColor'}
               strokeWidth={1}
-              className={getSerieColorClassName(i)}
+              className={classNames('j-chart-bar-serie', getSerieColorClassName(i))}
             >
               { hasPattern(serieFillStyle) && (
                 <defs>
@@ -127,6 +127,7 @@ const Bar = ({
                 <rect
                   key={j}
                   data-slot="chart-bar-rect"
+                  className="j-chart-bar-rect"
                   width={barWidth}
                   height={yAxis.range(bar[0]) - yAxis.range(bar[1])}
                   x={xAxis.range(xAxis.data?.[j] as Date)}
@@ -142,6 +143,7 @@ const Bar = ({
           <g
             ref={anchorRef}
             data-slot="chart-bar-cursor"
+            className="j-chart-bar-cursor"
             transform={`translate(${cursor.x}, ${cursor.y})`}
           />
           <ChartTooltip { ...tooltipProps } anchor={anchorRef}>

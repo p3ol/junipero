@@ -3,23 +3,23 @@
 exports[`<Calendar /> > should render 1`] = `
 <div>
   <div
-    class="flex w-fit flex-col gap-2"
+    class="j-calendar flex w-fit flex-col gap-2"
     data-slot="calendar"
   >
     <div
-      class="flex w-full items-center justify-between"
+      class="j-calendar-header flex w-full items-center justify-between"
       data-slot="calendar-header"
     >
       <button
         aria-label="Previous month"
-        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent j-icon-button j-calendar-previous"
         data-slot="calendar-previous"
         data-variant="ghost"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -38,7 +38,7 @@ exports[`<Calendar /> > should render 1`] = `
       </button>
       <div
         aria-live="polite"
-        class="text-sm font-medium text-foreground"
+        class="j-calendar-title text-sm font-medium text-foreground"
         data-slot="calendar-title"
         id="_r_0_"
       >
@@ -48,14 +48,14 @@ exports[`<Calendar /> > should render 1`] = `
       </div>
       <button
         aria-label="Next month"
-        class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent"
+        class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 control-1 text-foreground hover:bg-accent j-icon-button j-calendar-next"
         data-slot="calendar-next"
         data-variant="ghost"
         type="button"
       >
         <svg
           aria-hidden="true"
-          class="shrink-0"
+          class="j-icon shrink-0"
           data-slot="icon"
           fill="none"
           height="16"
@@ -75,7 +75,7 @@ exports[`<Calendar /> > should render 1`] = `
     </div>
     <div
       aria-labelledby="_r_0_"
-      class="flex flex-col gap-2"
+      class="j-calendar-grid flex flex-col gap-2"
       data-slot="calendar-grid"
       role="grid"
     >
@@ -84,49 +84,49 @@ exports[`<Calendar /> > should render 1`] = `
         role="row"
       >
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           Mo
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           Tu
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           We
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           Th
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           Fr
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
           Sa
         </div>
         <div
-          class="flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
+          class="j-calendar-week-day flex h-5 w-8 items-start justify-center text-xs text-muted-foreground"
           data-slot="calendar-week-day"
           role="columnheader"
         >
@@ -134,7 +134,7 @@ exports[`<Calendar /> > should render 1`] = `
         </div>
       </div>
       <div
-        class="flex"
+        class="j-calendar-week flex"
         data-slot="calendar-week"
         role="row"
       >
@@ -145,7 +145,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="28 January 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -161,7 +161,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="29 January 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -177,7 +177,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="30 January 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -193,7 +193,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="31 January 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -209,7 +209,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="1 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background bg-primary font-medium text-primary-foreground"
             data-selected="true"
             data-slot="calendar-day"
             tabindex="0"
@@ -225,7 +225,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="2 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -240,7 +240,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="3 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -250,7 +250,7 @@ exports[`<Calendar /> > should render 1`] = `
         </div>
       </div>
       <div
-        class="flex"
+        class="j-calendar-week flex"
         data-slot="calendar-week"
         role="row"
       >
@@ -261,7 +261,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="4 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -276,7 +276,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="5 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -291,7 +291,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="6 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -306,7 +306,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="7 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -321,7 +321,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="8 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -336,7 +336,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="9 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -351,7 +351,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="10 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -361,7 +361,7 @@ exports[`<Calendar /> > should render 1`] = `
         </div>
       </div>
       <div
-        class="flex"
+        class="j-calendar-week flex"
         data-slot="calendar-week"
         role="row"
       >
@@ -372,7 +372,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="11 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -387,7 +387,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="12 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -402,7 +402,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="13 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -417,7 +417,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="14 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -432,7 +432,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="15 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -447,7 +447,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="16 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -462,7 +462,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="17 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -472,7 +472,7 @@ exports[`<Calendar /> > should render 1`] = `
         </div>
       </div>
       <div
-        class="flex"
+        class="j-calendar-week flex"
         data-slot="calendar-week"
         role="row"
       >
@@ -483,7 +483,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="18 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -498,7 +498,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="19 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -513,7 +513,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="20 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -528,7 +528,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="21 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -543,7 +543,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="22 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -558,7 +558,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="23 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -573,7 +573,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="24 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -583,7 +583,7 @@ exports[`<Calendar /> > should render 1`] = `
         </div>
       </div>
       <div
-        class="flex"
+        class="j-calendar-week flex"
         data-slot="calendar-week"
         role="row"
       >
@@ -594,7 +594,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="25 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -609,7 +609,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="26 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -624,7 +624,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="27 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -639,7 +639,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="28 February 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-foreground"
             data-slot="calendar-day"
             tabindex="-1"
             type="button"
@@ -654,7 +654,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="1 March 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -670,7 +670,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="2 March 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"
@@ -686,7 +686,7 @@ exports[`<Calendar /> > should render 1`] = `
         >
           <button
             aria-label="3 March 2019"
-            class="relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
+            class="j-calendar-day relative flex size-8 items-center justify-center cursor-pointer select-none rounded-md text-small outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background hover:bg-accent text-muted-foreground opacity-60"
             data-outside="true"
             data-slot="calendar-day"
             tabindex="-1"

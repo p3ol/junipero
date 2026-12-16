@@ -23,6 +23,7 @@ const LogoMark = ({
     data-product={product}
     { ...rest }
     className={classNames(
+      'j-logo-mark',
       'relative isolate inline-block shrink-0 rounded-[22%]',
       className,
     )}

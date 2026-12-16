@@ -19,10 +19,10 @@ const SelectItem = ({ children, className, ...rest }: SelectItemProps) => (
   <Item
     data-slot="select-item"
     { ...rest }
-    className={getSelectItemClassName(className)}
+    className={classNames('j-select-item', getSelectItemClassName(className))}
   >
     <span className="absolute left-2 flex size-4 items-center justify-center">
-      <ItemIndicator data-slot="select-item-indicator" asChild>
+      <ItemIndicator data-slot="select-item-indicator" className="j-select-item-indicator" asChild>
         <Check />
       </ItemIndicator>
     </span>

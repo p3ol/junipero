@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { classNames } from '@junipero/core';
 
 import IconButton, { type IconButtonProps } from '../IconButton';
 import { ZoomOut } from '../icons';
@@ -15,6 +16,7 @@ const InfiniteCanvasZoomOut = ({
   transitionDuration = 200,
   variant = 'ghost',
   onClick,
+  className,
   ...rest
 }: InfiniteCanvasZoomOutProps) => {
   const { zoomOut } = useInfiniteCanvas();
@@ -23,6 +25,7 @@ const InfiniteCanvasZoomOut = ({
     <IconButton
       data-slot="infinite-canvas-zoom-out"
       { ...rest }
+      className={classNames('j-infinite-canvas-zoom-out', className)}
       aria-label={ariaLabel}
       title={title ?? ariaLabel}
       variant={variant}

@@ -20,7 +20,7 @@ const Spinner = ({
     strokeWidth={2}
     data-slot="spinner"
     { ...rest }
-    className={classNames('shrink-0 animate-spin', className)}
+    className={classNames('j-spinner', 'shrink-0 animate-spin', className)}
   >
     <circle cx="12" cy="12" r="10" stroke="var(--color-border)" />
     <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeLinecap="round" />

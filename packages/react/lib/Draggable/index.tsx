@@ -3,6 +3,7 @@ import {
   type DragEvent,
   useState,
 } from 'react';
+import { classNames } from '@junipero/core';
 import { Slot } from '@radix-ui/react-slot';
 import { useTimeout } from '@junipero/hooks';
 
@@ -31,6 +32,7 @@ const Draggable = ({
   onBeforeDragStart,
   onDragStart,
   onDragEnd,
+  className,
   ...rest
 }: DraggableProps) => {
   const Comp = asChild ? Slot : 'div';
@@ -105,6 +107,7 @@ const Draggable = ({
       data-dragged={(!disabled && dragged) || undefined}
       data-disabled={disabled || undefined}
       { ...rest }
+      className={classNames('j-draggable', className)}
       draggable={!disabled}
       onDragStart={onDragStart_}
       onDrag={onDrag_}

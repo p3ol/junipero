@@ -33,6 +33,7 @@ const TooltipContent = ({
         forceMount={forceMount}
         { ...rest }
         className={classNames(
+          'j-tooltip-content',
           'z-50 max-w-64 rounded-md bg-primary px-2.5 py-1.25 text-xs',
           'text-primary-foreground',
           'origin-(--radix-tooltip-content-transform-origin)',

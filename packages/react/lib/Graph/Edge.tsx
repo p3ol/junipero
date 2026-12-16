@@ -122,6 +122,7 @@ const GraphEdge = ({
         data-selected={selected || undefined}
         { ...rest }
         className={classNames(
+          'j-graph-edge',
           'pointer-events-none z-0',
           selected
             ? '[--stroke-color:var(--color-foreground)]'
@@ -147,6 +148,7 @@ const GraphEdge = ({
             <marker
               id={markerId}
               data-slot="graph-edge-arrow"
+              className="j-graph-edge-arrow"
               viewBox="0 0 10 10"
               refX={10}
               refY={5}
@@ -168,6 +170,7 @@ const GraphEdge = ({
           fill="none"
           markerEnd={arrow ? `url(#${markerId})` : undefined}
           className={classNames(
+            'j-graph-edge-path',
             'stroke-(--stroke-color) [stroke-width:var(--stroke-width)]',
             '[stroke-dasharray:var(--stroke-dasharray)]',
             '[stroke-linecap:var(--stroke-linecap)] transition-[stroke]',
@@ -190,7 +193,7 @@ const GraphEdge = ({
             fill="none"
             stroke="transparent"
             strokeWidth={interactionWidth}
-            className="cursor-pointer [pointer-events:stroke]"
+            className="j-graph-edge-interaction cursor-pointer [pointer-events:stroke]"
           />
         ) }
       </svg>
@@ -200,6 +203,7 @@ const GraphEdge = ({
           data-slot="graph-edge-label"
           data-selected={selected || undefined}
           className={classNames(
+            'j-graph-edge-label',
             'z-1 rounded-md border bg-card px-2 py-0.5 text-xs',
             'whitespace-nowrap text-card-foreground',
             selected ? 'border-foreground' : 'border-border',

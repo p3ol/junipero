@@ -24,6 +24,7 @@ export const FillPattern = ({
         <linearGradient
           id={id}
           data-slot="chart-pattern"
+          className="j-chart-pattern"
           data-fill-style={fillStyle}
           x1="0"
           y1="0"
@@ -39,6 +40,7 @@ export const FillPattern = ({
         <pattern
           id={id}
           data-slot="chart-pattern"
+          className="j-chart-pattern"
           data-fill-style={fillStyle}
           width={6}
           height={6}
@@ -61,6 +63,7 @@ export const FillPattern = ({
         <pattern
           id={id}
           data-slot="chart-pattern"
+          className="j-chart-pattern"
           data-fill-style={fillStyle}
           width={5}
           height={5}

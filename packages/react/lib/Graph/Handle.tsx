@@ -269,6 +269,7 @@ const GraphHandle = ({
       { ...rest }
       ref={mergedRef}
       className={classNames(
+        'j-graph-handle',
         'absolute z-1 box-border size-[var(--handle-size,10px)]',
         'rounded-full border-2 border-muted-foreground bg-background',
         'touch-none transition-colors outline-none',

@@ -45,6 +45,7 @@ const ChartTooltip = ({
       { ...rest }
       ref={innerRef}
       className={classNames(
+        'j-chart-tooltip',
         'pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full',
         'rounded-md border border-border bg-popover px-2 py-1.5',
         'text-xs text-popover-foreground shadow-popover',

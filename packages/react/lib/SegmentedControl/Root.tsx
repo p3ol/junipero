@@ -21,6 +21,7 @@ const SegmentedControlRoot = ({
     loop
     { ...rest }
     className={classNames(
+      'j-segmented-control',
       'inline-flex w-fit items-center rounded-lg bg-muted p-1',
       'data-[disabled]:opacity-50',
       getControlSizeClassName(size),

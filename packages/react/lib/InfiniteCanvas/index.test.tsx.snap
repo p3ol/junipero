@@ -3,12 +3,12 @@
 exports[`<InfiniteCanvas.Root /> > should render an infinite canvas 1`] = `
 <div>
   <div
-    class="relative isolate overflow-hidden"
+    class="j-infinite-canvas relative isolate overflow-hidden"
     data-cursor-mode="default"
     data-slot="infinite-canvas"
   >
     <div
-      class="relative z-1 h-fit w-fit overflow-visible"
+      class="j-infinite-canvas-content relative z-1 h-fit w-fit overflow-visible"
       data-slot="infinite-canvas-content"
       style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1); transform-origin: 0px 0px;"
     >
@@ -20,7 +20,7 @@ exports[`<InfiniteCanvas.Root /> > should render an infinite canvas 1`] = `
     </div>
     <svg
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 z-0 size-full text-border"
+      class="j-infinite-canvas-background pointer-events-none absolute inset-0 z-0 size-full text-border"
       data-slot="infinite-canvas-background"
     >
       <pattern
@@ -66,12 +66,12 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
     data-aria-hidden="true"
   >
     <div
-      class="relative isolate overflow-hidden"
+      class="j-infinite-canvas relative isolate overflow-hidden"
       data-cursor-mode="default"
       data-slot="infinite-canvas"
     >
       <div
-        class="relative z-1 h-fit w-fit overflow-visible"
+        class="j-infinite-canvas-content relative z-1 h-fit w-fit overflow-visible"
         data-slot="infinite-canvas-content"
         style="transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1); transform-origin: 0px 0px;"
       >
@@ -82,14 +82,14 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         </div>
       </div>
       <div
-        class="inline-flex items-center gap-0.5 rounded-lg border border-border bg-popover p-0.5 text-popover-foreground shadow-popover control-1"
+        class="j-infinite-canvas-controls inline-flex items-center gap-0.5 rounded-lg border border-border bg-popover p-0.5 text-popover-foreground shadow-popover control-1 j-infinite-canvas-zoom"
         data-marquee-ignore=""
         data-slot="infinite-canvas-zoom"
         role="toolbar"
       >
         <button
           aria-label="Zoom Out"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent"
+          class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent j-icon-button j-infinite-canvas-zoom-out"
           data-slot="infinite-canvas-zoom-out"
           data-variant="ghost"
           title="Zoom Out"
@@ -97,7 +97,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="shrink-0"
+            class="j-icon shrink-0"
             data-slot="icon"
             fill="none"
             height="16"
@@ -126,7 +126,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
           aria-controls="radix-_r_i_"
           aria-expanded="true"
           aria-haspopup="menu"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent min-w-14 tabular-nums"
+          class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) px-(--control-padding-x) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent j-dropdown-menu-trigger j-infinite-canvas-zoom-menu-trigger min-w-14 tabular-nums"
           data-radix-popper-align="center"
           data-radix-popper-side="top"
           data-slot="infinite-canvas-zoom-menu-trigger"
@@ -140,7 +140,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         </button>
         <button
           aria-label="Zoom In"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent"
+          class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent j-icon-button j-infinite-canvas-zoom-in"
           data-slot="infinite-canvas-zoom-in"
           data-variant="ghost"
           title="Zoom In"
@@ -148,7 +148,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="shrink-0"
+            class="j-icon shrink-0"
             data-slot="icon"
             fill="none"
             height="16"
@@ -178,7 +178,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         </button>
         <button
           aria-label="Fit into View"
-          class="relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent"
+          class="j-button relative inline-flex shrink-0 items-center justify-center gap-(--control-gap) h-(--control-height) w-(--control-height) rounded-md font-medium whitespace-nowrap select-none text-(length:--control-font-size) leading-(--control-line-height) cursor-pointer outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:size-4 text-foreground hover:bg-accent j-icon-button j-infinite-canvas-fit-into-view"
           data-slot="infinite-canvas-fit-into-view"
           data-variant="ghost"
           title="Fit into View"
@@ -186,7 +186,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         >
           <svg
             aria-hidden="true"
-            class="shrink-0"
+            class="j-icon shrink-0"
             data-slot="icon"
             fill="none"
             height="16"
@@ -215,7 +215,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
       </div>
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-0 size-full text-border"
+        class="j-infinite-canvas-background pointer-events-none absolute inset-0 z-0 size-full text-border"
         data-slot="infinite-canvas-background"
       >
         <pattern
@@ -250,7 +250,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
     <div
       aria-labelledby="radix-_r_h_"
       aria-orientation="vertical"
-      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out flex min-w-60 flex-col overflow-x-hidden overflow-y-auto p-1 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) min-w-40"
+      class="j-dropdown-menu-content z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out flex min-w-60 flex-col overflow-x-hidden overflow-y-auto p-1 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin) j-infinite-canvas-zoom-menu-content min-w-40"
       data-align="center"
       data-orientation="vertical"
       data-radix-menu-content=""
@@ -264,7 +264,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
       tabindex="-1"
     >
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-fit-into-view"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-fit-into-view"
@@ -276,12 +276,12 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
       </div>
       <div
         aria-orientation="horizontal"
-        class="my-1 h-px shrink-0 bg-border"
+        class="j-dropdown-menu-separator my-1 h-px shrink-0 bg-border"
         data-slot="dropdown-menu-separator"
         role="separator"
       />
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-set-zoom"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-set-zoom"
@@ -292,7 +292,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         200%
       </div>
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-set-zoom"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-set-zoom"
@@ -303,7 +303,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         100%
       </div>
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-set-zoom"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-set-zoom"
@@ -315,12 +315,12 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
       </div>
       <div
         aria-orientation="horizontal"
-        class="my-1 h-px shrink-0 bg-border"
+        class="j-dropdown-menu-separator my-1 h-px shrink-0 bg-border"
         data-slot="dropdown-menu-separator"
         role="separator"
       />
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-zoom-in"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-zoom-in"
@@ -331,7 +331,7 @@ exports[`<InfiniteCanvas.Zoom /> > should render an infinite canvas zoom 1`] = `
         Zoom In
       </div>
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground j-infinite-canvas-zoom-menu-zoom-out"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="infinite-canvas-zoom-menu-zoom-out"

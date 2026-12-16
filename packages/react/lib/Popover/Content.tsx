@@ -32,7 +32,10 @@ const PopoverContent = ({
       sideOffset={sideOffset}
       align={align}
       { ...rest }
-      className={getPopoverContentClassName(classNames('p-3', className))}
+      className={classNames(
+        'j-popover-content',
+        getPopoverContentClassName(classNames('p-3', className)),
+      )}
     />
   </Portal>
 );

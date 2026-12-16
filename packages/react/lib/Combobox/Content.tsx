@@ -74,7 +74,7 @@ const ComboboxContent = ({
         data-slot="combobox-item"
         data-state={selected ? 'checked' : 'unchecked'}
         data-highlighted={i === highlighted ? '' : undefined}
-        className={getSelectItemClassName()}
+        className={classNames('j-combobox-item', getSelectItemClassName())}
         onPointerMove={() => i !== highlighted && onHighlight(i)}
         onPointerLeave={() => onHighlight(-1)}
         onClick={() => onSelect(option)}
@@ -98,10 +98,10 @@ const ComboboxContent = ({
         data-slot="combobox-content"
         align="start"
         sideOffset={6}
-        className={getPopoverContentClassName(classNames(
+        className={classNames('j-combobox-content', getPopoverContentClassName(classNames(
           'flex max-h-72 w-(--radix-popover-trigger-width) flex-col',
           'overflow-y-auto p-1',
-        ))}
+        )))}
         onOpenAutoFocus={e => e.preventDefault()}
         onCloseAutoFocus={e => e.preventDefault()}
         onInteractOutside={e => {
@@ -116,6 +116,7 @@ const ComboboxContent = ({
           role="listbox"
           aria-multiselectable={multiple || undefined}
           data-slot="combobox-listbox"
+          className="j-combobox-listbox"
         >
           { entries.map((entry, n) => isGroup(entry) ? (
             <div
@@ -123,11 +124,12 @@ const ComboboxContent = ({
               role="group"
               aria-labelledby={`${listboxId}-group-${n}`}
               data-slot="combobox-group"
+              className="j-combobox-group"
             >
               <div
                 id={`${listboxId}-group-${n}`}
                 data-slot="combobox-label"
-                className={getSelectLabelClassName()}
+                className={classNames('j-combobox-label', getSelectLabelClassName())}
               >
                 { parseTitle(entry, { isGroup: true }) }
               </div>
@@ -138,7 +140,7 @@ const ComboboxContent = ({
         { entries.length === 0 && (
           <div
             data-slot="combobox-empty"
-            className="px-2 py-1.5 text-sm text-muted-foreground"
+            className="j-combobox-empty px-2 py-1.5 text-sm text-muted-foreground"
           >
             { noOptionsLabel }
           </div>
@@ -147,7 +149,7 @@ const ComboboxContent = ({
           <div
             ref={loadMoreRef}
             data-slot="combobox-load-more"
-            className="min-h-px"
+            className="j-combobox-load-more min-h-px"
           >
             { loading ? (
               <div

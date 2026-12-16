@@ -506,6 +506,7 @@ const ComboboxRoot = ({
           data-multiple={multiple ? '' : undefined}
           style={style}
           className={classNames(
+            'j-combobox',
             'relative flex items-center gap-2',
             'min-h-(--control-height)',
             multiple
@@ -533,6 +534,7 @@ const ComboboxRoot = ({
           <div
             data-slot="combobox-values"
             className={classNames(
+              'j-combobox-values',
               'relative flex min-w-0 flex-1 flex-wrap items-center',
               'gap-1',
             )}
@@ -551,6 +553,7 @@ const ComboboxRoot = ({
               <span
                 data-slot="combobox-value"
                 className={classNames(
+                  'j-combobox-value',
                   'pointer-events-none absolute inset-x-0 top-1/2',
                   '-translate-y-1/2 truncate text-foreground',
                 )}
@@ -596,7 +599,7 @@ const ComboboxRoot = ({
           { children }
           <div
             data-slot="combobox-icons"
-            className="flex shrink-0 items-center gap-1 text-muted-foreground"
+            className="j-combobox-icons flex shrink-0 items-center gap-1 text-muted-foreground"
           >
             { searching && <Spinner /> }
             { clearable && !field.disabled && (hasValue || !!search) && (
@@ -605,6 +608,7 @@ const ComboboxRoot = ({
                 aria-label={clearLabel}
                 data-slot="combobox-clear"
                 className={classNames(
+                  'j-combobox-clear',
                   'inline-flex size-4 cursor-pointer items-center',
                   'justify-center rounded-sm outline-none',
                   'hover:text-foreground focus-visible:ring-2',

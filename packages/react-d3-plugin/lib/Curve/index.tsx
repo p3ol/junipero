@@ -132,6 +132,7 @@ const Curve = ({
       data-serie-index={serieIndex}
       { ...rest }
       className={classNames(
+        'j-chart-curve',
         'pointer-events-none',
         getSerieColorClassName(serieIndex),
         className,
@@ -150,6 +151,7 @@ const Curve = ({
         { hasArea && (
           <path
             data-slot="chart-curve-area"
+            className="j-chart-curve-area"
             d={area}
             stroke="none"
             fill={fillStyle === 'solid'
@@ -161,6 +163,7 @@ const Curve = ({
 
         <path
           data-slot="chart-curve-line"
+          className="j-chart-curve-line"
           d={line}
           fill="none"
           stroke="currentColor"
@@ -176,6 +179,7 @@ const Curve = ({
       { selected && (
         <g
           data-slot="chart-curve-dot"
+          className="j-chart-curve-dot"
           transform={
             'translate(' +
               (

@@ -151,6 +151,7 @@ const Slider = ({
       disabled={field.disabled}
       value={values}
       className={classNames(
+        'j-slider',
         'group/slider relative flex h-4 w-full touch-none items-center',
         'select-none data-[disabled]:opacity-50',
         'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4',
@@ -168,6 +169,7 @@ const Slider = ({
       <RadixSlider.Track
         data-slot="slider-track"
         className={classNames(
+          'j-slider-track',
           'relative h-1 w-full grow overflow-hidden rounded-full bg-muted',
           'data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1',
         )}
@@ -175,6 +177,7 @@ const Slider = ({
         <RadixSlider.Range
           data-slot="slider-range"
           className={classNames(
+            'j-slider-range',
             'absolute h-full rounded-full bg-primary',
             'data-[orientation=vertical]:w-full',
           )}
@@ -188,6 +191,7 @@ const Slider = ({
           aria-invalid={field.controlProps['aria-invalid']}
           aria-describedby={field.controlProps['aria-describedby']}
           className={classNames(
+            'j-slider-thumb',
             'group/thumb relative block size-4 cursor-grab rounded-full',
             'border-2 border-primary bg-background outline-none',
             'transition-colors focus-visible:ring-2 focus-visible:ring-ring',
@@ -202,6 +206,7 @@ const Slider = ({
               aria-hidden="true"
               data-slot="slider-tooltip"
               className={classNames(
+                'j-slider-tooltip',
                 'pointer-events-none absolute bottom-full left-1/2 mb-2',
                 '-translate-x-1/2 rounded-md bg-primary px-2.5 py-[5px]',
                 'text-xs whitespace-nowrap text-primary-foreground',

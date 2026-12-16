@@ -3,6 +3,7 @@
 exports[`<Moveable /> > should render a moveable 1`] = `
 <div>
   <div
+    class="j-moveable"
     data-slot="moveable"
     style="transform: translate3d(0px, 0px, 0px);"
   >

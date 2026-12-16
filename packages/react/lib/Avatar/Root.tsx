@@ -18,6 +18,7 @@ const AvatarRoot = ({ className, size, ...rest }: AvatarRootProps) => (
     data-slot="avatar"
     { ...rest }
     className={classNames(
+      'j-avatar',
       'relative inline-flex size-(--control-height) shrink-0 items-center',
       'justify-center overflow-hidden rounded-full bg-muted align-middle',
       'select-none',

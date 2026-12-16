@@ -12,6 +12,7 @@ const DropdownMenuShortcut = ({
     data-slot="dropdown-menu-shortcut"
     { ...rest }
     className={classNames(
+      'j-dropdown-menu-shortcut',
       'ml-auto shrink-0 font-mono text-code whitespace-nowrap',
       'text-muted-foreground',
       className,

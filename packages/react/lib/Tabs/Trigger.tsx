@@ -21,6 +21,7 @@ const TabsTrigger = ({
       { ...rest }
       disabled={disabled ?? disabledAll}
       className={classNames(
+        'j-tabs-trigger',
         'inline-flex shrink-0 cursor-pointer items-center justify-center',
         'gap-1.5 whitespace-nowrap font-medium text-muted-foreground',
         'outline-none transition-colors select-none hover:text-foreground',

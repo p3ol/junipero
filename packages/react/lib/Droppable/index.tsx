@@ -4,6 +4,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { classNames } from '@junipero/core';
 import { Slot } from '@radix-ui/react-slot';
 
 export declare type DraggingPositionType = 'before' | 'after';
@@ -34,6 +35,7 @@ const Droppable = ({
   onDragEnter,
   onDragOver,
   onDragLeave,
+  className,
   ...rest
 }: DroppableProps) => {
   const Comp = asChild ? Slot : 'div';
@@ -126,6 +128,7 @@ const Droppable = ({
       data-position={(!disabled && dragging && draggingPos) || undefined}
       data-disabled={disabled || undefined}
       { ...rest }
+      className={classNames('j-droppable', className)}
       onDragEnter={onDragEnter_}
       onDragLeave={onDragLeave_}
       onDrop={onDrop_}

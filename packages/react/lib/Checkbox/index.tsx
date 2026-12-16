@@ -108,6 +108,7 @@ const Checkbox = ({
       data-disabled={field.controlProps['data-disabled']}
       style={style}
       className={classNames(
+        'j-checkbox-wrapper',
         'flex items-start gap-2.5 data-[disabled]:opacity-50',
         className,
       )}
@@ -125,6 +126,7 @@ const Checkbox = ({
           ref={mergedRef}
           checked={field.value}
           className={classNames(
+            'j-checkbox',
             'peer relative flex size-4 shrink-0 items-center justify-center',
             'cursor-pointer rounded-sm border border-input',
             'bg-background bg-clip-padding',
@@ -145,7 +147,7 @@ const Checkbox = ({
         >
           <RadixCheckbox.Indicator
             data-slot="checkbox-indicator"
-            className="flex items-center justify-center"
+            className="j-checkbox-indicator flex items-center justify-center"
           >
             { field.value === 'indeterminate'
               ? <Minus size={12} strokeWidth={2.5} />
@@ -160,6 +162,7 @@ const Checkbox = ({
               htmlFor={controlId}
               data-slot="checkbox-label"
               className={classNames(
+                'j-checkbox-label',
                 'cursor-pointer text-sm text-foreground select-none',
                 'in-data-[disabled]:cursor-not-allowed',
               )}
@@ -171,7 +174,7 @@ const Checkbox = ({
             <p
               id={`${controlId}-description`}
               data-slot="checkbox-description"
-              className="text-small text-muted-foreground"
+              className="j-checkbox-description text-small text-muted-foreground"
             >
               { description }
             </p>

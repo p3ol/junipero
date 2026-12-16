@@ -16,7 +16,7 @@ const TooltipArrow = ({
     width={width}
     height={height}
     { ...rest }
-    className={classNames('fill-primary', className)}
+    className={classNames('j-tooltip-arrow', 'fill-primary', className)}
   />
 );
 

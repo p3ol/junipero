@@ -13,7 +13,7 @@ const CardTitle = ({ asChild, className, ...rest }: CardTitleProps) => {
     <Comp
       data-slot="card-title"
       { ...rest }
-      className={classNames('text-base font-semibold', className)}
+      className={classNames('j-card-title', 'text-base font-semibold', className)}
     />
   );
 };

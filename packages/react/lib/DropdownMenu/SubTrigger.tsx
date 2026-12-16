@@ -20,10 +20,10 @@ const DropdownMenuSubTrigger = ({
     data-slot="dropdown-menu-sub-trigger"
     data-inset={inset || undefined}
     { ...rest }
-    className={getDropdownMenuItemClassName({
+    className={classNames('j-dropdown-menu-sub-trigger', getDropdownMenuItemClassName({
       inset,
       className: classNames('data-[state=open]:bg-accent', className),
-    })}
+    }))}
   >
     { children }
     <ChevronRight className="ml-auto" />

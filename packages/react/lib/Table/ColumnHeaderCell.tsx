@@ -34,6 +34,7 @@ const TableColumnHeaderCell = ({
       aria-sort={sortable ? direction ?? 'none' : undefined}
       { ...rest }
       className={classNames(
+        'j-table-column-header-cell',
         'h-10 px-4 align-middle whitespace-nowrap',
         'font-mono text-overline font-medium uppercase text-muted-foreground',
         numeric ? 'text-right' : 'text-left',
@@ -47,6 +48,7 @@ const TableColumnHeaderCell = ({
           data-state={direction ?? 'none'}
           onClick={() => toggleOrder(column)}
           className={classNames(
+            'j-table-sort-button',
             'inline-flex cursor-pointer items-center gap-1 rounded-sm',
             'uppercase outline-none transition-colors hover:text-foreground',
             'focus-visible:ring-2 focus-visible:ring-ring',

@@ -16,6 +16,7 @@ const TextFieldSlot = ({
     data-side={side}
     { ...rest }
     className={classNames(
+      'j-text-field-slot',
       'flex shrink-0 items-center gap-1 text-muted-foreground',
       '[&_svg]:size-4',
       side === 'left' ? '-order-1' : 'order-1',

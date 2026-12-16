@@ -269,6 +269,7 @@ const InfiniteCanvasMarquee = ({
       aria-hidden="true"
       { ...rest }
       className={classNames(
+        'j-infinite-canvas-marquee',
         'pointer-events-none absolute z-10 border border-ring bg-ring/10',
         className,
       )}

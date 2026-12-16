@@ -3,11 +3,11 @@
 exports[`<Stepper /> > should render steps prop with each status 1`] = `
 <div>
   <ol
-    class="flex items-start"
+    class="j-stepper flex items-start"
     data-slot="stepper"
   >
     <li
-      class="flex items-start"
+      class="j-stepper-step flex items-start"
       data-slot="stepper-step"
       data-state="done"
     >
@@ -15,12 +15,12 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
         class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium bg-primary text-primary-foreground"
+          class="j-stepper-indicator flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium bg-primary text-primary-foreground"
           data-slot="stepper-indicator"
         >
           <svg
             aria-hidden="true"
-            class="shrink-0"
+            class="j-icon shrink-0"
             data-slot="icon"
             fill="none"
             height="14"
@@ -41,13 +41,13 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
           class="flex flex-col gap-0.5"
         >
           <span
-            class="text-small whitespace-nowrap text-foreground"
+            class="j-stepper-title text-small whitespace-nowrap text-foreground"
             data-slot="stepper-title"
           >
             Step 1
           </span>
           <span
-            class="text-xs text-muted-foreground"
+            class="j-stepper-description text-xs text-muted-foreground"
             data-slot="stepper-description"
           >
             Description 1
@@ -57,13 +57,13 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
     </li>
     <li
       aria-current="step"
-      class="flex items-start"
+      class="j-stepper-step flex items-start"
       data-slot="stepper-step"
       data-state="current"
     >
       <div
         aria-hidden="true"
-        class="flex shrink-0 flex-col pt-[11px]"
+        class="j-stepper-connector flex shrink-0 flex-col pt-[11px]"
         data-slot="stepper-connector"
       >
         <div
@@ -74,7 +74,7 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
         class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border-2 border-primary bg-background text-foreground"
+          class="j-stepper-indicator flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border-2 border-primary bg-background text-foreground"
           data-slot="stepper-indicator"
         >
           2
@@ -83,13 +83,13 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
           class="flex flex-col gap-0.5"
         >
           <span
-            class="text-small whitespace-nowrap font-medium text-foreground"
+            class="j-stepper-title text-small whitespace-nowrap font-medium text-foreground"
             data-slot="stepper-title"
           >
             Step 2
           </span>
           <span
-            class="text-xs text-muted-foreground"
+            class="j-stepper-description text-xs text-muted-foreground"
             data-slot="stepper-description"
           >
             Description 2
@@ -98,13 +98,13 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
       </div>
     </li>
     <li
-      class="flex items-start"
+      class="j-stepper-step flex items-start"
       data-slot="stepper-step"
       data-state="upcoming"
     >
       <div
         aria-hidden="true"
-        class="flex shrink-0 flex-col pt-[11px]"
+        class="j-stepper-connector flex shrink-0 flex-col pt-[11px]"
         data-slot="stepper-connector"
       >
         <div
@@ -115,7 +115,7 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
         class="flex w-30 flex-col items-center gap-2 text-center"
       >
         <div
-          class="flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border border-input bg-background text-muted-foreground"
+          class="j-stepper-indicator flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full text-small font-medium border border-input bg-background text-muted-foreground"
           data-slot="stepper-indicator"
         >
           3
@@ -124,13 +124,13 @@ exports[`<Stepper /> > should render steps prop with each status 1`] = `
           class="flex flex-col gap-0.5"
         >
           <span
-            class="text-small whitespace-nowrap text-muted-foreground"
+            class="j-stepper-title text-small whitespace-nowrap text-muted-foreground"
             data-slot="stepper-title"
           >
             Step 3
           </span>
           <span
-            class="text-xs text-muted-foreground"
+            class="j-stepper-description text-xs text-muted-foreground"
             data-slot="stepper-description"
           >
             Description 3

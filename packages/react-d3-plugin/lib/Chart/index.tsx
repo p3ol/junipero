@@ -210,6 +210,7 @@ const Chart = ({
         { ...rest }
         ref={innerRef}
         className={classNames(
+          'j-chart',
           'overflow-visible text-foreground',
           className,
         )}

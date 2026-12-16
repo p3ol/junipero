@@ -34,6 +34,7 @@ const FieldMessage = ({
       data-slot="field-message"
       { ...rest }
       className={classNames(
+        'j-field-message',
         'flex items-center gap-1.5 text-xs text-danger',
         className,
       )}

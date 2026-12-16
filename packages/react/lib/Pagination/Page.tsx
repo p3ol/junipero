@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { classNames } from '@junipero/core';
 
 import { usePagination } from './context';
 import Button, { type ButtonProps } from '../Button';
@@ -13,6 +14,7 @@ const PaginationPage = ({
   page,
   size = '1',
   onClick,
+  className,
   ...rest
 }: PaginationPageProps) => {
   const {
@@ -29,6 +31,7 @@ const PaginationPage = ({
       aria-current={active ? 'page' : undefined}
       variant={active ? 'outline' : 'ghost'}
       { ...rest }
+      className={classNames('j-pagination-page', className)}
       icon
       size={size}
       disabled={disabled ?? disabledAll}

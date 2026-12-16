@@ -20,6 +20,7 @@ exports[`<DropdownMenu /> > should render 1`] = `
       aria-controls="radix-_r_1_"
       aria-expanded="true"
       aria-haspopup="menu"
+      class="j-dropdown-menu-trigger"
       data-radix-popper-align="start"
       data-radix-popper-side="bottom"
       data-slot="dropdown-menu-trigger"
@@ -39,7 +40,7 @@ exports[`<DropdownMenu /> > should render 1`] = `
     <div
       aria-labelledby="radix-_r_0_"
       aria-orientation="vertical"
-      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out flex min-w-60 flex-col overflow-x-hidden overflow-y-auto p-1 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin)"
+      class="j-dropdown-menu-content z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out flex min-w-60 flex-col overflow-x-hidden overflow-y-auto p-1 max-h-(--radix-dropdown-menu-content-available-height) origin-(--radix-dropdown-menu-content-transform-origin)"
       data-align="start"
       data-orientation="vertical"
       data-radix-menu-content=""
@@ -53,13 +54,13 @@ exports[`<DropdownMenu /> > should render 1`] = `
       tabindex="-1"
     >
       <div
-        class="flex h-7 items-start pt-2 pb-1 font-mono text-overline font-medium text-muted-foreground uppercase select-none px-2"
+        class="j-dropdown-menu-label flex h-7 items-start pt-2 pb-1 font-mono text-overline font-medium text-muted-foreground uppercase select-none px-2"
         data-slot="dropdown-menu-label"
       >
         Paywall
       </div>
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-popover-foreground data-[highlighted]:text-accent-foreground [&>svg]:text-muted-foreground"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="dropdown-menu-item"
@@ -69,7 +70,7 @@ exports[`<DropdownMenu /> > should render 1`] = `
       >
         Edit
         <span
-          class="ml-auto shrink-0 font-mono text-code whitespace-nowrap text-muted-foreground"
+          class="j-dropdown-menu-shortcut ml-auto shrink-0 font-mono text-code whitespace-nowrap text-muted-foreground"
           data-slot="dropdown-menu-shortcut"
         >
           ⌘E
@@ -77,12 +78,12 @@ exports[`<DropdownMenu /> > should render 1`] = `
       </div>
       <div
         aria-orientation="horizontal"
-        class="my-1 h-px shrink-0 bg-border"
+        class="j-dropdown-menu-separator my-1 h-px shrink-0 bg-border"
         data-slot="dropdown-menu-separator"
         role="separator"
       />
       <div
-        class="relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-danger"
+        class="j-dropdown-menu-item relative flex h-8 w-full cursor-default items-center gap-2 rounded-md text-sm outline-none select-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50 px-2 text-danger"
         data-orientation="vertical"
         data-radix-collection-item=""
         data-slot="dropdown-menu-item"

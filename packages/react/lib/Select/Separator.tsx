@@ -9,7 +9,7 @@ const SelectSeparator = ({ className, ...rest }: SelectSeparatorProps) => (
   <Separator
     data-slot="select-separator"
     { ...rest }
-    className={classNames('-mx-1 my-1 h-px bg-border', className)}
+    className={classNames('j-select-separator', '-mx-1 my-1 h-px bg-border', className)}
   />
 );
 

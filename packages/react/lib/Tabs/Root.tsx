@@ -80,6 +80,7 @@ const TabsRoot = ({
         value={value ?? internalValue}
         onValueChange={onValueChange_}
         className={classNames(
+          'j-tabs',
           'flex flex-col gap-4 data-[orientation=vertical]:flex-row',
           className,
         )}

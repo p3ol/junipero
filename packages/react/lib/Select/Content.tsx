@@ -87,23 +87,23 @@ const SelectContent = ({
         position={position}
         sideOffset={position === 'popper' ? sideOffset : undefined}
         { ...rest }
-        className={getPopoverContentClassName(classNames(
+        className={classNames('j-select-content', getPopoverContentClassName(classNames(
           'relative flex flex-col overflow-hidden',
           position === 'popper' &&
             'w-(--radix-select-trigger-width) ' +
             'max-h-(--radix-select-content-available-height)',
           className,
-        ))}
+        )))}
       >
         <ScrollUpButton />
-        <Viewport data-slot="select-viewport" className="p-1">
+        <Viewport data-slot="select-viewport" className="j-select-viewport p-1">
           { nodes.filter(node => !pagination.includes(node)) }
           { onLoadMore && (
             <div
               ref={setLoadMoreNode}
               data-slot="select-load-more"
               aria-live="polite"
-              className="min-h-px"
+              className="j-select-load-more min-h-px"
             >
               { loading ? (
                 <div

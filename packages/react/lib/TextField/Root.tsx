@@ -109,6 +109,7 @@ const TextFieldRoot = ({
       data-disabled={field.controlProps['data-disabled']}
       style={style}
       className={classNames(
+        'j-text-field',
         'relative flex items-center gap-2 cursor-text',
         'h-(--control-height) px-(--control-input-padding-x)',
         'rounded-md border border-input bg-background bg-clip-padding',

@@ -25,7 +25,7 @@ const createIcon = (name: string, children: ReactNode) => {
       aria-hidden="true"
       data-slot="icon"
       { ...rest }
-      className={classNames('shrink-0', className)}
+      className={classNames('j-icon', 'shrink-0', className)}
     >
       { children }
     </svg>

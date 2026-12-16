@@ -19,6 +19,7 @@ const AlertDescription = ({
       data-slot="alert-description"
       { ...rest }
       className={classNames(
+        'j-alert-description',
         'col-start-2 row-start-2 text-small text-muted-foreground',
         '[[data-slot=alert-title]~&]:mt-0.5',
         className,

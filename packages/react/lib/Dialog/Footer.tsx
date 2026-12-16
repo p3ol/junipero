@@ -9,6 +9,7 @@ const DialogFooter = ({ className, ...rest }: DialogFooterProps) => (
     data-slot="dialog-footer"
     { ...rest }
     className={classNames(
+      'j-dialog-footer',
       'mt-auto flex items-center justify-end gap-2 border-t border-border',
       'px-6 py-4',
       className,

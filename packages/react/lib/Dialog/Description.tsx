@@ -9,7 +9,7 @@ const DialogDescription = ({ className, ...rest }: DialogDescriptionProps) => (
   <Description
     data-slot="dialog-description"
     { ...rest }
-    className={classNames('text-small text-muted-foreground', className)}
+    className={classNames('j-dialog-description', 'text-small text-muted-foreground', className)}
   />
 );
 

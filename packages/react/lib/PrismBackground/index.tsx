@@ -35,6 +35,7 @@ const PrismBackground = ({
       data-intensity={intensity}
       { ...rest }
       className={classNames(
+        'j-prism-background',
         'pointer-events-none absolute -z-10 rounded-full',
         className,
       )}

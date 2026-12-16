@@ -36,6 +36,7 @@ const PaginationRoot = ({
         data-disabled={disabled || undefined}
         { ...rest }
         className={classNames(
+          'j-pagination',
           'flex min-h-13 items-center justify-between gap-4 px-4 py-2.5',
           className,
         )}

@@ -9,6 +9,7 @@ const DialogHeader = ({ className, ...rest }: DialogHeaderProps) => (
     data-slot="dialog-header"
     { ...rest }
     className={classNames(
+      'j-dialog-header',
       'flex flex-col gap-1.5 px-6 pt-6 pb-3',
       'group-data-[closable=true]/dialog:pr-13',
       className,

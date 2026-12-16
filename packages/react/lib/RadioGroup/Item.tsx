@@ -57,6 +57,7 @@ const RadioGroupItem = ({
       data-disabled={isDisabled ? '' : undefined}
       style={style}
       className={classNames(
+        'j-radio-group-item-wrapper',
         'flex items-start gap-2.5 data-[disabled]:opacity-50',
         boxed && classNames(
           'relative rounded-md border border-border p-3 transition-colors',
@@ -75,6 +76,7 @@ const RadioGroupItem = ({
           disabled={disabled}
           aria-describedby={description ? `${itemId}-description` : undefined}
           className={classNames(
+            'j-radio-group-item',
             'peer relative flex size-4 shrink-0 cursor-pointer items-center',
             'justify-center rounded-full border border-input',
             'bg-background bg-clip-padding',
@@ -89,7 +91,7 @@ const RadioGroupItem = ({
         >
           <RadixRadioGroup.Indicator
             data-slot="radio-group-indicator"
-            className="size-2 rounded-full bg-primary"
+            className="j-radio-group-indicator size-2 rounded-full bg-primary"
           />
         </RadixRadioGroup.Item>
       </div>
@@ -100,6 +102,7 @@ const RadioGroupItem = ({
               htmlFor={itemId}
               data-slot="radio-group-item-label"
               className={classNames(
+                'j-radio-group-item-label',
                 'cursor-pointer text-sm text-foreground select-none',
                 'in-data-[disabled]:cursor-not-allowed',
                 boxed && 'after:absolute after:inset-0',
@@ -112,7 +115,7 @@ const RadioGroupItem = ({
             <p
               id={`${itemId}-description`}
               data-slot="radio-group-item-description"
-              className="text-small text-muted-foreground"
+              className="j-radio-group-item-description text-small text-muted-foreground"
             >
               { description }
             </p>

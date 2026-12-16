@@ -40,7 +40,10 @@ const DropdownMenuContent = ({
         sideOffset={sideOffset}
         forceMount={forceMount}
         { ...rest }
-        className={getDropdownMenuContentClassName(className)}
+        className={classNames(
+          'j-dropdown-menu-content',
+          getDropdownMenuContentClassName(className),
+        )}
         onPointerEnter={e => {
           onPointerEnter?.(e);
 

@@ -70,16 +70,16 @@ The `serie-*` Tailwind utilities and the `--main-color` / `--gradient-stop-color
 
 ## Styling parts
 
-The `junipero`, `chart`, `axis`, `curve`, `line`, `area`, `bar`, `serie`, `dot`, `marker`, `grid`, `ticks` and `chart-tooltip` class names are replaced by `data-slot` attributes. Update your CSS selectors:
+The `junipero`, `chart`, `axis`, `curve`, `line`, `area`, `bar`, `serie`, `dot`, `marker`, `grid`, `ticks` and `chart-tooltip` classes are replaced by `j-chart-*` classes, so v3 and v4 styles can't collide. Every part also has a matching `data-slot` attribute. Update your CSS selectors:
 
 | v3 | v4 |
 | --- | --- |
-| `.junipero.chart` | `[data-slot=chart]` |
-| `.axis`, `.ticks`, `.grid` | `[data-slot=chart-axis]` (with `data-axis="top"`, `"right"`, `"bottom"` or `"left"`), `[data-slot=chart-axis-ticks]`, `[data-slot=chart-axis-grid]` |
-| `.curve`, `.curve .line`, `.curve .area`, `.curve .dot` | `[data-slot=chart-curve]`, `[data-slot=chart-curve-line]`, `[data-slot=chart-curve-area]`, `[data-slot=chart-curve-dot]` |
-| `.bar`, `.bar .serie`, `.bar rect` | `[data-slot=chart-bar]`, `[data-slot=chart-bar-serie]` (with `data-serie="<key>"`), `[data-slot=chart-bar-rect]` |
-| `.marker` | `[data-slot=chart-marker]`, `[data-slot=chart-marker-line]` |
-| `.chart-tooltip` | `[data-slot=chart-tooltip]` |
+| `.junipero.chart` | `.j-chart` |
+| `.axis`, `.ticks`, `.grid` | `.j-chart-axis` (with `data-axis="top"`, `"right"`, `"bottom"` or `"left"`), `.j-chart-axis-ticks`, `.j-chart-axis-grid` |
+| `.curve`, `.curve .line`, `.curve .area`, `.curve .dot` | `.j-chart-curve`, `.j-chart-curve-line`, `.j-chart-curve-area`, `.j-chart-curve-dot` |
+| `.bar`, `.bar .serie`, `.bar rect` | `.j-chart-bar`, `.j-chart-bar-serie` (with `data-serie="<key>"`), `.j-chart-bar-rect` |
+| `.marker` | `.j-chart-marker`, `.j-chart-marker-line` |
+| `.chart-tooltip` | `.j-chart-tooltip` |
 
 With `@junipero/tailwind-plugin`, the `curve:`, `bar:`, `dot:` and `bar-nth-[n]:` variants are replaced by `slot-[name]:` (e.g. `slot-[chart-curve-line]:stroke-3`).
 

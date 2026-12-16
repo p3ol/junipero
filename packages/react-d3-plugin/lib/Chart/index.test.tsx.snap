@@ -3,17 +3,18 @@
 exports[`<Chart /> > should render 1`] = `
 <div>
   <svg
-    class="overflow-visible text-foreground"
+    class="j-chart overflow-visible text-foreground"
     data-slot="chart"
     height="500"
     width="1000"
   >
     <g
+      class="j-chart-axis"
       data-axis="bottom"
       data-slot="chart-axis"
     >
       <g
-        class="font-mono text-xs text-muted-foreground [&_line]:stroke-transparent [&_text]:[text-anchor:end] [&_text]:[transform:translate(-10px,10px)_rotate(-65deg)]"
+        class="j-chart-axis-ticks font-mono text-xs text-muted-foreground [&_line]:stroke-transparent [&_text]:[text-anchor:end] [&_text]:[transform:translate(-10px,10px)_rotate(-65deg)]"
         data-slot="chart-axis-ticks"
         fill="none"
         font-family="sans-serif"
@@ -109,11 +110,12 @@ exports[`<Chart /> > should render 1`] = `
       </g>
     </g>
     <g
+      class="j-chart-axis"
       data-axis="left"
       data-slot="chart-axis"
     >
       <g
-        class="font-mono text-xs text-muted-foreground [&_line]:stroke-transparent"
+        class="j-chart-axis-ticks font-mono text-xs text-muted-foreground [&_line]:stroke-transparent"
         data-slot="chart-axis-ticks"
         fill="none"
         font-family="sans-serif"
@@ -242,7 +244,7 @@ exports[`<Chart /> > should render 1`] = `
         </g>
       </g>
       <g
-        class="pointer-events-none [&_line]:stroke-border"
+        class="j-chart-axis-grid pointer-events-none [&_line]:stroke-border"
         data-slot="chart-axis-grid"
         fill="none"
         font-family="sans-serif"
@@ -357,7 +359,7 @@ exports[`<Chart /> > should render 1`] = `
       </g>
     </g>
     <g
-      class="pointer-events-none text-foreground"
+      class="j-chart-curve pointer-events-none text-foreground"
       data-fill-style="gradient"
       data-serie-index="0"
       data-slot="chart-curve"
@@ -366,6 +368,7 @@ exports[`<Chart /> > should render 1`] = `
     >
       <defs>
         <lineargradient
+          class="j-chart-pattern"
           data-fill-style="gradient"
           data-slot="chart-pattern"
           id="_r_0_"
@@ -388,12 +391,14 @@ exports[`<Chart /> > should render 1`] = `
       </defs>
       <g>
         <path
+          class="j-chart-curve-area"
           d="M0,423.077C166.667,269.231,333.333,115.385,500,115.385C666.667,115.385,833.333,192.308,1000,269.231L1000,500C833.333,500,666.667,500,500,500C333.333,500,166.667,500,0,500Z"
           data-slot="chart-curve-area"
           fill="url(#_r_0_)"
           stroke="none"
         />
         <path
+          class="j-chart-curve-line"
           d="M0,423.077C166.667,269.231,333.333,115.385,500,115.385C666.667,115.385,833.333,192.308,1000,269.231"
           data-slot="chart-curve-line"
           fill="none"

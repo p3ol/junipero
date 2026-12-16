@@ -16,7 +16,7 @@ const Alerts = ({ className, icons, ...rest }: AlertsProps) => {
     <div
       data-slot="alerts"
       { ...rest }
-      className={classNames('flex flex-col gap-2', className)}
+      className={classNames('j-alerts', 'flex flex-col gap-2', className)}
     >
       { alerts.map((alert, i) => {
         const {

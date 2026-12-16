@@ -24,6 +24,7 @@ const TableRow = ({
       data-state={selected ? 'selected' : undefined}
       { ...rest }
       className={classNames(
+        'j-table-row',
         'border-b border-border transition-colors',
         section === 'body' &&
           'hover:bg-accent data-[state=selected]:bg-muted',

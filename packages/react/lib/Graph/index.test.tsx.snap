@@ -3,22 +3,24 @@
 exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] = `
 <div>
   <div
-    class="isolate"
+    class="j-graph isolate"
     data-auto-size="true"
     data-slot="graph"
     style="position: relative; left: 0px; top: 0px; width: 200px; height: 100px;"
   >
     <div
+      class="j-graph-content"
       data-slot="graph-content"
       style="position: absolute; left: 0px; top: 0px;"
     >
       <div
         aria-hidden="true"
+        class="j-graph-probe"
         data-slot="graph-probe"
         style="position: absolute; left: 0px; top: 0px; width: 100px; height: 100px; visibility: hidden; pointer-events: none;"
       />
       <div
-        class="min-w-[150px] rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-card-foreground select-none transition-[border-color,box-shadow] [&_.nodrag]:cursor-auto [&_.nodrag]:select-text [&_[data-nodrag]]:cursor-auto [&_[data-nodrag]]:select-text z-1 touch-none cursor-grab"
+        class="j-graph-node min-w-[150px] rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-card-foreground select-none transition-[border-color,box-shadow] [&_.nodrag]:cursor-auto [&_.nodrag]:select-text [&_[data-nodrag]]:cursor-auto [&_[data-nodrag]]:select-text z-1 touch-none cursor-grab"
         data-draggable="true"
         data-node-id="a"
         data-slot="graph-node"
@@ -28,7 +30,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
         <div
           aria-label="source"
           aria-pressed="false"
-          class="absolute z-1 box-border size-[var(--handle-size,10px)] rounded-full border-2 border-muted-foreground bg-background touch-none transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=connecting]:border-foreground data-[state=connecting]:bg-foreground data-[state=valid]:border-foreground data-[state=valid]:bg-foreground data-[state=invalid]:border-danger cursor-crosshair hover:border-foreground top-[calc(50%_-_var(--handle-size,10px)/2)] right-[calc(var(--handle-size,10px)/-2)]"
+          class="j-graph-handle absolute z-1 box-border size-[var(--handle-size,10px)] rounded-full border-2 border-muted-foreground bg-background touch-none transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=connecting]:border-foreground data-[state=connecting]:bg-foreground data-[state=valid]:border-foreground data-[state=valid]:bg-foreground data-[state=invalid]:border-danger cursor-crosshair hover:border-foreground top-[calc(50%_-_var(--handle-size,10px)/2)] right-[calc(var(--handle-size,10px)/-2)]"
           data-connectable="true"
           data-handle-id="source"
           data-handle-type="source"
@@ -40,7 +42,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
         />
       </div>
       <div
-        class="min-w-[150px] rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-card-foreground select-none transition-[border-color,box-shadow] [&_.nodrag]:cursor-auto [&_.nodrag]:select-text [&_[data-nodrag]]:cursor-auto [&_[data-nodrag]]:select-text z-1 touch-none cursor-grab"
+        class="j-graph-node min-w-[150px] rounded-lg border border-border bg-card px-4 py-2.5 text-sm text-card-foreground select-none transition-[border-color,box-shadow] [&_.nodrag]:cursor-auto [&_.nodrag]:select-text [&_[data-nodrag]]:cursor-auto [&_[data-nodrag]]:select-text z-1 touch-none cursor-grab"
         data-draggable="true"
         data-node-id="b"
         data-slot="graph-node"
@@ -50,7 +52,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
         <div
           aria-label="target"
           aria-pressed="false"
-          class="absolute z-1 box-border size-[var(--handle-size,10px)] rounded-full border-2 border-muted-foreground bg-background touch-none transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=connecting]:border-foreground data-[state=connecting]:bg-foreground data-[state=valid]:border-foreground data-[state=valid]:bg-foreground data-[state=invalid]:border-danger cursor-crosshair hover:border-foreground top-[calc(50%_-_var(--handle-size,10px)/2)] left-[calc(var(--handle-size,10px)/-2)]"
+          class="j-graph-handle absolute z-1 box-border size-[var(--handle-size,10px)] rounded-full border-2 border-muted-foreground bg-background touch-none transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=connecting]:border-foreground data-[state=connecting]:bg-foreground data-[state=valid]:border-foreground data-[state=valid]:bg-foreground data-[state=invalid]:border-danger cursor-crosshair hover:border-foreground top-[calc(50%_-_var(--handle-size,10px)/2)] left-[calc(var(--handle-size,10px)/-2)]"
           data-connectable="true"
           data-handle-id="target"
           data-handle-type="target"
@@ -62,7 +64,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
         />
       </div>
       <svg
-        class="pointer-events-none z-0 [--stroke-color:var(--color-muted-foreground)] hover:[--stroke-color:var(--color-foreground)] [--stroke-width:1.5] [--stroke-linecap:butt] [--stroke-dasharray:none]"
+        class="j-graph-edge pointer-events-none z-0 [--stroke-color:var(--color-muted-foreground)] hover:[--stroke-color:var(--color-foreground)] [--stroke-width:1.5] [--stroke-linecap:butt] [--stroke-dasharray:none]"
         data-line-style="solid"
         data-slot="graph-edge"
         data-source="a"
@@ -73,6 +75,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
       >
         <defs>
           <marker
+            class="j-graph-edge-arrow"
             data-slot="graph-edge-arrow"
             id="_r_0_"
             markerHeight="10"
@@ -90,14 +93,14 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
           </marker>
         </defs>
         <path
-          class="stroke-(--stroke-color) [stroke-width:var(--stroke-width)] [stroke-dasharray:var(--stroke-dasharray)] [stroke-linecap:var(--stroke-linecap)] transition-[stroke]"
+          class="j-graph-edge-path stroke-(--stroke-color) [stroke-width:var(--stroke-width)] [stroke-dasharray:var(--stroke-dasharray)] [stroke-linecap:var(--stroke-linecap)] transition-[stroke]"
           d="M0,0 C100,0 100,100 200,100"
           data-slot="graph-edge-path"
           fill="none"
           marker-end="url(#_r_0_)"
         />
         <path
-          class="cursor-pointer [pointer-events:stroke]"
+          class="j-graph-edge-interaction cursor-pointer [pointer-events:stroke]"
           d="M0,0 C100,0 100,100 200,100"
           data-slot="graph-edge-interaction"
           fill="none"
@@ -106,7 +109,7 @@ exports[`<Graph.Root /> > should render a graph with nodes, handles & edges 1`] 
         />
       </svg>
       <div
-        class="z-1 rounded-md border bg-card px-2 py-0.5 text-xs whitespace-nowrap text-card-foreground border-border"
+        class="j-graph-edge-label z-1 rounded-md border bg-card px-2 py-0.5 text-xs whitespace-nowrap text-card-foreground border-border"
         data-slot="graph-edge-label"
         style="position: absolute; left: 100px; top: 50px; transform: translate(-50%, -50%);"
       >

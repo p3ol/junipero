@@ -19,6 +19,7 @@ const FieldDescription = ({ className, ...rest }: FieldDescriptionProps) => {
       data-slot="field-description"
       { ...rest }
       className={classNames(
+        'j-field-description',
         'text-xs text-muted-foreground',
         'group-data-[disabled]/field:opacity-50',
         className,

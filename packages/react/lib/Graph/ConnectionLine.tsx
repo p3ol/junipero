@@ -70,13 +70,16 @@ const GraphConnectionLine = ({
     <svg
       data-slot="graph-connection-line"
       data-type={type}
-      className={classNames('z-3', className)}
+      className={classNames('j-graph-connection-line', 'z-3', className)}
       style={style}
       viewBox={`${box.left} ${box.top} ${box.width} ${box.height}`}
     >
       <path
         data-slot="graph-connection-line-path"
-        className="stroke-foreground [stroke-width:1.5] [stroke-dasharray:5]"
+        className={classNames(
+          'j-graph-connection-line-path',
+          'stroke-foreground [stroke-width:1.5] [stroke-dasharray:5]',
+        )}
         d={edge.path}
         fill="none"
       />

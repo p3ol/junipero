@@ -61,7 +61,7 @@ const DialogContent = ({
       data-closable={closable}
       forceMount={forceMount}
       { ...rest }
-      className={getDialogContentClassName({ variant, className })}
+      className={classNames('j-dialog-content', getDialogContentClassName({ variant, className }))}
       onEscapeKeyDown={e => {
         onEscapeKeyDown?.(e);
 
@@ -83,6 +83,7 @@ const DialogContent = ({
           <Close asChild>
             <IconButton
               data-slot="dialog-close"
+              className="j-dialog-close"
               variant="ghost"
               size="1"
               aria-label="Close"

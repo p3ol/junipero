@@ -285,11 +285,11 @@ describe('<Chart />', () => {
     expect(series.map(s => s.getAttribute('data-fill-style')))
       .toEqual(['solid', 'solid', 'solid', 'solid', 'solid']);
     expect(series.map(s => s.getAttribute('class'))).toEqual([
-      'text-foreground',
-      'text-prism-pink',
-      'text-prism-violet',
-      'text-prism-blue',
-      'text-prism-cyan',
+      'j-chart-bar-serie text-foreground',
+      'j-chart-bar-serie text-prism-pink',
+      'j-chart-bar-serie text-prism-violet',
+      'j-chart-bar-serie text-prism-blue',
+      'j-chart-bar-serie text-prism-cyan',
     ]);
     expect(series[0].getAttribute('fill')).toBe('currentColor');
     expect(series[0].getAttribute('stroke')).toBe('none');

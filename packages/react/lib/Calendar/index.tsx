@@ -202,17 +202,18 @@ const Calendar = ({
       data-disabled={disabled || undefined}
       { ...rest }
       ref={mergedRef}
-      className={classNames('flex w-fit flex-col gap-2', className)}
+      className={classNames('j-calendar', 'flex w-fit flex-col gap-2', className)}
     >
       <div
         data-slot="calendar-header"
-        className="flex w-full items-center justify-between"
+        className="j-calendar-header flex w-full items-center justify-between"
       >
         <IconButton
           variant="ghost"
           size="1"
           aria-label={previousMonthLabel}
           data-slot="calendar-previous"
+          className="j-calendar-previous"
           disabled={previousDisabled}
           onClick={() => setMonth(subMonths(month, 1))}
         >
@@ -222,7 +223,7 @@ const Calendar = ({
           id={titleId}
           aria-live="polite"
           data-slot="calendar-title"
-          className="text-sm font-medium text-foreground"
+          className="j-calendar-title text-sm font-medium text-foreground"
         >
           { monthNames[month.getMonth()] } { month.getFullYear() }
         </div>
@@ -231,6 +232,7 @@ const Calendar = ({
           size="1"
           aria-label={nextMonthLabel}
           data-slot="calendar-next"
+          className="j-calendar-next"
           disabled={nextDisabled}
           onClick={() => setMonth(addMonths(month, 1))}
         >
@@ -242,7 +244,7 @@ const Calendar = ({
         aria-labelledby={titleId}
         aria-disabled={disabled || undefined}
         data-slot="calendar-grid"
-        className="flex flex-col gap-2"
+        className="j-calendar-grid flex flex-col gap-2"
         onKeyDown={onGridKeyDown}
       >
         <div role="row" className="flex">
@@ -252,6 +254,7 @@ const Calendar = ({
               role="columnheader"
               data-slot="calendar-week-day"
               className={classNames(
+                'j-calendar-week-day',
                 'flex h-5 w-8 items-start justify-center',
                 'text-xs text-muted-foreground',
               )}
@@ -261,7 +264,7 @@ const Calendar = ({
           )) }
         </div>
         { weeks.map((week, w) => (
-          <div key={w} role="row" data-slot="calendar-week" className="flex">
+          <div key={w} role="row" data-slot="calendar-week" className="j-calendar-week flex">
             { week.map(date => {
               const outside = !isSameMonth(date, month);
               const selected = !outside && isSameDay(date, value);
@@ -289,6 +292,7 @@ const Calendar = ({
                     data-outside={outside || undefined}
                     data-disabled={dayDisabled || undefined}
                     className={classNames(
+                      'j-calendar-day',
                       'relative flex size-8 items-center justify-center',
                       'cursor-pointer select-none rounded-md text-small',
                       'outline-none transition-colors',

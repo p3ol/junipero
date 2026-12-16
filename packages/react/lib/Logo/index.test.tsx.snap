@@ -4,7 +4,7 @@ exports[`Logos > should render 1`] = `
 <div>
   <span
     aria-label="Poool"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="poool"
     data-slot="logo-lockup"
     role="img"
@@ -13,7 +13,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Poool"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="poool"
       data-slot="logo-mark"
       role="img"
@@ -21,7 +21,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -96,7 +96,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-medium"
+      class="j-logo-lockup-name font-medium"
       data-slot="logo-lockup-name"
     >
       Poool
@@ -104,7 +104,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Poool"
-    class="relative isolate inline-block shrink-0 rounded-[22%]"
+    class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
     data-product="poool"
     data-slot="logo-mark"
     role="img"
@@ -112,7 +112,7 @@ exports[`Logos > should render 1`] = `
   >
     <svg
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+      class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
       data-slot="logo-grain"
     >
       <filter
@@ -188,7 +188,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Poool"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="poool"
     data-slot="logo-lockup"
     role="img"
@@ -197,7 +197,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Poool"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="poool"
       data-slot="logo-mark"
       role="img"
@@ -205,7 +205,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -280,7 +280,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-medium"
+      class="j-logo-lockup-name font-medium"
       data-slot="logo-lockup-name"
     >
       Poool
@@ -288,7 +288,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Poool"
-    class="relative isolate inline-block shrink-0 rounded-[22%]"
+    class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
     data-product="poool"
     data-slot="logo-mark"
     role="img"
@@ -296,7 +296,7 @@ exports[`Logos > should render 1`] = `
   >
     <svg
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+      class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
       data-slot="logo-grain"
     >
       <filter
@@ -372,7 +372,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Poool"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="poool"
     data-slot="logo-lockup"
     role="img"
@@ -381,7 +381,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Poool"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="poool"
       data-slot="logo-mark"
       role="img"
@@ -389,7 +389,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -464,7 +464,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-medium"
+      class="j-logo-lockup-name font-medium"
       data-slot="logo-lockup-name"
     >
       Poool
@@ -472,7 +472,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Poool"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="poool"
     data-slot="logo-lockup"
     role="img"
@@ -481,7 +481,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Poool"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="poool"
       data-slot="logo-mark"
       role="img"
@@ -489,7 +489,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -564,7 +564,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-medium"
+      class="j-logo-lockup-name font-medium"
       data-slot="logo-lockup-name"
     >
       Poool
@@ -572,7 +572,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Access"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="access"
     data-slot="logo-lockup"
     role="img"
@@ -581,7 +581,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Access"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="access"
       data-slot="logo-mark"
       role="img"
@@ -589,7 +589,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -664,7 +664,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Access
@@ -784,7 +784,7 @@ exports[`Logos > should render 1`] = `
   </svg>
   <span
     aria-label="Engage"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="engage"
     data-slot="logo-lockup"
     role="img"
@@ -793,7 +793,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Engage"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="engage"
       data-slot="logo-mark"
       role="img"
@@ -801,7 +801,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -876,7 +876,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Engage
@@ -884,7 +884,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Flow"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="flow"
     data-slot="logo-lockup"
     role="img"
@@ -893,7 +893,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Flow"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="flow"
       data-slot="logo-mark"
       role="img"
@@ -901,7 +901,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -976,7 +976,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Flow
@@ -984,7 +984,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Split"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="split"
     data-slot="logo-lockup"
     role="img"
@@ -993,7 +993,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Split"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="split"
       data-slot="logo-mark"
       role="img"
@@ -1001,7 +1001,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -1076,7 +1076,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Split
@@ -1084,7 +1084,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Pages"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="pages"
     data-slot="logo-lockup"
     role="img"
@@ -1093,7 +1093,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Pages"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="pages"
       data-slot="logo-mark"
       role="img"
@@ -1101,7 +1101,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -1176,7 +1176,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Pages
@@ -1184,7 +1184,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Junipero"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="junipero"
     data-slot="logo-lockup"
     role="img"
@@ -1193,7 +1193,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Junipero"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="junipero"
       data-slot="logo-mark"
       role="img"
@@ -1201,7 +1201,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -1276,7 +1276,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Junipero
@@ -1284,7 +1284,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Konqueror"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="konqueror"
     data-slot="logo-lockup"
     role="img"
@@ -1293,7 +1293,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Konqueror"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="konqueror"
       data-slot="logo-mark"
       role="img"
@@ -1301,7 +1301,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -1376,7 +1376,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-normal"
+      class="j-logo-lockup-name font-normal"
       data-slot="logo-lockup-name"
     >
       Konqueror
@@ -1384,7 +1384,7 @@ exports[`Logos > should render 1`] = `
   </span>
   <span
     aria-label="Darwin"
-    class="inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
+    class="j-logo-lockup inline-flex shrink-0 items-center font-display text-foreground leading-none tracking-[-0.035em] whitespace-nowrap"
     data-product="darwin"
     data-slot="logo-lockup"
     role="img"
@@ -1393,7 +1393,7 @@ exports[`Logos > should render 1`] = `
     <span
       aria-hidden="true"
       aria-label="Darwin"
-      class="relative isolate inline-block shrink-0 rounded-[22%]"
+      class="j-logo-mark relative isolate inline-block shrink-0 rounded-[22%]"
       data-product="darwin"
       data-slot="logo-mark"
       role="img"
@@ -1401,7 +1401,7 @@ exports[`Logos > should render 1`] = `
     >
       <svg
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 size-full mix-blend-overlay"
+        class="j-logo-grain pointer-events-none absolute inset-0 size-full mix-blend-overlay"
         data-slot="logo-grain"
       >
         <filter
@@ -1476,7 +1476,7 @@ exports[`Logos > should render 1`] = `
       </svg>
     </span>
     <span
-      class="font-medium"
+      class="j-logo-lockup-name font-medium"
       data-slot="logo-lockup-name"
     >
       Darwin

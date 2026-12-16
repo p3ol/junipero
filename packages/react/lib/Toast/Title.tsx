@@ -10,6 +10,7 @@ const ToastTitle = ({ className, ...rest }: ToastTitleProps) => (
     data-slot="toast-title"
     { ...rest }
     className={classNames(
+      'j-toast-title',
       'col-start-2 row-start-1 text-sm font-medium text-popover-foreground',
       className,
     )}

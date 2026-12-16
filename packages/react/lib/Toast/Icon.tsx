@@ -23,6 +23,7 @@ const ToastIcon = ({
       data-slot="toast-icon"
       { ...rest }
       className={classNames(
+        'j-toast-icon',
         'col-start-1 row-span-2 row-start-1 mr-3 flex shrink-0',
         '[&_svg]:size-4',
         {

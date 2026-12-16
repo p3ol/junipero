@@ -1,3 +1,5 @@
+import { classNames } from '@junipero/core';
+
 import * as DropdownMenu from '../DropdownMenu';
 import { useInfiniteCanvas } from './context';
 
@@ -12,6 +14,7 @@ const InfiniteCanvasZoomMenuSetZoom = ({
   transitionDuration = 200,
   zoom,
   onSelect,
+  className,
   ...rest
 }: InfiniteCanvasZoomMenuSetZoomProps) => {
   const { setZoom } = useInfiniteCanvas();
@@ -20,6 +23,7 @@ const InfiniteCanvasZoomMenuSetZoom = ({
     <DropdownMenu.Item
       data-slot="infinite-canvas-zoom-menu-set-zoom"
       { ...rest }
+      className={classNames('j-infinite-canvas-zoom-menu-set-zoom', className)}
       onSelect={e => {
         onSelect?.(e);
         setZoom(zoom, transitionDuration);

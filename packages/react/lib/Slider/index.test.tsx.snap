@@ -3,19 +3,19 @@
 exports[`<Slider /> > should render 1`] = `
 <div>
   <span
-    class="group/slider relative flex h-4 w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 data-[orientation=vertical]:flex-col"
+    class="j-slider group/slider relative flex h-4 w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:w-4 data-[orientation=vertical]:flex-col"
     data-orientation="horizontal"
     data-slot="slider"
     dir="ltr"
     style="--radix-slider-thumb-transform: translateX(-50%);"
   >
     <span
-      class="relative h-1 w-full grow overflow-hidden rounded-full bg-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
+      class="j-slider-track relative h-1 w-full grow overflow-hidden rounded-full bg-muted data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1"
       data-orientation="horizontal"
       data-slot="slider-track"
     >
       <span
-        class="absolute h-full rounded-full bg-primary data-[orientation=vertical]:w-full"
+        class="j-slider-range absolute h-full rounded-full bg-primary data-[orientation=vertical]:w-full"
         data-orientation="horizontal"
         data-slot="slider-range"
         style="left: 0%; right: 100%;"
@@ -29,7 +29,7 @@ exports[`<Slider /> > should render 1`] = `
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="0"
-        class="group/thumb relative block size-4 cursor-grab rounded-full border-2 border-primary bg-background outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background group-data-[invalid]/slider:border-danger group-data-[moving]/slider:cursor-grabbing data-[disabled]:cursor-not-allowed"
+        class="j-slider-thumb group/thumb relative block size-4 cursor-grab rounded-full border-2 border-primary bg-background outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background group-data-[invalid]/slider:border-danger group-data-[moving]/slider:cursor-grabbing data-[disabled]:cursor-not-allowed"
         data-orientation="horizontal"
         data-radix-collection-item=""
         data-slot="slider-thumb"
@@ -39,7 +39,7 @@ exports[`<Slider /> > should render 1`] = `
       >
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-primary px-2.5 py-[5px] text-xs whitespace-nowrap text-primary-foreground opacity-0 transition-opacity group-focus-visible/thumb:opacity-100 group-data-[moving]/slider:group-focus/thumb:opacity-100"
+          class="j-slider-tooltip pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 rounded-md bg-primary px-2.5 py-[5px] text-xs whitespace-nowrap text-primary-foreground opacity-0 transition-opacity group-focus-visible/thumb:opacity-100 group-data-[moving]/slider:group-focus/thumb:opacity-100"
           data-slot="slider-tooltip"
         >
           0

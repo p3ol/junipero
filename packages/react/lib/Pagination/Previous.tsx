@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react';
+import { classNames } from '@junipero/core';
 
 import { usePagination } from './context';
 import { ChevronLeft } from '../icons';
@@ -12,6 +13,7 @@ const PaginationPrevious = ({
   size = '1',
   variant = 'outline',
   onClick,
+  className,
   ...rest
 }: PaginationPreviousProps) => {
   const { page, disabled: disabledAll, setPage } = usePagination();
@@ -20,6 +22,7 @@ const PaginationPrevious = ({
     <IconButton
       data-slot="pagination-previous"
       { ...rest }
+      className={classNames('j-pagination-previous', className)}
       size={size}
       variant={variant}
       disabled={disabled ?? (disabledAll || page <= 1)}

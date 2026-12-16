@@ -8,7 +8,7 @@ const CardContent = ({ className, ...rest }: CardContentProps) => (
   <div
     data-slot="card-content"
     { ...rest }
-    className={classNames('px-5 pb-5 first:pt-5', className)}
+    className={classNames('j-card-content', 'px-5 pb-5 first:pt-5', className)}
   />
 );
 

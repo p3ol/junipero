@@ -29,7 +29,7 @@ const PaginationSummary = ({
       data-slot="pagination-summary"
       aria-live="polite"
       { ...rest }
-      className={classNames('text-small text-muted-foreground', className)}
+      className={classNames('j-pagination-summary', 'text-small text-muted-foreground', className)}
     >
       { typeof children === 'function'
         ? children({

@@ -170,7 +170,7 @@ const CodeField = ({
       data-disabled={field.controlProps['data-disabled']}
       { ...rest }
       ref={mergedRef}
-      className={classNames('flex items-center gap-2', className)}
+      className={classNames('j-code-field', 'flex items-center gap-2', className)}
     >
       { Array.from({ length }).map((_, index) => (
         <Fragment key={index}>
@@ -178,7 +178,7 @@ const CodeField = ({
             <div
               aria-hidden="true"
               data-slot="code-field-separator"
-              className="h-0.5 w-2 shrink-0 rounded-full bg-muted-foreground"
+              className="j-code-field-separator h-0.5 w-2 shrink-0 rounded-full bg-muted-foreground"
             />
           ) }
           <input
@@ -194,6 +194,7 @@ const CodeField = ({
             maxLength={1}
             value={cells[index] ?? ''}
             className={classNames(
+              'j-code-field-cell',
               'h-11 w-10 shrink-0 rounded-md border border-input',
               'bg-background bg-clip-padding text-center font-mono text-xl',
               'tracking-[-0.2px] text-foreground caret-foreground',

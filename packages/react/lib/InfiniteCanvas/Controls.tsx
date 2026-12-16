@@ -20,6 +20,7 @@ const InfiniteCanvasControls = ({
     data-marquee-ignore=""
     { ...rest }
     className={classNames(
+      'j-infinite-canvas-controls',
       'inline-flex items-center gap-0.5 rounded-lg border border-border',
       'bg-popover p-0.5 text-popover-foreground shadow-popover',
       getControlSizeClassName(size),

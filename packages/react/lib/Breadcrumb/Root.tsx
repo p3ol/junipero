@@ -30,6 +30,7 @@ const BreadcrumbRoot = ({
   maxItems,
   separator = <Separator />,
   filterItem = child => isValidElement(child) && child.type === Item,
+  className,
   ...rest
 }: BreadcrumbRootProps) => {
   const [opened, setOpened] = useState(false);
@@ -58,7 +59,7 @@ const BreadcrumbRoot = ({
         <li
           key="ellipsis"
           data-slot="breadcrumb-ellipsis"
-          className="inline-flex items-center"
+          className="j-breadcrumb-ellipsis inline-flex items-center"
         >
           <button
             type="button"
@@ -89,10 +90,12 @@ const BreadcrumbRoot = ({
       data-slot="breadcrumb"
       data-state={collapsed ? 'collapsed' : 'expanded'}
       { ...rest }
+      className={classNames('j-breadcrumb', className)}
     >
       <ol
         data-slot="breadcrumb-list"
         className={classNames(
+          'j-breadcrumb-list',
           'flex flex-wrap items-center gap-1.5',
           'text-sm text-muted-foreground',
         )}

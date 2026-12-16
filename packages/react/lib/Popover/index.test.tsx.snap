@@ -12,6 +12,7 @@ exports[`<Popover /> > should open and close its content 1`] = `
       aria-controls="radix-_r_0_"
       aria-expanded="true"
       aria-haspopup="dialog"
+      class="j-popover-trigger"
       data-radix-popper-align="start"
       data-radix-popper-side="bottom"
       data-slot="popover-trigger"
@@ -26,7 +27,7 @@ exports[`<Popover /> > should open and close its content 1`] = `
     style="position: fixed; left: 0px; top: 0px; transform: translate(0px, 6px); min-width: max-content; --radix-popper-transform-origin: 0% 0px; z-index: auto; --radix-popper-available-width: 0px; --radix-popper-available-height: -6px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px;"
   >
     <div
-      class="z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out p-3"
+      class="j-popover-content z-50 rounded-lg border border-border bg-popover text-popover-foreground shadow-popover outline-none data-[state=open]:animate-popover-in data-[state=closed]:animate-popover-out p-3"
       data-align="start"
       data-side="bottom"
       data-slot="popover-content"

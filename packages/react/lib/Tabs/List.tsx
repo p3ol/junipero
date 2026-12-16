@@ -28,6 +28,7 @@ const TabsList = ({
         data-variant={variant}
         { ...rest }
         className={classNames(
+          'j-tabs-list',
           variant === 'segmented'
             ? 'inline-flex w-fit items-center rounded-lg bg-muted p-1'
             : 'flex h-10 items-stretch gap-6 border-b border-border',

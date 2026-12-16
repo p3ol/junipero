@@ -25,6 +25,7 @@ const LogoWordmark = ({
     data-product={product}
     { ...rest }
     className={classNames(
+      'j-logo-wordmark',
       'inline-block shrink-0 font-display font-medium text-foreground',
       'leading-none tracking-[-0.035em] whitespace-nowrap',
       className,

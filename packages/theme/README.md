@@ -51,10 +51,10 @@ The stylesheet doesn't reset your page. It ships a reset scoped to Junipero's co
 
 ### Overriding styles
 
-Everything is in cascade layers, so any CSS of yours that isn't in a layer wins over Junipero's styles. Target a part with its `data-slot` attribute:
+Everything is in cascade layers, so any CSS of yours that isn't in a layer wins over Junipero's styles. Target a part with its `j-<part>` class or its `data-slot` attribute:
 
 ```css
-[data-slot="button"] {
+.j-button {
   border-radius: 999px;
 }
 ```

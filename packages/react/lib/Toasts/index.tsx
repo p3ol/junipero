@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useRef } from 'react';
+import { classNames } from '@junipero/core';
 
 import type { ToastVariant } from '../Toast/context';
 import { type ToastObject, useToasts } from '../ToastsControl/context';
@@ -78,7 +79,7 @@ const ToastsItem = ({
   );
 };
 
-const Toasts = ({ icons, ...rest }: ToastsProps) => {
+const Toasts = ({ className, icons, ...rest }: ToastsProps) => {
   const { toasts } = useToasts();
 
   return (
@@ -91,7 +92,11 @@ const Toasts = ({ icons, ...rest }: ToastsProps) => {
           icons={icons}
         />
       )) }
-      <Toast.Viewport data-slot="toasts" { ...rest } />
+      <Toast.Viewport
+        data-slot="toasts"
+        { ...rest }
+        className={classNames('j-toasts', className)}
+      />
     </>
   );
 };

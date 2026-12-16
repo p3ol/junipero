@@ -16,6 +16,7 @@ const SelectScrollDownButton = ({
     data-slot="select-scroll-down-button"
     { ...rest }
     className={classNames(
+      'j-select-scroll-down-button',
       'flex h-6 cursor-default items-center justify-center',
       'text-muted-foreground',
       className,

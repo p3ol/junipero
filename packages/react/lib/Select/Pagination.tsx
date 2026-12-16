@@ -102,6 +102,7 @@ const SelectPagination = ({
         { ...rest }
         ref={mergedRef}
         className={classNames(
+          'j-select-pagination',
           'flex items-center justify-between gap-2 border-t border-border',
           'py-1 pr-1 pl-3',
           className,

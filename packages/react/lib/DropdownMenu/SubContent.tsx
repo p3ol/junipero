@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef } from 'react';
+import { classNames } from '@junipero/core';
 import { SubContent } from '@radix-ui/react-dropdown-menu';
 import { type PortalContainer } from '@junipero/hooks';
 
@@ -25,7 +26,10 @@ const DropdownMenuSubContent = ({
       sideOffset={sideOffset}
       forceMount={forceMount}
       { ...rest }
-      className={getDropdownMenuContentClassName(className)}
+      className={classNames(
+        'j-dropdown-menu-sub-content',
+        getDropdownMenuContentClassName(className),
+      )}
     />
   </Portal>
 );

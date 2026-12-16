@@ -37,7 +37,7 @@ const StepperRoot = ({
       <ol
         data-slot="stepper"
         { ...rest }
-        className={classNames('flex items-start', className)}
+        className={classNames('j-stepper', 'flex items-start', className)}
       >
         { steps
           ? steps.map((step, i) => (

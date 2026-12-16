@@ -17,6 +17,7 @@ const DropdownMenuLabel = ({
     data-inset={inset || undefined}
     { ...rest }
     className={classNames(
+      'j-dropdown-menu-label',
       'flex h-7 items-start pt-2 pb-1 font-mono text-overline font-medium',
       'text-muted-foreground uppercase select-none',
       inset ? 'pr-2 pl-8' : 'px-2',

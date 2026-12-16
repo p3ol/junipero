@@ -43,7 +43,11 @@ const InfiniteCanvasZoomMenu = ({
           data-slot="infinite-canvas-zoom-menu-trigger"
           { ...rest }
           variant={variant}
-          className={classNames('min-w-14 tabular-nums', className)}
+          className={classNames(
+            'j-infinite-canvas-zoom-menu-trigger',
+            'min-w-14 tabular-nums',
+            className,
+          )}
         >
           { Math.round((zoom || 1) * 100) + '%' }
         </Button>
@@ -53,7 +57,7 @@ const InfiniteCanvasZoomMenu = ({
         container={container}
         side="top"
         align="center"
-        className="min-w-40"
+        className="j-infinite-canvas-zoom-menu-content min-w-40"
       >
         { children ?? (
           <>

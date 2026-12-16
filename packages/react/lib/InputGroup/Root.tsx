@@ -24,6 +24,7 @@ const InputGroupRoot = ({
       data-slot="input-group"
       { ...rest }
       className={classNames(
+        'j-input-group',
         'relative flex w-full items-stretch rounded-md',
         '[&>*]:min-w-0 [&>*]:[box-shadow:none]!',
         '[&>*:focus-within]:z-10 [&>*:focus-visible]:z-10',

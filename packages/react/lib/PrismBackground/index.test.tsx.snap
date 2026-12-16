@@ -4,7 +4,7 @@ exports[`<PrismBackground /> > should render a hidden strong halo by default 1`]
 <div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -z-10 rounded-full"
+    class="j-prism-background pointer-events-none absolute -z-10 rounded-full"
     data-intensity="strong"
     data-slot="prism-background"
     style="background: conic-gradient(from 210deg at 50% 50%, var(--color-prism-pink) 0%, var(--color-prism-violet) 22%, var(--color-prism-blue) 45%, var(--color-prism-cyan) 62%, var(--color-prism-green) 78%, var(--color-prism-orange) 90%, var(--color-prism-pink) 100%); filter: blur(80px); opacity: 0.7;"

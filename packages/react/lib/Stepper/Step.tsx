@@ -42,13 +42,13 @@ const StepperStep = ({
       data-state={status}
       aria-current={status === 'current' ? 'step' : undefined}
       { ...rest }
-      className={classNames('flex items-start', className)}
+      className={classNames('j-stepper-step', 'flex items-start', className)}
     >
       { index > 0 && (
         <div
           aria-hidden="true"
           data-slot="stepper-connector"
-          className="flex shrink-0 flex-col pt-[11px]"
+          className="j-stepper-connector flex shrink-0 flex-col pt-[11px]"
         >
           <div
             className={classNames(
@@ -64,6 +64,7 @@ const StepperStep = ({
         <div
           data-slot="stepper-indicator"
           className={classNames(
+            'j-stepper-indicator',
             'flex size-6 shrink-0 items-center justify-center overflow-hidden',
             'rounded-full text-small font-medium',
             {
@@ -84,6 +85,7 @@ const StepperStep = ({
               <span
                 data-slot="stepper-title"
                 className={classNames(
+                  'j-stepper-title',
                   'text-small whitespace-nowrap',
                   status === 'current' && 'font-medium',
                   status === 'upcoming'
@@ -97,7 +99,7 @@ const StepperStep = ({
             { children && (
               <span
                 data-slot="stepper-description"
-                className="text-xs text-muted-foreground"
+                className="j-stepper-description text-xs text-muted-foreground"
               >
                 { children }
               </span>

@@ -5,6 +5,7 @@ exports[`<Tooltip /> > should render 1`] = `
   <div>
     <button
       aria-describedby="radix-_r_0_"
+      class="j-tooltip-trigger"
       data-radix-popper-align="center"
       data-radix-popper-side="top"
       data-slot="tooltip-trigger"
@@ -18,7 +19,7 @@ exports[`<Tooltip /> > should render 1`] = `
     style="position: fixed; left: 0px; top: 0px; transform: translate(0px, -4px); min-width: max-content; --radix-popper-transform-origin: 0px 0px; z-index: auto; --radix-popper-available-width: 0px; --radix-popper-available-height: -4px; --radix-popper-anchor-width: 0px; --radix-popper-anchor-height: 0px;"
   >
     <div
-      class="z-50 max-w-64 rounded-md bg-primary px-2.5 py-1.25 text-xs text-primary-foreground origin-(--radix-tooltip-content-transform-origin) data-[state=delayed-open]:animate-fade-in data-[state=instant-open]:animate-fade-in data-[state=closed]:animate-fade-out"
+      class="j-tooltip-content z-50 max-w-64 rounded-md bg-primary px-2.5 py-1.25 text-xs text-primary-foreground origin-(--radix-tooltip-content-transform-origin) data-[state=delayed-open]:animate-fade-in data-[state=instant-open]:animate-fade-in data-[state=closed]:animate-fade-out"
       data-align="center"
       data-side="top"
       data-slot="tooltip-content"
@@ -32,7 +33,7 @@ exports[`<Tooltip /> > should render 1`] = `
         style="position: absolute; bottom: 0px; transform: translateY(100%); left: 0px;"
       >
         <svg
-          class="fill-primary"
+          class="j-tooltip-arrow fill-primary"
           data-slot="tooltip-arrow"
           height="5"
           preserveAspectRatio="none"

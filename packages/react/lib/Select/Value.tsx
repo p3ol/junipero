@@ -9,7 +9,7 @@ const SelectValue = ({ className, ...rest }: SelectValueProps) => (
   <Value
     data-slot="select-value"
     { ...rest }
-    className={classNames('min-w-0 flex-1 truncate', className)}
+    className={classNames('j-select-value', 'min-w-0 flex-1 truncate', className)}
   />
 );
 

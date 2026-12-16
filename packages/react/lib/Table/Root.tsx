@@ -74,6 +74,7 @@ const TableRoot = ({
         data-slot="table"
         { ...rest }
         className={classNames(
+          'j-table',
           'w-full caption-bottom border-collapse bg-card text-sm',
           'text-card-foreground',
           className,

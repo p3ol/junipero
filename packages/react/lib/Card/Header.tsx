@@ -8,7 +8,7 @@ const CardHeader = ({ className, ...rest }: CardHeaderProps) => (
   <div
     data-slot="card-header"
     { ...rest }
-    className={classNames('flex flex-col gap-1 p-5', className)}
+    className={classNames('j-card-header', 'flex flex-col gap-1 p-5', className)}
   />
 );
 

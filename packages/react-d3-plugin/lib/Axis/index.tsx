@@ -44,6 +44,7 @@ export declare interface AxisProps extends ComponentPropsWithRef<'g'> {
 
 const Axis = ({
   axis,
+  className,
   ...rest
 }: AxisProps) => {
   const ticksRef = useRef<SVGGElement>(null);
@@ -117,11 +118,13 @@ const Axis = ({
       data-slot="chart-axis"
       data-axis={type}
       { ...rest }
+      className={classNames('j-chart-axis', className)}
     >
       <g
         ref={ticksRef}
         data-slot="chart-axis-ticks"
         className={classNames(
+          'j-chart-axis-ticks',
           'font-mono text-xs text-muted-foreground',
           '[&_line]:stroke-transparent',
           type === 'bottom' && '[&_text]:[text-anchor:end] ' +
@@ -134,7 +137,7 @@ const Axis = ({
         <g
           ref={gridRef}
           data-slot="chart-axis-grid"
-          className="pointer-events-none [&_line]:stroke-border"
+          className="j-chart-axis-grid pointer-events-none [&_line]:stroke-border"
         />
       ) }
     </g>

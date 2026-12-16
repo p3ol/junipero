@@ -12,14 +12,14 @@ const ToastAction = ({ className, ...rest }: ToastActionProps) => (
     data-slot="toast-action"
     data-variant="outline"
     { ...rest }
-    className={getButtonClassName({
+    className={classNames('j-toast-action', getButtonClassName({
       variant: 'outline',
       size: '1',
       className: classNames(
         'col-start-3 row-span-2 row-start-1 ml-3',
         className,
       ),
-    })}
+    }))}
   />
 );
 

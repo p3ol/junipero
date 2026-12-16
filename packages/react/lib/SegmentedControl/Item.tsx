@@ -13,6 +13,7 @@ const SegmentedControlItem = ({
     data-slot="segmented-control-item"
     { ...rest }
     className={classNames(
+      'j-segmented-control-item',
       'inline-flex h-(--control-height) shrink-0 cursor-pointer items-center',
       'justify-center gap-1.5 rounded-md border border-transparent px-3',
       'text-small font-medium whitespace-nowrap text-muted-foreground',

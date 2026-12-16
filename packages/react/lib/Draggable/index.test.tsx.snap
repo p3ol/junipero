@@ -3,6 +3,7 @@
 exports[`<Draggable /> > should render 1`] = `
 <div>
   <p
+    class="j-draggable"
     data-slot="draggable"
     draggable="true"
   >

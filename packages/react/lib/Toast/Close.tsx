@@ -13,6 +13,7 @@ const ToastClose = ({ children, className, ...rest }: ToastCloseProps) => (
     data-slot="toast-close"
     { ...rest }
     className={classNames(
+      'j-toast-close',
       'col-start-4 row-span-2 row-start-1 -mr-1 ml-2',
       'inline-flex size-6 shrink-0 cursor-pointer items-center',
       'justify-center rounded-md text-muted-foreground outline-none',

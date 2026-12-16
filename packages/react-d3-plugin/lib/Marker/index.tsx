@@ -96,11 +96,12 @@ const Marker = ({
         data-slot="chart-marker"
         { ...rest }
         ref={innerRef}
-        className={classNames('pointer-events-none', className)}
+        className={classNames('j-chart-marker', 'pointer-events-none', className)}
         transform={`translate(${x - paddingLeft - lineCapShift}, ${y})`}
       >
         <line
           data-slot="chart-marker-line"
+          className="j-chart-marker-line"
           x1={0}
           y1={0}
           x2={0}

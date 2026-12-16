@@ -8,6 +8,7 @@ const Label = ({ className, ...rest }: LabelProps) => (
     data-slot="label"
     { ...rest }
     className={classNames(
+      'j-label',
       'inline-flex items-center gap-1.5 text-small font-medium',
       'text-foreground select-none',
       'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',

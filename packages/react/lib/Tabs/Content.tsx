@@ -10,6 +10,7 @@ const TabsContent = ({ className, ...rest }: TabsContentProps) => (
     data-slot="tabs-content"
     { ...rest }
     className={classNames(
+      'j-tabs-content',
       'flex-1 rounded-sm outline-none',
       'focus-visible:ring-2 focus-visible:ring-ring',
       'focus-visible:ring-offset-2 focus-visible:ring-offset-background',

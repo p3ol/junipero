@@ -26,6 +26,7 @@ const LogoLockup = ({
     data-product={product}
     { ...rest }
     className={classNames(
+      'j-logo-lockup',
       'inline-flex shrink-0 items-center font-display text-foreground',
       'leading-none tracking-[-0.035em] whitespace-nowrap',
       className,
@@ -35,8 +36,8 @@ const LogoLockup = ({
     <Mark aria-hidden="true" product={product} size={size} />
     <span
       data-slot="logo-lockup-name"
-      className={['poool', 'darwin'].includes(product)
-        ? 'font-medium' : 'font-normal'}
+      className={classNames('j-logo-lockup-name', ['poool', 'darwin'].includes(product)
+        ? 'font-medium' : 'font-normal')}
     >
       { productNames[product] }
       { cx && <span className="font-normal"> CX</span> }

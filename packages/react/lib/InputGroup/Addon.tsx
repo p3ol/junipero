@@ -21,6 +21,7 @@ const InputGroupAddon = ({
       data-slot="input-group-addon"
       { ...rest }
       className={classNames(
+        'j-input-group-addon',
         'flex shrink-0 items-center gap-(--control-gap) overflow-hidden',
         'h-(--control-height) px-(--control-input-padding-x)',
         'rounded-md border border-input bg-muted bg-clip-padding',

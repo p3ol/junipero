@@ -9,7 +9,7 @@ const AvatarImage = ({ className, ...rest }: AvatarImageProps) => (
   <Image
     data-slot="avatar-image"
     { ...rest }
-    className={classNames('size-full object-cover', className)}
+    className={classNames('j-avatar-image', 'size-full object-cover', className)}
   />
 );
 

@@ -74,7 +74,7 @@ const SelectTrigger = ({
       { ...controlProps }
       { ...rest }
       ref={mergedRef}
-      className={getSelectTriggerClassName({ size, className })}
+      className={classNames('j-select-trigger', getSelectTriggerClassName({ size, className }))}
       onFocus={onFocus_}
       onBlur={onBlur_}
     >

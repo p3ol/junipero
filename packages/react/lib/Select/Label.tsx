@@ -15,7 +15,7 @@ const SelectLabel = ({ className, ...rest }: SelectLabelProps) => (
   <Label
     data-slot="select-label"
     { ...rest }
-    className={getSelectLabelClassName(className)}
+    className={classNames('j-select-label', getSelectLabelClassName(className))}
   />
 );
 

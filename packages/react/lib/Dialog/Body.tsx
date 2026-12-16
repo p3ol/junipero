@@ -8,6 +8,7 @@ const DialogBody = ({ className, ...rest }: DialogBodyProps) => (
     data-slot="dialog-body"
     { ...rest }
     className={classNames(
+      'j-dialog-body',
       'flex min-h-0 flex-1 flex-col overflow-y-auto px-6 pt-1 pb-6 text-sm',
       className,
     )}

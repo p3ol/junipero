@@ -38,7 +38,10 @@ const DropdownMenuItem = ({
     data-variant={variant}
     data-inset={inset || undefined}
     { ...rest }
-    className={getDropdownMenuItemClassName({ inset, variant, className })}
+    className={classNames(
+      'j-dropdown-menu-item',
+      getDropdownMenuItemClassName({ inset, variant, className }),
+    )}
   />
 );
 

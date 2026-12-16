@@ -47,7 +47,7 @@ const PaginationPages = ({
     <div
       data-slot="pagination-pages"
       { ...rest }
-      className={classNames('flex items-center gap-1', className)}
+      className={classNames('j-pagination-pages', 'flex items-center gap-1', className)}
     >
       { getPaginationRange(page, pageCount, siblings).map((p, i) => (
         p === 'ellipsis' ? (
@@ -56,6 +56,7 @@ const PaginationPages = ({
             aria-hidden="true"
             data-slot="pagination-ellipsis"
             className={classNames(
+              'j-pagination-ellipsis',
               'flex size-7 items-center justify-center',
               'text-muted-foreground',
             )}

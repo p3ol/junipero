@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, SyntheticEvent } from 'react';
+import { classNames } from '@junipero/core';
 import { useMergedRefs } from '@junipero/hooks';
 import { Trigger } from '@radix-ui/react-tooltip';
 
@@ -15,6 +16,7 @@ const TooltipTrigger = ({
   onPointerDown,
   onPointerLeave,
   onPointerMove,
+  className,
   ...rest
 }: TooltipTriggerProps) => {
   const tooltip = useTooltip();
@@ -34,6 +36,7 @@ const TooltipTrigger = ({
     <Trigger
       data-slot="tooltip-trigger"
       { ...rest }
+      className={classNames('j-tooltip-trigger', className)}
       ref={mergedRef}
       onBlur={guard(onBlur)}
       onFocus={guard(onFocus)}
