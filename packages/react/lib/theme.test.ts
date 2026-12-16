@@ -24,16 +24,16 @@ const light = getVariables(getBlock('.light, [data-theme=light] {'));
 const dark = getVariables(getBlock('.dark, [data-theme=dark] {'));
 
 describe('theme.css', () => {
-  it('should define the dark theme colors from core by default', () => {
-    Object.entries(THEME_COLORS.dark).forEach(([name, value]) => {
+  it('should define the light theme colors from core by default', () => {
+    Object.entries(THEME_COLORS.light).forEach(([name, value]) => {
       expect(theme[`--color-${name}`], name).toBe(value);
-      expect(dark[`--color-${name}`], name).toBe(value);
+      expect(light[`--color-${name}`], name).toBe(value);
     });
   });
 
-  it('should define the light theme colors from core', () => {
-    Object.entries(THEME_COLORS.light).forEach(([name, value]) => {
-      expect(light[`--color-${name}`], name).toBe(value);
+  it('should define the dark theme colors from core', () => {
+    Object.entries(THEME_COLORS.dark).forEach(([name, value]) => {
+      expect(dark[`--color-${name}`], name).toBe(value);
     });
   });
 

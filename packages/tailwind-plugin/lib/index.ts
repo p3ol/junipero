@@ -70,8 +70,8 @@ const junipero: ReturnType<typeof plugin> = plugin(({
   matchVariant,
 }) => {
   addBase({
-    ':root, .dark, [data-theme=dark]': toVariables(THEME_COLORS.dark),
-    '.light, [data-theme=light]': toVariables(THEME_COLORS.light),
+    ':root, .light, [data-theme=light]': toVariables(THEME_COLORS.light),
+    '.dark, [data-theme=dark]': toVariables(THEME_COLORS.dark),
   });
 
   Object.entries(PARTS).forEach(([name, slots]) => {
